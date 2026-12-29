@@ -10,7 +10,7 @@ const STATIONEN = [
     [['Gruppenabgaben', 'Group work'], ['gelten als erledigt, sobald jemand aus der Gruppe abgegeben hat.', 'counts as done as soon as anyone in the group has handed it in.']]] },
  { id: 'unterwegs', zeit: '08:40', farbe: '#ff8a80', kurz: ['Unterwegs', 'On the way'], bild: ['iphone.png', 'iphone'],
    titel: ['In der Bahn den Raum nachschlagen', 'Look up the room on the train'],
-   text: ['Auf dem iPhone steht dasselbe wie am Mac, nur kleiner. Bisher zeigt es Heute, Kurse und Abgaben. Die App, die du hier siehst, wird gerade gebaut.', 'The iPhone shows what the Mac shows, only smaller. So far that means Today, courses and assignments. The app pictured here is being built right now.'],
+   text: ['Auf dem iPhone steht dasselbe wie am Mac, nur kleiner. Neue Termine und erledigte Abgaben trägst du auch unterwegs ein.', 'The iPhone shows what the Mac shows, only smaller. You can add events and tick off assignments on the go, too.'],
    alt: ['Zwei iPhones mit Heute und Kalender', 'Two iPhones showing Today and the calendar'],
    fakten: [
     [['Ohne Konto', 'No account'], ['Die Daten kommen über dein eigenes iCloud Drive vom Mac.', 'Your data travels from the Mac through your own iCloud Drive.']],
