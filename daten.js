@@ -1,10 +1,10 @@
 // Von selbst erzeugt, nicht von Hand ändern. / Generated, do not edit.
 const DATEN = {
 "gesamt":{
-"slots":1456,
-"zeilen":604101,
-"tokens":89536041,
-"cent":665986},
+"slots":1464,
+"zeilen":604140,
+"tokens":90108383,
+"cent":672083},
 "tage":[
 {"d":"2026-12-16","lauf":[[85,14],[101,1],[103,19],[124,1],[127,1],[130,1],[133,11]],"zeilen":28328,"tokens":3554469,"cent":18843},
 {"d":"2026-12-17","lauf":[[0,2],[4,1],[7,1],[10,3],[19,1],[23,9],[38,1],[40,2],[43,4],[49,10],[60,7],[68,8],[77,1],[79,7],[89,7],[97,1],[100,1],[103,1],[106,1],[109,13],[124,1],[127,1],[130,1],[133,1],[136,8]],"zeilen":14872,"tokens":4417227,"cent":30909},
@@ -19,7 +19,7 @@ const DATEN = {
 {"d":"2026-12-26","lauf":[[0,83],[85,1],[88,1],[91,28],[121,23]],"zeilen":106219,"tokens":8843685,"cent":69541},
 {"d":"2026-12-27","lauf":[[0,30],[31,1],[34,62],[97,8],[106,38]],"zeilen":79624,"tokens":7296484,"cent":60073},
 {"d":"2026-12-28","lauf":[[0,48],[49,16],[67,1],[69,57],[127,4],[133,11]],"zeilen":75003,"tokens":8504055,"cent":69415},
-{"d":"2026-12-29","lauf":[[0,62]],"zeilen":14099,"tokens":3366911,"cent":30337,"laeuft":true}],
+{"d":"2026-12-29","lauf":[[0,70]],"zeilen":14138,"tokens":3939253,"cent":36434,"laeuft":true}],
 "balken":{
 "art":"tag",
 "titel":["Tag für Tag","Day by day"],
@@ -117,13 +117,13 @@ const DATEN = {
 "als_naechstes":[{"szene":"aufgabe","breite":2,"titel":["Schönere Aufgaben","Better-looking tasks"],"text":["Auch Übungen mit Formeln als gestaltetes Blatt.","Sheets with formulas get the same care."]},{"szene":"laufend","breite":4,"titel":["Der laufende Termin","The current event"],"text":["Wie lange es noch geht, steht in der Menüleiste.","The menu bar shows how long it still takes."]},{"szene":"widgets","breite":3,"titel":["Widgets","Widgets"],"text":["Auch auf dem Sperrbildschirm.","On the lock screen as well."]},{"szene":"kurse","breite":3,"titel":["Freie Kurse","Courses your way"],"text":["Jeder Kurs lässt sich selbst anlegen, samt eigener Vorlage für neue Blätter.","Create every course yourself, with your own template for new sheets."]},{"szene":"claude","breite":3,"titel":["Ein Bild aus Worten","A picture from words"],"text":["Beschreiben, was zu sehen sein soll, und Claude zeichnet es, am Mac und am iPad.","Describe what you want to see and Claude draws it, on the Mac and the iPad."]},{"szene":"layout","breite":3,"titel":["Eigenes Layout","Your own layout"],"text":["Zeigen, was du brauchst.","Show only what you need."]},{"szene":"version","breite":6,"titel":["Die erste feste Version","The first stable release"],"text":["Eine App für den Alltag, eine zweite zum Ausprobieren.","One app for every day, a second one for trying things out."]}],
 "spaeter":[{"titel":["Lernen","Studying"],"text":["Karteikarten und Probeklausuren aus den eigenen Unterlagen.","Flashcards and mock exams made from your own notes."]},{"titel":["Prüfungen und Noten","Exams and grades"],"text":["Termine, Anmeldung und Ergebnisse an einem Ort.","Dates, registration and results in one place."]},{"titel":["Prüfen vor der Abgabe","A check before handing in"],"text":["Fehlt eine Aufgabe, der Name oder eine Datei?","Is an exercise, your name or a file missing?"]},{"titel":["Neuigkeiten","News"],"text":["Ankündigungen und neue Dateien aus Moodle.","Announcements and new files from Moodle."]},{"titel":["Claude auf dem iPad","Claude on the iPad"],"text":["Erst über den Mac, danach über einen eigenen Server, der immer läuft.","First through the Mac, later through a home server that is always on."]},{"titel":["Freie Notizen","Free-form notes"],"text":["Schreibseiten, die zu keinem Blatt gehören.","Handwriting pages that don’t belong to a sheet."]},{"titel":["Präsentationen","Presentations"],"text":["Folien in Kolleg erstellen.","Create slides in Kolleg."]},{"titel":["Andere Designs","Other looks"],"text":["Hell, bunt oder ganz anders.","Light, colourful or something else entirely."]},{"titel":["Kolleg auf Englisch","Kolleg in English"],"text":["Diese Seite kann es schon.","This page already is."]}]},
 "zahlen":{
-"satz":["Claude hat an 14 Tagen <b>242 Stunden</b> an Kolleg gearbeitet, das sind <b>75&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>6.660&nbsp;$</b> gekostet, also <b>27&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>242 hours</b> over 14 days, or <b>75%</b> of the time. At list prices that would have cost <b>$6,660</b>, which is <b>$27</b> an hour."],
-"stunden":242,
+"satz":["Claude hat an 14 Tagen <b>244 Stunden</b> an Kolleg gearbeitet, das sind <b>75&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>6.721&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>244 hours</b> over 14 days, or <b>75%</b> of the time. At list prices that would have cost <b>$6,721</b>, which is <b>$28</b> an hour."],
+"stunden":244,
 "anteil":75,
-"schnitt":["18 Std. 4 Min.","18 h 4 min"],
+"schnitt":["18 Std. 6 Min.","18 h 6 min"],
 "woche":["89&nbsp;%","89%"],
-"geld":[{"teile":[483939,182047],"texte":[["4.839&nbsp;$","$4,839"],["1.820&nbsp;$","$1,820"]]},{"teile":[1313,506],"texte":[["218 Std. 50 Min.","218 h 50 min"],["84 Std. 20 Min.","84 h 20 min"]]}],
-"geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 242 Stunden.","The two often ran at the same time, so together they come to more than 242 hours."],
+"geld":[{"teile":[489919,182164],"texte":[["4.899&nbsp;$","$4,899"],["1.822&nbsp;$","$1,822"]]},{"teile":[1321,508],"texte":[["220 Std. 10 Min.","220 h 10 min"],["84 Std. 40 Min.","84 h 40 min"]]}],
+"geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 244 Stunden.","The two often ran at the same time, so together they come to more than 244 hours."],
 "je_token":139,
 "tokentitel":["Für jedes geschriebene Token hat Claude 139 gelesen","For every token written, Claude has read 139"],
 "gelesen":["12,5 Milliarden","12.5 billion"],
@@ -131,11 +131,11 @@ const DATEN = {
 "romane":8.03,
 "woerter":["722.681 Wörter Doku","722,681 words of docs"],
 "woertersatz":["So viel wie in etwa acht Romanen. Wer alles liest, braucht etwa 48 Stunden.","As much as about eight novels. Reading it all would take about 48 hours."],
-"blatt":13425,
-"zeilen":["604.101 Zeilen","604,101 lines"],
+"blatt":13426,
+"zeilen":["604.140 Zeilen","604,140 lines"],
 "zeilensatz":["Ausgedruckt wäre das ein Stapel von etwa 1,34 Metern neben dem Schreibtisch.","Printed out, that is a stack about 1.34 metres high next to a desk."],
 "pruefungen":5895,
 "pruefungentitel":["5.895 Prüfungen","5,895 tests"],
-"stand":["Stand: 29. Dezember, 17:12 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Dienstag, der 29., lief da noch.","As of 29 December, 5:12 pm. A day runs from 7 am to 7 am. Tuesday the 29th was still running."],
+"stand":["Stand: 29. Dezember, 18:31 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Dienstag, der 29., lief da noch.","As of 29 December, 6:31 pm. A day runs from 7 am to 7 am. Tuesday the 29th was still running."],
 "rekorde":{"lauf":{"von":130,"dauer":1120,"kurz":"18:40","satz":["18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.","18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm."]},"tag":{"stelle":11,"kurz":"23:10","satz":["Sonntag, 27. Dezember: 97&nbsp;% des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.","Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty."]},"zeilen":{"pakete":4.72,"satz":["106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.","106,219 on Saturday 26 December. Printed out, that is almost five packs of paper."]}}}
 };
