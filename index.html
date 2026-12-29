@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Kolleg</title>
+<script>
+  // Sprache vor dem ersten Zeichnen festlegen: gemerkte Wahl, sonst die Sprache des Browsers
+  let sprache = null; try { sprache = localStorage.getItem("sprache"); } catch {}
+  if (sprache !== "de" && sprache !== "en") sprache = navigator.language.startsWith("de") ? "de" : "en";
+  document.documentElement.lang = sprache;
+</script>
+<link rel="icon" href="bilder/logo.png">
+<style>
+  :root { --inhalt: #1e1e1e; --leiste: #282828; --linie: #363638; --text: #f0f0f0; --leise: #a5a5aa; --blau: #0a6cff; --rot: #ff453a; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--inhalt); color-scheme: dark; }
+  body { color: var(--text); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #6aa5ff; outline-offset: 2px; border-radius: 8px; }
+  html[lang="de"] [lang="en"], html[lang="en"] [lang="de"] { display: none !important; }
+
+  .seitenleiste { position: fixed; inset: 0 auto 0 0; width: 256px; padding: 22px 12px; display: flex; flex-direction: column; overflow-y: auto;
+    background: var(--leiste); border-right: 1px solid #141414; }
+  .marke { display: flex; align-items: center; gap: 11px; padding: 0 8px 20px; font-size: 19px; font-weight: 700; text-decoration: none; }
+  .marke img { width: 40px; height: 40px; }
+  nav a { display: flex; align-items: center; gap: 11px; height: 38px; padding: 0 11px; border-radius: 9px; font-size: 15px; text-decoration: none; }
+  nav a:hover { background: #ffffff0f; }
+  nav a[aria-current] { background: var(--blau); color: #fff; }
+  nav svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tag { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--linie); }
+  .tag h2 { padding: 0 11px 8px; color: var(--leise); font-size: 13px; font-weight: 600; }
+  .tag a { display: grid; grid-template-columns: 4px auto 1fr; align-items: center; gap: 9px; height: 34px; padding: 0 11px;
+    border-radius: 9px; font-size: 14px; text-decoration: none; }
+  .tag a:hover, .tag a.hier { background: #ffffff14; }
+  .tag a::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--f); }
+  .tag time:empty { display: none; } .tag time { min-width: 46px; color: var(--leise); font-variant-numeric: tabular-nums; }
+  .fuss { margin-top: 14px; padding: 0 11px; color: var(--leise); font-size: 12.5px; line-height: 18px; }
+
+  .sprache { display: flex; width: max-content; margin: auto 11px 0; padding: 2px; border-radius: 9px; background: #1c1c1d; }
+  .sprache button { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border: 0; border-radius: 7px; background: none; color: #d0d0d4; font: inherit; font-size: 13px; font-weight: 600; line-height: 28px; cursor: pointer; }
+  .sprache button[aria-pressed="true"] { background: #48484b; color: #fff; }
+  .flagge { width: 19px; height: 13px; border-radius: 2.5px; box-shadow: 0 0 0 .5px #ffffff59; }
+  /* Beide Sprachen liegen übereinander, damit der Umschalter beim Wechsel stehen bleibt */
+  .fuss { display: grid; } .fuss span { grid-area: 1 / 1; }
+  html[lang="de"] .fuss [lang="en"], html[lang="en"] .fuss [lang="de"] { display: block !important; visibility: hidden; }
+  .sprache.oben { display: none; }
+
+  main { margin-left: 256px; }
+  .blatt { max-width: 1180px; margin: 0 auto; padding: 72px 48px 120px; }
+  .blatt[hidden] { display: none; }
+  h1 { max-width: 17em; font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.1; letter-spacing: -.022em; text-wrap: balance; }
+  .dazu { max-width: 38em; margin-top: 18px; color: #c9c9cd; font-size: 19px; text-wrap: pretty; }
+
+  /* Der Tag: links die Uhr wie im Kalender, die rote Linie läuft beim Scrollen mit */
+  .tageslauf { --faden: var(--rot); position: relative; margin-top: 64px; padding-left: 84px; }
+  .tageslauf::before { content: ""; position: absolute; left: 63px; top: 0; bottom: 0; width: 1px; background: var(--linie); }
+  .jetzt { position: sticky; z-index: 2; top: 46vh; height: 0; margin-left: -84px; pointer-events: none; }
+  .jetzt b { position: absolute; right: calc(100% - 54px); top: -13px; min-width: 54px; padding: 0 5px; white-space: nowrap; border-radius: 8px; background: var(--faden); color: #fff;
+    font-size: 14px; font-weight: 700; line-height: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+  .jetzt::after { content: ""; position: absolute; left: 58px; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--faden); }
+  .station { position: relative; padding-bottom: 112px; scroll-margin-top: 40px; }
+  .station > time { position: absolute; left: -84px; top: 5px; color: #8a8a8f; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .station h2 { padding-left: 14px; border-left: 4px solid var(--f); border-radius: 2px; font-size: 27px; font-weight: 700; line-height: 34px; letter-spacing: -.012em; }
+  .station p { max-width: 37em; margin: 10px 0 24px; color: #c9c9cd; text-wrap: pretty; }
+  .station img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px #3c3c3e, 0 24px 60px #0008; }
+  .station img.ipad { width: min(100%, 860px); border-radius: 22px; }
+  .station .rahmen img.iphone { width: min(100%, 680px); }
+  .station.ohnebild p { margin-bottom: 0; }
+  .fakten { max-width: 56em; margin-top: 22px; font-size: 15.5px; line-height: 1.45; }
+  .fakten div { display: grid; grid-template-columns: 10.5em 1fr; gap: 4px 20px; padding: 10px 0; border-top: 1px solid var(--linie); }
+  .fakten div:first-child { border-top: 0; }
+  .fakten dt { font-weight: 600; } .fakten dd { margin: 0; color: #b9b9be; }
+  .abschnitt { margin-top: 88px; } .abschnitt h2, .gruppe h2 { font-size: 27px; font-weight: 700; letter-spacing: -.012em; }
+  .abschnitt h2 { margin-bottom: 14px; }
+  table { width: 100%; max-width: 780px; border-collapse: collapse; font-size: 15.5px; }
+  th, td { padding: 12px 10px 12px 0; border-top: 1px solid var(--linie); text-align: left; font-weight: 400; } thead th { border: 0; color: var(--leise); }
+  tbody th { font-weight: 600; } td { color: #7d7d82; } td.ja { color: #fff; } td.sehen { color: #c9c9cd; } td.bau { color: #ff9f7a; }
+
+  /* Fortschritt: je Tag eine Zeile mit dem Streifen der Arbeitszeit */
+  .tagblock { padding-bottom: 14px; border-top: 1px solid var(--linie); }
+  .tagblock > summary { display: grid; grid-template-columns: 1fr auto 14px; align-items: baseline; gap: 6px 14px; padding: 18px 0; border-radius: 8px; cursor: pointer; list-style: none; }
+  .tagblock > summary::-webkit-details-marker { display: none; }
+  .tagblock > summary::after { content: ""; order: 1; width: 8px; height: 8px; border: solid var(--leise); border-width: 0 2px 2px 0; transform: rotate(-45deg); align-self: center; }
+  .tagblock[open] > summary::after { transform: rotate(45deg); }
+  .tagblock h2 { font-size: 21px; font-weight: 700; } .tagblock > summary > span { color: var(--leise); font-size: 14.5px; }
+  .streifen { grid-column: 1 / -1; order: 2; display: block; width: 100%; height: 12px; border-radius: 4px; background: #2b2b2d; }
+  .streifen rect { fill: #6aa5ff; }
+  .stunden { display: none; position: relative; grid-column: 1 / -1; order: 3; height: 16px; color: var(--leise); font-size: 12.5px; font-variant-numeric: tabular-nums; } .tagblock[open] > summary .stunden { display: block; }
+  .stunden i { position: absolute; left: 0; font-style: normal; } .stunden i:nth-child(n+2) { transform: translateX(-50%); } .stunden i:nth-child(2) { left: 25%; } .stunden i:nth-child(3) { left: 50%; } .stunden i:nth-child(4) { left: 75%; } .stunden i:nth-child(5) { left: auto; right: 0; transform: none; }
+  .neu { padding: 0 0 26px; list-style: none; }
+  .neu li { display: grid; grid-template-columns: 5.5em 1fr; gap: 2px 18px; padding: 11px 0; }
+  .neu time { color: var(--leise); font-size: 14px; line-height: 25px; font-variant-numeric: tabular-nums; }
+  .neu li > div > b { display: block; font-size: 18px; font-weight: 650; } .neu li > div:not(.szene) > p { max-width: 42em; color: #c9c9cd; font-size: 16px; }
+  .neu .kleiner b { display: inline; font-size: 15px; font-weight: 600; } .neu .kleiner p { display: inline; color: var(--leise); font-size: 15px; }
+  .neu img { display: block; width: 100%; max-width: 620px; height: auto; margin-top: 14px; border-radius: 10px; box-shadow: 0 0 0 1px #3c3c3e; }
+  /* Fortschritt: ein kleines Bild neben dem Eintrag, Kleinigkeiten zusammengefasst */
+  .neu li.mitbild { grid-template-columns: 5.5em 1fr 320px; align-items: start; gap: 2px 18px; padding: 18px 0; } .neu .mitbild .szene { height: 196px; margin-left: 14px; padding: 16px; font-size: 12.5px; gap: 14px; }
+  
+  .mehr { margin: 6px 0 0 calc(5.5em + 18px); padding: 14px 0; color: var(--leise); font-size: 15px; } .mehr summary { max-width: 46em; cursor: pointer; list-style: none; } .mehr summary::-webkit-details-marker { display: none; } .mehr summary:hover { color: #d0d0d4; } .mehr summary b { color: #c9c9cd; font-weight: 600; }
+  .mehr ul { padding: 8px 0 0; list-style: none; } .mehr li { display: block; padding: 5px 0; } .mehr li b { display: inline; color: #e2e2e5; font-size: 15px; font-weight: 600; }
+
+  /* Versionen */
+  .tuerme { display: grid; grid-template-columns: repeat(13, 1fr); align-items: end; gap: 0 12px; margin: 46px 0 70px; } .turm { display: grid; gap: 4px; } .turm > span { padding-top: 8px; border-top: 1px solid #505053; color: var(--leise); font-size: 13px; text-align: center; margin: 2px -6px 0; }
+  .turm a { display: grid; place-content: center; height: 29px; border-radius: 6px; background: var(--f); color: #131314; font-size: 13.5px; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; } .turm a:hover { background: #fff; }
+  .kapitel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 44px; margin-top: 22px; } .kapitel > img { display: block; width: 100%; height: auto; max-height: 380px; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 0 0 1px #3c3c3e; }
+  .kapitel details { border-top: 1px solid var(--linie); scroll-margin-top: 40px; } .kapitel details:first-child { border-top: 0; } .kapitel summary { display: grid; grid-template-columns: 3.1em 1fr; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; cursor: pointer; list-style: none; font-size: 16.5px; font-weight: 600; line-height: 1.3; } .kapitel summary::-webkit-details-marker { display: none; } .kapitel summary:hover { color: #fff; }
+  .kapitel summary i { padding: 3px 0; border-radius: 6px; background: var(--f); color: #131314; font-size: 13.5px; font-style: normal; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+  .kapitel .vtext { padding: 0 0 14px calc(3.1em * 1.03 + 12px); color: #b9b9be; font-size: 15.5px; } .kapitel .vtext p { margin: 0 0 5px; color: inherit; font-size: inherit; } .kapitel .vtext b { color: #e2e2e5; font-weight: 600; } .kapitel time { color: var(--leise); font-size: 14px; }
+
+  /* Plan: oben Bilder, nach hinten immer weniger */
+  .raster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 44px 28px; margin-top: 24px; }
+  .raster article { grid-column: span var(--b); min-width: 0; } .raster h3 { margin-top: 15px; font-size: 19px; font-weight: 700; line-height: 1.3; } .raster article > p { color: #b9b9be; font-size: 16px; }
+  .halt { position: relative; scroll-margin-top: 40px; }
+  #lauf-fortschritt { --faden: #2f7bf6; } #lauf-plan { --faden: #d9730d; } #lauf-zahlen { --faden: #24943f; } #lauf-versionen { --faden: #8259d6; }
+  #lauf-fortschritt, #lauf-plan, #lauf-zahlen, #lauf-versionen { margin-top: 40px; } .tageslauf > .gruppe { margin-top: 0; padding-bottom: 72px; }
+  /* Der Weg im Plan: durchgezogen, gestrichelt, gepunktet */
+  #lauf-plan::before { display: none; } #lauf-plan .halt::before { content: ""; position: absolute; left: -21px; top: 0; bottom: 0; border-left: 2px solid #d9730d; }
+  #lauf-plan .halt:nth-of-type(3)::before { border-left: 2px dashed #8d6a4c; } #lauf-plan .halt:nth-of-type(4)::before { border-left: 2px dotted #5d5d61; }
+  .spaeter { max-width: 24em; margin-top: 18px; font-size: clamp(24px, 3vw, 36px); font-weight: 700; line-height: 1.42; letter-spacing: -.015em; color: #77777c; }
+  .spaeter button { padding: 0; border: 0; background: none; color: #77777c; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; } .spaeter button:hover { color: #b9b9be; } .spaeter button[aria-pressed="true"] { color: #fff; }
+  .spaeter-text { min-height: 3em; margin-top: 16px; color: #c9c9cd; font-size: 18px; }
+
+  /* Zahlen */
+  .anteil { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 64px; margin: 34px 0 26px; } .anteil figure { position: relative; margin: 0; }
+  .anteil svg { display: block; width: 100%; height: auto; } .anteil circle { fill: none; stroke: #3a3a3d; } .anteil .voll { stroke: #6aa5ff; }
+  .anteil figcaption { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-variant-numeric: tabular-nums; } #ring figcaption { color: #b9b9be; font-size: 17px; } #ring b { color: #fff; font-size: 62px; line-height: 1.05; letter-spacing: -.02em; }
+  .anteil dl { display: grid; gap: 28px; } .anteil dt { color: #b9b9be; font-size: 17px; } .anteil dd { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+  .rekorde { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: 28px; } .rekorde svg { display: block; width: 100%; max-width: 250px; height: auto; margin-bottom: 18px; } .rekorde h3 { font-size: 20px; } .rekorde p { margin-top: 4px; color: #b9b9be; font-size: 16px; }
+  #tokenbild { display: block; width: 100%; height: auto; margin-top: 26px; } .tokenzahl { display: flex; justify-content: space-between; margin: 16px 0 20px; color: #b9b9be; font-size: 17px; } .tokenzahl b { color: #7db0ff; font-size: 24px; } .tokenzahl p + p b { color: #ff9f0a; }
+  .rekorde text { fill: #8f8f94; font-size: 13px; text-anchor: middle; } .rekorde .gross { fill: #fff; font-size: 34px; font-weight: 700; } .rekorde .bahn, .rekorde .bogen { fill: none; stroke: #3a3a3d; stroke-width: 20; } .rekorde .bogen { stroke: #ff9f0a; }
+  .rekorde .an, .rekorde .aus { stroke: #ff9f0a; stroke-width: 2.6; } .rekorde .aus { stroke: #4a4a4e; } .papier { fill: #ececee; } .kante { fill: #b4b4b9; } .oben { fill: #fff; } .band { fill: #ff9f0a; }
+  .geld { display: grid; gap: 10px; margin-top: 24px; } .geld div { display: flex; gap: 3px; } .geld p { padding: 14px 16px; background: #48484c; font-size: 15px; line-height: 1.3; white-space: nowrap; } .geld p:first-child { border-radius: 9px 0 0 9px; background: #1d5fcc; } .geld p:last-child { border-radius: 0 9px 9px 0; } .geld b { display: block; font-size: 21px; font-variant-numeric: tabular-nums; }
+  .paar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-bottom: 30px; } .paar h2 { font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -.012em; } .paar p { margin: 6px 0 22px; color: #b9b9be; font-size: 16px; } .paar svg { display: block; width: 100%; height: auto; }
+
+
+  .ende { padding-bottom: 40px; }
+
+  /* Fortschritt, Plan, Zahlen */
+  .gruppe { margin-top: 64px; }
+  .gruppe h2 { margin-bottom: 10px; }
+  .liste { padding: 0; list-style: none; }
+  .liste li { display: grid; grid-template-columns: 15em 1fr; gap: 4px 28px; padding: 16px 0; border-top: 1px solid var(--linie); }
+  .liste b { font-weight: 600; } .liste span { color: #c9c9cd; }
+  .liste time { display: block; color: var(--leise); font-size: 14px; }
+  .liste img { grid-column: 2; width: 100%; max-width: 620px; margin-top: 12px; border-radius: 10px; box-shadow: 0 0 0 1px #3c3c3e; }
+  .satz { max-width: 25em; margin-top: 44px; font-size: clamp(22px, 2.5vw, 30px); font-weight: 500; line-height: 1.42; letter-spacing: -.01em; color: #a5a5aa; }
+  .satz b { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .saeulen { display: flex; align-items: flex-end; gap: 1.2%; height: 230px; margin-top: 20px; border-bottom: 1px solid #505053; }
+  .saeulen div { position: relative; flex: 1; border-radius: 5px 5px 0 0; background: #58585c; }
+  .saeulen .top { background: var(--blau); } .saeulen div { transition: height .25s; } @media (prefers-reduced-motion: reduce) { .saeulen div { transition: none; } }
+  .saeulen span span { position: static; } .wahl { display: inline-flex; gap: 2px; margin-top: 14px; padding: 3px; border-radius: 9px; background: #141415; } .einheit { margin-top: 14px; color: #b9b9be; font-size: 16px; }
+  .wahl button { padding: 6px 14px; border: 0; border-radius: 7px; background: none; color: #c9c9cd; font: 600 14px/1.3 inherit; font-family: inherit; cursor: pointer; } .wahl button:hover { color: #fff; } .wahl button[aria-pressed="true"] { background: #48484c; color: #fff; }
+  .saeulen span { position: absolute; left: 0; right: 0; top: -24px; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
+  .tage { display: flex; gap: 1.2%; color: var(--leise); font-size: 13px; line-height: 30px; text-align: center; } .tage span { flex: 1; }
+  .klein { max-width: 42em; margin-top: 14px; color: var(--leise); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    .seitenleiste { inset: auto 14px max(14px, env(safe-area-inset-bottom)) 14px; z-index: 5; width: auto; padding: 5px; border: 0; border-radius: 18px; background: #2f2f31; box-shadow: 0 0 0 1px #434346, 0 6px 20px #0007; }
+    .seitenleiste .marke, .seitenleiste .sprache, .tag, .fuss { display: none; }
+    nav { display: flex; } nav a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; height: 54px; padding: 0; border-radius: 13px; font-size: 11px; font-weight: 600; }
+    nav a[aria-current] { background: #434347; color: #6aa5ff; }
+    main { margin: 0; } .blatt { padding: 40px 20px 130px; } .dazu { font-size: 17px; }
+    .tageslauf { margin-top: 44px; padding-left: 0; } .tageslauf::before, .jetzt { display: none; }
+    .station { padding-bottom: 72px; } .station > time { position: static; display: block; margin-bottom: 4px; }
+    .station h2 { font-size: 23px; line-height: 29px; }
+    .station .rahmen { margin-right: -20px; overflow-x: auto; } .station .rahmen img { width: 720px; max-width: none; box-shadow: 0 0 0 1px #3c3c3e; }
+    .station .rahmen img.ipad { width: 560px; }
+    .neu li.mitbild { grid-template-columns: 1fr; } .neu .mitbild .szene { width: 100%; height: 220px; margin: 12px 0 0; } .mehr { margin-left: 0; }
+    .raster { gap: 34px 0; } .raster article { grid-column: 1 / -1; } .sz-mitlesen { height: 230px; padding: 20px 14px; } .s-ausklapp { margin-right: 14px; } .paar, .anteil, .rekorde { grid-template-columns: 1fr; }
+    .geld p { padding: 11px 12px; font-size: 13px; } .geld b { font-size: 17px; }
+    .sprache.oben { display: flex; margin: 0 0 26px auto; } .station .rahmen img.iphone { width: 100%; }
+    .fakten div { grid-template-columns: 1fr; gap: 0; } .neu li { grid-template-columns: 1fr; }
+    th, td { padding-right: 6px; font-size: 14px; } .abschnitt { margin-top: 56px; }
+    .tagblock > summary { grid-template-columns: 1fr 14px; } .tagblock > summary > span { grid-column: 1; order: 2; } .streifen { order: 3; }
+    .liste li { grid-template-columns: 1fr; } .liste img { grid-column: 1; }
+    .saeulen span { display: none; } .saeulen .top span { display: block; width: 60px; left: -20px; } .tage { font-size: 11px; }
+  }
+</style>
+<link rel="stylesheet" href="szenen.css">
+</head>
+<body>
+<aside class="seitenleiste">
+  <a class="marke" href="#kolleg"><img src="bilder/logo.png" alt="">Kolleg</a>
+  <nav aria-label="Kolleg">
+    <a href="#kolleg"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M9 4.5v15"/></svg>Kolleg</a>
+    <a href="#fortschritt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg><span lang="de">Fortschritt</span><span lang="en">Progress</span></a>
+    <a href="#versionen"><svg viewBox="0 0 24 24"><path d="M4 5v6.6L12.8 20.4 20.4 12.8 11.6 4H5a1 1 0 0 0-1 1z"/><circle cx="8.3" cy="8.3" r="1.3"/></svg><span lang="de">Versionen</span><span lang="en">Releases</span></a>
+    <a href="#plan"><svg viewBox="0 0 24 24"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4 6.3l1.2 1.2 2-2.4M4 11.8 5.2 13l2-2.4"/><circle cx="5.5" cy="17.5" r="1.2"/></svg>Plan</a>
+    <a href="#zahlen"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4.5M19 20v-11"/></svg><span lang="de">Zahlen</span><span lang="en">Numbers</span></a>
+  </nav>
+  <div class="tag" id="tag"></div>
+  <div class="sprache " role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div>
+  <p class="fuss"><span lang="de">Kurse und Aufgaben auf den Bildern sind ausgedacht.</span><span lang="en">The courses and exercises pictured are made up. The app is in German for now; the pictures show the planned English version.</span></p>
+</aside>
+<main>
+  <section class="blatt" id="s-kolleg"><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div>
+    <h1><span lang="de">Stundenplan, Übungsblätter und Abgaben in einer App</span><span lang="en">Timetable, exercise sheets and deadlines in one app</span></h1>
+    <p class="dazu"><span lang="de">Kolleg ist für Mac, iPad und iPhone. Neue Übungsblätter holt es selbst aus Moodle. Du schreibst sie am Mac oder mit dem Stift und gibst sie von dort ab. So sieht ein Dienstag damit aus.</span><span lang="en">Kolleg runs on Mac, iPad and iPhone. It fetches new exercise sheets from Moodle, you write them on the Mac or with the Pencil, and hand them in from there. This is what a Tuesday looks like.</span></p>
+    <div class="tageslauf" id="lauf"><div class="jetzt" aria-hidden="true"><b>07:50</b></div></div>
+    <div class="abschnitt"><h2><span lang="de">Was Kolleg darf, entscheidest du</span><span lang="en">You decide what Kolleg may do</span></h2><dl class="fakten" id="rechte"></dl></div>
+    <div class="abschnitt"><h2><span lang="de">Was auf welchem Gerät geht</span><span lang="en">What works on which device</span></h2><table><thead><tr><th></th><th scope="col">Mac</th><th scope="col">iPad</th><th scope="col">iPhone</th></tr></thead><tbody id="geraete"></tbody></table></div>
+  </section>
+
+  <section class="blatt" id="s-fortschritt" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div><h1><span lang="de">Fortschritt</span><span lang="en">Progress</span></h1>
+    <p class="dazu"><span lang="de">Was dazugekommen ist, das Neueste oben. Der blaue Streifen zeigt, wann an dem Tag gearbeitet wurde, von 7 Uhr bis 7 Uhr am nächsten Morgen.</span><span lang="en">What has been added, newest first. The blue strip shows when work happened that day, from 7 am to 7 am the next morning.</span></p>
+    <div class="tageslauf" id="lauf-fortschritt"><div class="jetzt" aria-hidden="true"><b></b></div></div></section>
+
+  <section class="blatt" id="s-versionen" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div>
+    <h1><span lang="de">Versionen</span><span lang="en">Releases</span></h1>
+    <p class="satz" id="vsatz"></p>
+    <div class="tuerme" id="tuerme"></div>
+    <div class="tageslauf" id="lauf-versionen"><div class="jetzt" aria-hidden="true"><b></b></div></div></section>
+  <section class="blatt" id="s-plan" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div><h1>Plan</h1>
+    <p class="dazu"><span lang="de">Woran gerade gebaut wird und was danach kommt. Feste Termine gibt es nicht, und die Reihenfolge kann sich ändern.</span><span lang="en">What is being built and what comes after. There are no fixed dates, and the order may change.</span></p><div class="tageslauf" id="lauf-plan"><div class="jetzt" aria-hidden="true"><b></b></div></div></section>
+
+  <section class="blatt" id="s-zahlen" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div><h1><span lang="de">Zahlen</span><span lang="en">Numbers</span></h1>
+    <p class="satz"><span lang="de">Claude hat an 13 Tagen <b>226 Stunden</b> an Kolleg gearbeitet, das sind <b>73&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>6.166&nbsp;$</b> gekostet, also <b>27&nbsp;$</b> die Stunde.</span><span lang="en">Claude has worked on Kolleg for <b>226 hours</b> over 13 days, or <b>73%</b> of the time. At list prices that would have cost <b>$6,166</b>, which is <b>$27</b> an hour.</span></p>
+    <div class="tageslauf" id="lauf-zahlen"><div class="jetzt" aria-hidden="true"><b></b></div>
+    <div class="gruppe halt" id="arbeitszeit"><h2><span lang="de">Wie viel vom Tag Claude läuft</span><span lang="en">How much of the day Claude is running</span></h2>
+      <div class="anteil"><figure id="ring"></figure><dl><div><dt><span lang="de">am Tag im Schnitt</span><span lang="en">a day on average</span></dt><dd><span lang="de">17 Std. 25 Min.</span><span lang="en">17 h 25 min</span></dd></div><div><dt><span lang="de">in den letzten sieben Tagen</span><span lang="en">over the last seven days</span></dt><dd><span lang="de">85&nbsp;%</span><span lang="en">85%</span></dd></div></dl></div>
+      <p class="klein"><span lang="de">Jeden Tag einzeln, mit Uhrzeiten, gibt es unter <a href="#fortschritt">Fortschritt</a>.</span><span lang="en">Every single day, with the exact hours, is listed under <a href="#fortschritt">Progress</a>.</span></p></div>
+    <div class="gruppe halt" id="rekorde"><h2><span lang="de">Rekorde</span><span lang="en">Records</span></h2><div class="rekorde" id="rekordliste"></div></div>
+    <div class="gruppe halt" id="zeilen"><h2><span lang="de">Tag für Tag</span><span lang="en">Day by day</span></h2><div class="wahl" id="wahl" role="group"></div><p class="einheit" id="einheit"></p>
+      <div class="saeulen" id="saeulen" role="img" style="margin-top:44px"></div><div class="tage" id="tage" aria-hidden="true"></div></div>
+    <div class="gruppe halt" id="kosten"><h2><span lang="de">Bauen und planen</span><span lang="en">Building and planning</span></h2><div class="geld">
+      <div><p style="flex:4388"><span lang="de">Bau</span><span lang="en">Building</span><b><span lang="de">4.388&nbsp;$</span><span lang="en">$4,388</span></b></p><p style="flex:1778"><span lang="de">Planung</span><span lang="en">Planning</span><b><span lang="de">1.778&nbsp;$</span><span lang="en">$1,778</span></b></p></div>
+      <div><p style="flex:2025"><span lang="de">Bau</span><span lang="en">Building</span><b><span lang="de">202 Std. 30 Min.</span><span lang="en">202 h 30 min</span></b></p><p style="flex:795"><span lang="de">Planung</span><span lang="en">Planning</span><b><span lang="de">79 Std. 30 Min.</span><span lang="en">79 h 30 min</span></b></p></div></div>
+      <p class="klein"><span lang="de">Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 226 Stunden.</span><span lang="en">The two often ran at the same time, so together they come to more than 226 hours.</span></p></div>
+    <div class="gruppe halt" id="tokens"><h2><span lang="de">Für jedes geschriebene Token hat Claude 140 gelesen</span><span lang="en">For every token written, Claude has read 140</span></h2>
+      <svg id="tokenbild" viewBox="0 0 940 60" aria-hidden="true"></svg>
+      <div class="tokenzahl"><p><b><span lang="de">11,7 Milliarden</span><span lang="en">11.7 billion</span></b> <span lang="de">gelesen</span><span lang="en">read</span></p><p><b><span lang="de">84 Millionen</span><span lang="en">84 million</span></b> <span lang="de">geschrieben</span><span lang="en">written</span></p></div>
+      <p class="klein"><span lang="de">Ein Token ist ein Stück Text, oft ein kurzes Wort oder ein Teil davon. Gelesen wird so viel, weil Claude bei jedem Schritt den ganzen Chat noch einmal durchgeht.</span><span lang="en">A token is a piece of text, often a short word or part of one. The reading adds up because Claude goes through the whole chat again at every step.</span></p></div>
+    <div class="paar halt" id="umfang"><div><h2><span lang="de">704.871 Wörter Doku</span><span lang="en">704,871 words of docs</span></h2><p><span lang="de">So viel wie in fast acht Romanen. Wer alles liest, braucht etwa 47 Stunden.</span><span lang="en">As much as almost eight novels. Reading it all would take about 47 hours.</span></p><svg id="romane" viewBox="0 0 440 280" aria-hidden="true"></svg></div><div><h2><span lang="de">560.052 Zeilen</span><span lang="en">560,052 lines</span></h2><p><span lang="de">Ausgedruckt wäre das ein Stapel von etwa 1,24 Metern neben dem Schreibtisch.</span><span lang="en">Printed out, that is a stack about 1.24 metres high next to a desk.</span></p><svg id="stapel" viewBox="0 0 440 280" aria-hidden="true"></svg></div>
+      <div><h2><span lang="de">5.281 Prüfungen</span><span lang="en">5,281 tests</span></h2><p><span lang="de">Jeder Punkt ist eine. Jede neue Version muss alle bestehen.</span><span lang="en">Each dot is one. Every new version has to pass them all.</span></p><svg id="punkte" viewBox="0 0 440 280" aria-hidden="true"></svg></div></div>
+    </div>
+    <p class="klein" style="margin-top:44px"><span lang="de">Stand: 29. Dezember, 0:21 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Montag, der 28., lief da noch. Beim Papier sind 45 Zeilen je Blatt gerechnet, einseitig bedruckt, beim Lesen 250 Wörter in der Minute und 90.000 je Roman.</span><span lang="en">As of 29 December, 12:21 am. A day runs from 7 am to 7 am. Monday the 28th was still running. The paper figures assume 45 lines per sheet, printed on one side; reading assumes 250 words a minute and 90,000 per novel.</span></p></section>
+</main>
+<script src="szenen.js"></script>
+<script src="inhalt.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const T = ([de, en]) => de === en ? de : `<span lang="de">${de}</span><span lang="en">${en}</span>`;
+const bild = (datei, art, alt) => `<img src="" data-bild="${datei}" ${art ? `class="${art}"` : ''} data-alt='${JSON.stringify(alt).replace(/'/g, '&#39;')}' alt="">`;
+const zeilen = f => f.map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${T(b)}</dd></div>`).join('');
+
+$('#lauf').insertAdjacentHTML('beforeend', STATIONEN.map((s, i) => `<article class="station${i === STATIONEN.length - 1 ? ' ende' : ''}${s.bild ? '' : ' ohnebild'}" id="${s.id}" style="--f:${s.farbe}">
+  <time>${s.zeit}</time><h2>${T(s.titel)}</h2><p>${T(s.text)}</p>${s.bild ? `<div class="rahmen">${bild(...s.bild, s.alt)}</div>` : ''}${s.fakten.length ? `<dl class="fakten">${zeilen(s.fakten)}</dl>` : ''}</article>`).join(''));
+$('#rechte').innerHTML = zeilen(RECHTE);
+const STAND = { 2: ['ja', ['geht', 'yes']], 1: ['sehen', ['nur ansehen', 'view only']], 0: ['bau', ['im Bau', 'being built']], '-1': ['', ['noch nicht', 'not yet']] };
+$('#geraete').innerHTML = GERAETE.map(([n, ...g]) => `<tr><th scope="row">${T(n)}</th>${g.map(x => `<td class="${STAND[x][0]}">${T(STAND[x][1])}</td>`).join('')}</tr>`).join('');
+$('#lauf-plan').insertAdjacentHTML('beforeend', PLAN.map(([n, l], i) => `<div class="gruppe halt" id="${['im-bau', 'als-naechstes'][i]}"><h2>${T(n)}</h2><div class="raster">${l.map(([s, b, a, x]) => `<article style="--b:${b}">${szene(s)}<h3>${T(a)}</h3><p>${T(x)}</p></article>`).join('')}</div></div>`).join('')
+  + `<div class="gruppe halt" id="spaeter"><h2>${T(['Später', 'Later'])}</h2><div class="spaeter">${SPAETER.map(([a], i) => `<button type="button" aria-pressed="${!i}" data-spaeter="${i}">${T(a)}</button>`).join(', ')}</div><p class="spaeter-text" aria-live="polite">${T(SPAETER[0][1])}</p></div>`);
+$$('[data-spaeter]').forEach(b => b.onclick = () => { $$('[data-spaeter]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.spaeter-text').innerHTML = T(SPAETER[b.dataset.spaeter][1]); });
+
+// Fortschritt: ein Tag geht wie der Streifen von 7 bis 7 Uhr
+const tagVon = z => { const d = new Date(z + ':00Z'); d.setUTCHours(d.getUTCHours() - 7); return d.toISOString().slice(0, 10); };
+const datum = d => ['de-DE', 'en-GB'].map(l => new Date(d + 'T12:00Z').toLocaleDateString(l, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }));
+// Was nach Mitternacht kam, steht mit dem Wochentag da
+const uhrzeit = (z, d) => z.slice(0, 10) === d ? z.slice(11) : T(['de-DE', 'en-GB'].map(l => new Date(z + ':00Z').toLocaleDateString(l, { weekday: 'short', timeZone: 'UTC' }) + ' ' + z.slice(11)));
+$('#lauf-fortschritt').insertAdjacentHTML('beforeend', Object.keys(LAUF).sort().reverse().map((d, i) => {
+  const m = LAUF[d].reduce((a, [, l]) => a + l * 10, 0), h = Math.floor(m / 60), r = m % 60, n = NEU.filter(e => tagVon(e[0]) === d), gross = n.filter(e => e[1]), klein = n.filter(e => !e[1]);
+  return `<details class="tagblock halt" id="tag-${d}"${i < 2 ? ' open' : ''}><summary><h2>${T(datum(d))}</h2><span>${T([`${h} Std.${r ? ` ${r} Min.` : ''} gearbeitet, ${Math.round(m / 14.4)} %`, `${h} h${r ? ` ${r} min` : ''} of work, ${Math.round(m / 14.4)}%`])}</span>
+    <svg class="streifen" viewBox="0 0 144 10" preserveAspectRatio="none" aria-hidden="true">${LAUF[d].map(([a, l]) => `<rect x="${a}" y="0" width="${l}" height="10"/>`).join('')}</svg>
+    <div class="stunden" aria-hidden="true">${[['7 Uhr', '7 am'], ['13', '1 pm'], ['19', '7 pm'], ['1', '1 am'], ['7 Uhr', '7 am']].map(x => `<i>${T(x)}</i>`).join('')}</div></summary>
+    <ul class="neu">${gross.map(e => { const s = DAZU[e[2][0]]; return `<li class="${s ? 'mitbild' : ''}"><time>${uhrzeit(e[0], d)}</time><div><b>${T(e[2])}</b> <p>${T(e[3])}</p>${e[5] ? bild(e[5], '', e[2]) : ''}</div>${s ? szene(s) : ''}</li>`; }).join('')
+      || `<li><time></time><p>${T(['An diesem Tag wurde geplant und vorbereitet.', 'This day went into planning and groundwork.'])}</p></li>`}</ul>${klein.length ? `<details class="mehr"><summary><b>${T(['Außerdem:', 'Also:'])}</b> ${T([0, 1].map(k => klein.map(e => e[2][k]).join(', ')))}</summary><ul>${klein.map(e => `<li><b>${T(e[2])}.</b> ${T(e[3])}</li>`).join('')}</ul></details>` : ''}</details>`; }).join(''));
+
+// Versionen: oben ein Turm je Tag, darunter die Abschnitte. Ein Klick auf eine Nummer führt zur Version.
+const zuVersion = v => NEU.filter(x => x[4] === v), vid = v => 'version-' + String(v).replace(/\./g, '-');
+const TAG_ZEIT = { 18: '2026-12-27T06:29' }; // sonst passt die Zeit des Eintrags zum Tag der Version
+const ALLE = VERSIONEN.flatMap(([, f, , , , l]) => l.map(v => { const x = zuVersion(v); return { v, f, zeit: TAG_ZEIT[v] || x[0][0], haupt: x.find(e => e[1]) || x[0], alle: x }; }));
+$('#vsatz').innerHTML = T([`<b>${ALLE.length} Versionen</b> in 13 Tagen. Bis zur ersten festen Version heißt jede „Vorschau“, die neueste ist die <b>Nummer ${ALLE[0].v}</b>.`, `<b>${ALLE.length} releases</b> in 13 days. Until the first stable one, each is called a preview. The latest is <b>number ${ALLE[0].v}</b>.`]);
+$('#tuerme').innerHTML = Object.keys(LAUF).sort().map(d => `<div class="turm">${ALLE.filter(x => tagVon(x.zeit) === d).map(x => `<a href="#${vid(x.v)}" style="--f:${x.f}">${x.v}</a>`).join('')}<span>${T([+d.slice(8) + '.', String(+d.slice(8))])}</span></div>`).join('');
+$('#lauf-versionen').insertAdjacentHTML('beforeend', VERSIONEN.map(([id, f, n, satz, b, l]) => `<div class="gruppe halt" id="${id}" style="--f:${f}"><h2>${T(n)}</h2><p>${T(satz)}</p><div class="kapitel">${bild(b, '', n)}<div>${ALLE.filter(x => l.includes(x.v)).map(x => {
+  const wann = datum(tagVon(x.zeit)), rest = x.alle.filter(e => e !== x.haupt);
+  return `<details id="${vid(x.v)}"><summary><i>${x.v}</i><span>${T(x.haupt[2])}</span></summary><div class="vtext"><p>${T(x.haupt[3])}</p>${rest.map(e => `<p><b>${T(e[2])}.</b> ${T(e[3])}</p>`).join('')}<time>${T(wann)}</time></div></details>`; }).join('')}</div></div></div>`).join(''));
+
+// Was es je Tag gibt, vom 16. bis 28. Dezember, immer von 7 bis 7 Uhr. Die Summen ergeben die Gesamtzahlen der Seite.
+const JE_TAG = {
+  stunden: [['Stunden', 'Hours'], ['Stunden, in denen Claude lief', 'Hours Claude was running'], Object.keys(LAUF).sort().map(d => LAUF[d].reduce((s, [, l]) => s + l, 0) / 6), 1],
+  zeilen: [['Zeilen', 'Lines'], ['Geschriebene Zeilen in Tausend', 'Lines written, in thousands'], [28.3, 14.9, 12.1, 28.3, 16.2, 30.1, 74.1, 24.1, 23.6, 77.4, 106.2, 79.6, 45.1], 0],
+  tokens: [['Tokens', 'Tokens'], ['Geschriebene Tokens in Millionen', 'Tokens written, in millions'], [3.55, 4.42, 4.13, 4.46, 2.09, 7.48, 10.15, 8.10, 9.42, 7.73, 8.84, 7.30, 6.01], 1],
+  kosten: [['Kosten', 'Cost'], ['Dollar nach Preisliste', 'Dollars at list prices'], [188, 309, 291, 325, 149, 511, 749, 591, 658, 593, 695, 601, 503], 0],
+};
+$('#wahl').innerHTML = Object.keys(JE_TAG).map(k => `<button type="button" data-jetag="${k}">${T(JE_TAG[k][0])}</button>`).join('');
+$('#saeulen').innerHTML = JE_TAG.zeilen[2].map(() => '<div><span></span></div>').join('');
+function zeigeJeTag(k) {
+  const [, einheit, werte, stellen] = JE_TAG[k], meiste = Math.max(...werte), zahl = l => werte.map(w => w.toLocaleString(l, { minimumFractionDigits: stellen, maximumFractionDigits: stellen }));
+  const de = zahl('de-DE'), en = zahl('en-GB');
+  $$('[data-jetag]').forEach(b => b.setAttribute('aria-pressed', b.dataset.jetag === k));
+  $('#einheit').innerHTML = T(einheit);
+  $$('#saeulen > div').forEach((s, i) => { s.style.height = werte[i] / meiste * 100 + '%'; s.className = werte[i] === meiste ? 'top' : ''; s.firstChild.innerHTML = T([de[i], en[i]]); });
+  $('#saeulen').setAttribute('aria-label', de.map((w, i) => `${16 + i}.12.: ${w}`).join(', '));
+}
+$$('[data-jetag]').forEach(b => b.onclick = () => zeigeJeTag(b.dataset.jetag));
+zeigeJeTag('stunden');
+const anteil = d => Math.round(LAUF[d].reduce((s, [, l]) => s + l, 0) / 1.44), prozent = n => T([n + ' %', n + '%']);
+const ring = (n, dick) => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${50 - dick / 2}" stroke-width="${dick}"/><circle class="voll" cx="50" cy="50" r="${50 - dick / 2}" stroke-width="${dick}" pathLength="100" stroke-dasharray="${n} 100" transform="rotate(-90 50 50)"/></svg>`;
+$('#ring').innerHTML = ring(73, 11) + `<figcaption><b>${prozent(73)}</b>${T(['des Tages', 'of the day'])}</figcaption>`;
+
+// Rekorde. Beide Uhren gehen einmal in 24 Stunden herum, Mitternacht ist oben.
+const punktBei = (st, r) => { const w = st / 24 * 2 * Math.PI; return [120 + r * Math.sin(w), 120 - r * Math.cos(w)].map(x => x.toFixed(1)); };
+const ziffern = [0, 6, 12, 18].map(st => { const [x, y] = punktBei(st, 66); return `<text x="${x}" y="${+y + 5}">${st}</text>`; }).join('');
+const mitte = (gross, klein) => `<text class="gross" x="120" y="122">${gross}</text><text x="120" y="142">${klein}</text>`;
+const uhrLang = `<svg viewBox="0 0 240 240" aria-hidden="true"><circle class="bahn" cx="120" cy="120" r="96"/><path class="bogen" d="M${punktBei(13 / 6, 96)}A96 96 0 1 1 ${punktBei(125 / 6, 96)}"/>${ziffern}${mitte('18:40', 'h')}</svg>`;
+const belegt = new Set(LAUF['2026-12-27'].flatMap(([a, l]) => Array.from({ length: l }, (_, i) => (a + i + 42) % 144)));
+const uhrTag = `<svg viewBox="0 0 240 240" aria-hidden="true">${Array.from({ length: 144 }, (_, i) => { const st = (i + .5) / 6, [a, b] = punktBei(st, 86), [c, d] = punktBei(st, 106); return `<path class="${belegt.has(i) ? 'an' : 'aus'}" d="M${a} ${b}L${c} ${d}"/>`; }).join('')}${ziffern}${mitte('23:10', 'h')}</svg>`;
+// 106.219 Zeilen sind bei 45 je Blatt 2.360 Blatt, also 4,7 Pakete zu 500
+const pakete = `<svg viewBox="0 0 240 240" aria-hidden="true">${[1, 1, 1, 1, .72].map((h, i) => { const u = 216 - i * 41, k = 38 * h; return `<path class="papier" d="M34 ${u - k}h150v${k}H34z"/><path class="kante" d="m184 ${u - k} 24-14v${k}l-24 14z"/>${i === 4 ? `<path class="oben" d="m34 ${u - k} 24-14h150l-24 14z"/>` : ''}${h === 1 ? `<path class="band" d="M88 ${u - k}h42v${k}H88z"/>` : ''}`; }).join('')}</svg>`;
+$('#rekordliste').innerHTML = [
+  [uhrLang, ['Längster Lauf', 'Longest run'], ['18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.', '18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm.']],
+  [uhrTag, ['Vollster Tag', 'Fullest day'], ['Sonntag, 27. Dezember: 97 % des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.', 'Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty.']],
+  [pakete, ['Meiste Zeilen', 'Most lines'], ['106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.', '106,219 on Saturday 26 December. Printed out, that is almost five packs of paper.']],
+].map(([b, a, x]) => `<article>${b}<h3>${T(a)}</h3><p>${T(x)}</p></article>`).join('');
+// 11.741 Mio. gelesen zu 83,7 Mio. geschrieben: 140 zu 1, dazu das eine geschriebene
+$('#tokenbild').innerHTML = Array.from({ length: 141 }, (_, i) => `<rect x="${Math.floor(i / 3) * 20}" y="${i % 3 * 20}" width="16" height="16" rx="3" fill="${i === 140 ? '#ff9f0a' : '#4b7fd1'}"/>`).join('');
+// Ein Roman mit 90.000 Wörtern: 704.871 sind 7,8 Bände, der letzte ist erst zu 83 % voll
+$('#romane').innerHTML = `<path d="M0 262h440" stroke="#505053" stroke-width="2"/>` + ['#3f6fb5', '#5f8fd6', '#345c99', '#7aa6e6', '#4b7fd1', '#2f5590', '#6b9ae0'].map((f, i) => `<rect x="${22 + i * 50}" y="82" width="46" height="179" rx="3" fill="${f}"/><path d="M${22 + i * 50} 106h46M${22 + i * 50} 236h46" stroke="#ffffff55" stroke-width="3"/>`).join('')
+  + `<rect x="373" y="83" width="44" height="177" rx="3" fill="none" stroke="#6a6a6f" stroke-width="2" stroke-dasharray="5 5"/><rect x="372" y="112" width="46" height="149" rx="3" fill="#5f8fd6"/>`;
+$('#stapel').innerHTML = `<path d="M0 262h440" stroke="#505053" stroke-width="2"/><g fill="#d9d9d4">${Array.from({ length: 62 }, (_, i) => `<rect x="${60 + Math.sin(i * 2.3) * 2.5}" y="${258 - i * 4}" width="62" height="3.2"/>`).join('')}</g>
+  <g fill="#6d6d72"><rect x="180" y="113" width="230" height="7" rx="2"/><rect x="190" y="120" width="6" height="141"/><rect x="394" y="120" width="6" height="141"/><path d="M262 110h66v3h-66zM266 70h58v40h-58z"/></g><text x="91" y="282" visibility="hidden">.</text>`;
+$('#punkte').innerHTML = `<defs><pattern id="p" width="4.4" height="4.4" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1.45" fill="#5fd07e"/></pattern></defs><rect width="440" height="228.8" fill="url(#p)"/><rect y="228.8" width="356.4" height="4.4" fill="url(#p)"/>`;
+$('#tage').innerHTML = JE_TAG.zeilen[2].map((s, i) => `<span>${T([16 + i + '.', String(16 + i)])}</span>`).join('');
+
+function setzeSprache(s, merken) {
+  document.documentElement.lang = s;
+  if (merken) try { localStorage.setItem('sprache', s); } catch {}
+  $$('[data-sprache]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sprache === s));
+  $$('[data-bild]').forEach(b => { b.src = `bilder/${s === 'en' ? 'en/' : ''}${b.dataset.bild}`; });
+  $$('[data-alt]').forEach(b => { b.alt = JSON.parse(b.dataset.alt)[s === 'de' ? 0 : 1]; });
+}
+$$('[data-sprache]').forEach(b => b.onclick = () => {
+  // Was gerade oben im Fenster steht, bleibt dort, auch wenn der Text darüber länger oder kürzer wird
+  const da = $$('.blatt:not([hidden]) :is(h1, h2, h3, .station p, .fakten div, .neu li, tr)').find(e => e.getBoundingClientRect().bottom > 0 && e.offsetHeight);
+  const vorher = da && da.getBoundingClientRect().top;
+  setzeSprache(b.dataset.sprache, true);
+  if (da && scrollY > 0) scrollBy(0, da.getBoundingClientRect().top - vorher);
+  uhr();
+});
+
+// Jede Seite hat eine Führung: Die Leiste links zeigt nur ihre eigenen Punkte, und beim Scrollen läuft eine Marke mit
+const min = t => { const [a, b] = t.split(':'); return a * 60 + +b; };
+const tagKurz = d => T(['de-DE', 'en-GB'].map(l => new Date(d + 'T12:00Z').toLocaleDateString(l, { weekday: 'long', timeZone: 'UTC' })));
+const tagZahl = d => { const n = +d.slice(8); return T([`${n}.12.`, `${n} Dec`]); };
+const tageNeu = Object.keys(LAUF).sort().reverse();
+const SEITEN = {
+  kolleg: { kopf: ['Ein Dienstag mit Kolleg', 'A Tuesday with Kolleg'], punkte: STATIONEN.map(s => [s.id, s.farbe, s.zeit, T(s.kurz)]),
+    // zwischen zwei Stationen läuft die Uhr gleichmäßig weiter
+    marke: (i, anteil) => { const a = min(STATIONEN[i].zeit), b = STATIONEN[i + 1] ? min(STATIONEN[i + 1].zeit) : a, m = Math.floor((a + (b - a) * anteil) / 5) * 5;
+      return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); } },
+  fortschritt: { kopf: ['Tag für Tag zurück', 'Back in time'], punkte: tageNeu.map(d => ['tag-' + d, '#2f7bf6', tagZahl(d), tagKurz(d)]), marke: i => tagZahl(tageNeu[i]) },
+  versionen: { kopf: ['Neueste zuerst', 'Newest first'], punkte: VERSIONEN.map(([id, f, n, , , l]) => [id, f, typeof l[0] === 'number' && l.at(-1) > 3 ? `${l.at(-1)}–${l[0]}` : '0–3', T([['Am iPad', 'On the iPad'], ['Termine', 'Events'], ['Hausaufgaben', 'Homework'], ['Fenster', 'Window'], ['Anfang', 'Beginning']][VERSIONEN.findIndex(x => x[0] === id)])]),
+    marke: (i, anteil) => { const l = VERSIONEN[i][5], v = l[Math.min(l.length - 1, Math.floor(anteil * l.length))]; return typeof v === 'number' ? T(['Nr. ' + v, 'No. ' + v]) : v; } },
+  plan: { kopf: ['Der Weg', 'The road ahead'], punkte: [['im-bau', '#d9730d', '', T(PLAN[0][0])], ['als-naechstes', '#8d6a4c', '', T(PLAN[1][0])], ['spaeter', '#5d5d61', '', T(['Später', 'Later'])]],
+    marke: i => T([['Jetzt', 'Now'], ['Bald', 'Soon'], ['Später', 'Later']][i]) },
+  zahlen: { kopf: ['In Diagrammen', 'In charts'], punkte: [['arbeitszeit', '#6aa5ff', '', T(['Anteil am Tag', 'Share of the day'])], ['rekorde', '#ff9f0a', '', T(['Rekorde', 'Records'])], ['zeilen', '#8a8a8f', '', T(['Tag für Tag', 'Day by day'])], ['kosten', '#ffd257', '', T(['Kosten', 'Cost'])], ['tokens', '#4b7fd1', '', 'Tokens'], ['umfang', '#5fd07e', '', T(['Umfang', 'Size'])]],
+    // die gearbeiteten Stunden zählen von oben bis unten hoch
+    marke: (i, anteil, weg) => { const h = Math.round(226 * weg); return T([h + ' Std.', h + ' h']); } },
+};
+let seite = '';
+const lauf = () => $(seite === 'kolleg' ? '#lauf' : '#lauf-' + seite);
+const zeige = () => {
+  const h = location.hash.slice(1) || 'kolleg', ziel = SEITEN[h] ? null : document.getElementById(h);
+  const neu = SEITEN[h] ? h : ziel ? ziel.closest('.blatt').id.slice(2) : 'kolleg';
+  if (neu !== seite) {
+    seite = neu;
+    Object.keys(SEITEN).forEach(n => { $('#s-' + n).hidden = n !== seite; });
+    $$('nav a').forEach(a => a.getAttribute('href') === '#' + seite ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    $('#tag').innerHTML = `<h2>${T(SEITEN[seite].kopf)}</h2>` + SEITEN[seite].punkte.map(([id, f, z, n]) => `<a href="#${id}" style="--f:${f}"><time>${z}</time><span>${n}</span></a>`).join('');
+  }
+  if (ziel && ziel.tagName === 'DETAILS') ziel.open = true;
+  ziel ? ziel.scrollIntoView() : scrollTo(0, 0); uhr();
+};
+function uhr() {
+  const l = lauf(), y = l.querySelector('.jetzt').getBoundingClientRect().top, k = l.getBoundingClientRect();
+  const oben = [...l.querySelectorAll('.station, .halt')].map(s => s.getBoundingClientRect().top + 17);
+  let i = 0; oben.forEach((o, n) => { if (y >= o) i = n; });
+  // Ganz unten zählt der letzte Punkt, auch wenn er für die Marke zu kurz ist
+  const ende = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > 0;
+  if (ende) i = oben.length - 1;
+  const anteil = oben[i + 1] ? Math.max(0, Math.min(1, (y - oben[i]) / (oben[i + 1] - oben[i]))) : 0, weg = ende ? 1 : Math.max(0, Math.min(1, (y - k.top) / (k.height - 20)));
+  l.querySelector('.jetzt b').innerHTML = SEITEN[seite].marke(i, anteil, weg);
+  $$('.tag a').forEach((a, n) => a.classList.toggle('hier', n === i));
+}
+addEventListener('scroll', uhr, { passive: true }); addEventListener('resize', uhr); addEventListener('hashchange', zeige); addEventListener('toggle', uhr, true);
+setzeSprache(document.documentElement.lang);
+zeige(); addEventListener('load', zeige);
+</script>
+</body>
+</html>
