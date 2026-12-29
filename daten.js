@@ -3,8 +3,8 @@ const DATEN = {
 "gesamt":{
 "slots":1491,
 "zeilen":617380,
-"tokens":91784015,
-"cent":685184},
+"tokens":91795573,
+"cent":685349},
 "tage":[
 {"d":"2026-12-16","lauf":[[85,14],[101,1],[103,19],[124,1],[127,1],[130,1],[133,11]],"zeilen":28328,"tokens":3554469,"cent":18843},
 {"d":"2026-12-17","lauf":[[0,2],[4,1],[7,1],[10,3],[19,1],[23,9],[38,1],[40,2],[43,4],[49,10],[60,7],[68,8],[77,1],[79,7],[89,7],[97,1],[100,1],[103,1],[106,1],[109,13],[124,1],[127,1],[130,1],[133,1],[136,8]],"zeilen":14872,"tokens":4417227,"cent":30909},
@@ -19,7 +19,7 @@ const DATEN = {
 {"d":"2026-12-26","lauf":[[0,83],[85,1],[88,1],[91,28],[121,23]],"zeilen":106219,"tokens":8843685,"cent":69541},
 {"d":"2026-12-27","lauf":[[0,30],[31,1],[34,62],[97,8],[106,38]],"zeilen":79624,"tokens":7296484,"cent":60073},
 {"d":"2026-12-28","lauf":[[0,48],[49,16],[67,1],[69,57],[127,4],[133,11]],"zeilen":75003,"tokens":8504055,"cent":69415},
-{"d":"2026-12-29","lauf":[[0,71],[72,5],[79,21]],"zeilen":27378,"tokens":5614885,"cent":49535,"laeuft":true}],
+{"d":"2026-12-29","lauf":[[0,71],[72,5],[79,21]],"zeilen":27378,"tokens":5626443,"cent":49700,"laeuft":true}],
 "balken":{
 "art":"tag",
 "titel":["Tag für Tag","Day by day"],
@@ -119,12 +119,12 @@ const DATEN = {
 "als_naechstes":[{"szene":"laufend","breite":3,"titel":["Der laufende Termin","The current event"],"text":["Wie lange es noch geht, steht in der Menüleiste.","The menu bar shows how long it still takes."]},{"szene":"widgets","breite":3,"titel":["Widgets","Widgets"],"text":["Auch auf dem Sperrbildschirm.","On the lock screen as well."]},{"szene":"claude","breite":3,"titel":["Ein Bild aus Worten","A picture from words"],"text":["Beschreiben, was zu sehen sein soll, und Claude zeichnet es, am Mac und am iPad.","Describe what you want to see and Claude draws it, on the Mac and the iPad."]},{"szene":"layout","breite":3,"titel":["Eigenes Layout","Your own layout"],"text":["Zeigen, was du brauchst.","Show only what you need."]},{"szene":"version","breite":6,"titel":["Die erste feste Version","The first stable release"],"text":["Eine App für den Alltag, eine zweite zum Ausprobieren.","One app for every day, a second one for trying things out."]}],
 "spaeter":[{"titel":["Lernen","Studying"],"text":["Karteikarten und Probeklausuren aus den eigenen Unterlagen.","Flashcards and mock exams made from your own notes."]},{"titel":["Prüfungen und Noten","Exams and grades"],"text":["Termine, Anmeldung und Ergebnisse an einem Ort.","Dates, registration and results in one place."]},{"titel":["Prüfen vor der Abgabe","A check before handing in"],"text":["Fehlt eine Aufgabe, der Name oder eine Datei?","Is an exercise, your name or a file missing?"]},{"titel":["Neuigkeiten","News"],"text":["Ankündigungen und neue Dateien aus Moodle.","Announcements and new files from Moodle."]},{"titel":["Claude auf dem iPad","Claude on the iPad"],"text":["Erst über den Mac, danach über einen eigenen Server, der immer läuft.","First through the Mac, later through a home server that is always on."]},{"titel":["Freie Notizen","Free-form notes"],"text":["Schreibseiten, die zu keinem Blatt gehören.","Handwriting pages that don’t belong to a sheet."]},{"titel":["Präsentationen","Presentations"],"text":["Folien in Kolleg erstellen.","Create slides in Kolleg."]},{"titel":["Andere Designs","Other looks"],"text":["Hell, bunt oder ganz anders.","Light, colourful or something else entirely."]},{"titel":["Kolleg auf Englisch","Kolleg in English"],"text":["Diese Seite kann es schon.","This page already is."]}]},
 "zahlen":{
-"satz":["Claude hat an 14 Tagen <b>248 Stunden</b> an Kolleg gearbeitet, das sind <b>76&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>6.852&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>248 hours</b> over 14 days, or <b>76%</b> of the time. At list prices that would have cost <b>$6,852</b>, which is <b>$28</b> an hour."],
+"satz":["Claude hat an 14 Tagen <b>248 Stunden</b> an Kolleg gearbeitet, das sind <b>76&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>6.853&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>248 hours</b> over 14 days, or <b>76%</b> of the time. At list prices that would have cost <b>$6,853</b>, which is <b>$28</b> an hour."],
 "stunden":248,
 "anteil":76,
 "schnitt":["18 Std. 9 Min.","18 h 9 min"],
 "woche":["90&nbsp;%","90%"],
-"geld":[{"teile":[501629,183555],"texte":[["5.016&nbsp;$","$5,016"],["1.836&nbsp;$","$1,836"]]},{"teile":[1348,516],"texte":[["224 Std. 40 Min.","224 h 40 min"],["86 Std.","86 h"]]}],
+"geld":[{"teile":[501789,183560],"texte":[["5.018&nbsp;$","$5,018"],["1.836&nbsp;$","$1,836"]]},{"teile":[1348,517],"texte":[["224 Std. 40 Min.","224 h 40 min"],["86 Std. 10 Min.","86 h 10 min"]]}],
 "geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 248 Stunden.","The two often ran at the same time, so together they come to more than 248 hours."],
 "je_token":139,
 "tokentitel":["Für jedes geschriebene Token hat Claude 139 gelesen","For every token written, Claude has read 139"],
@@ -138,6 +138,6 @@ const DATEN = {
 "zeilensatz":["Ausgedruckt wäre das ein Stapel von etwa 1,37 Metern neben dem Schreibtisch.","Printed out, that is a stack about 1.37 metres high next to a desk."],
 "pruefungen":6130,
 "pruefungentitel":["6.130 Prüfungen","6,130 tests"],
-"stand":["Stand: 29. Dezember, 23:36 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Dienstag, der 29., lief da noch.","As of 29 December, 11:36 pm. A day runs from 7 am to 7 am. Tuesday the 29th was still running."],
+"stand":["Stand: 29. Dezember, 23:39 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Dienstag, der 29., lief da noch.","As of 29 December, 11:39 pm. A day runs from 7 am to 7 am. Tuesday the 29th was still running."],
 "rekorde":{"lauf":{"von":130,"dauer":1120,"kurz":"18:40","satz":["18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.","18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm."]},"tag":{"stelle":11,"kurz":"23:10","satz":["Sonntag, 27. Dezember: 97&nbsp;% des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.","Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty."]},"zeilen":{"pakete":4.72,"satz":["106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.","106,219 on Saturday 26 December. Printed out, that is almost five packs of paper."]}}}
 };
