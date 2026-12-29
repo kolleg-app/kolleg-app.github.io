@@ -50,3 +50,13 @@
 .s-abgabe { display: flex; align-items: center; gap: 13px; padding: 10px 14px; border-radius: 10px; background: #2a2a2c; } .s-abgabe b, .s-abgabe span { display: block; } .s-abgabe span { color: #a5a5aa; }
 .s-abgabe i { display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid #77777c; border-radius: 50%; } .s-abgabe.fertig i { border-color: #30c152; background: #30c152; } .s-abgabe.fertig i::after { content: ""; width: 5px; height: 10px; margin-top: -3px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); } .s-abgabe.fertig b { color: #a5a5aa; text-decoration: line-through; }
 .szene .s-linie { width: 88%; stroke: #a5a5aa; stroke-width: 2; }
+.s-symbol { display: grid; gap: 13px; padding: 14px 15px; } .s-eingabe { padding: 7px 11px; border-radius: 8px; background: #1c1c1e; white-space: nowrap; }
+.s-drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; } .s-drei span { display: grid; place-items: center; height: 62px; border-radius: 10px; background: #38383b; }
+.szene .s-drei svg { width: 36px; stroke: #3cc95e; stroke-width: 1.4; } .s-drei .an { box-shadow: 0 0 0 2px var(--blau); }
+.s-farben { display: flex; justify-content: space-between; } .s-farben i { width: 20px; height: 20px; border-radius: 50%; } .s-farben .hier { box-shadow: 0 0 0 2px #2a2a2c, 0 0 0 4px #f0f0f0; }
+.s-farben .bunt { background: conic-gradient(#ff5f57, #ffbd2e, #30d158, #40c8e0, #0a84ff, #bf5af2, #ff5f57); }
+.sz-start figure { flex: none; width: 136px; margin: 0; font-size: 15px; font-weight: 600; text-align: center; } .sz-start img { display: block; width: 84px; height: 84px; margin: 0 auto 9px; }
+.sz-start .s-blatt { width: min(60%, 250px); } .s-schritt { display: flex; align-items: center; gap: 11px; min-height: 42px; white-space: nowrap; } .s-schritt + .s-schritt { border-top: 1px solid #ffffff14; }
+.s-schritt i { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border: 2px solid #77777c; border-radius: 50%; } .s-schritt.dran { font-weight: 600; } .s-schritt.dran i { border-color: var(--blau); }
+.s-schritt.fertig { color: #a5a5aa; } .s-schritt.fertig i { border-color: #30c152; background: #30c152; }
+.s-schritt.fertig i::after { content: ""; width: 8px; height: 4px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }

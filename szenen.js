@@ -6,6 +6,7 @@ const schalter = (n, an) => `<div class="s-reihe"><span>${n}</span><i class="s-s
 const zeile = (a, b) => `<div class="s-reihe"><span>${a}</span><em>${b}</em></div>`;
 const titel = (f, n) => `<div class="s-titel"><i style="background:${f}"></i>${n}</div>`;
 const termin = (f, name, unten, art = '') => `<div class="s-termin ${art}" style="--f:${f}"><b>${name}</b><span>${unten}</span></div>`;
+const schritt = (n, art) => `<div class="s-schritt ${art}"><i></i>${n}</div>`;
 
 const SZENEN = {
   mitlesen: `<div class="s-ipad"><div class="s-karo">${strich()}</div></div><div class="s-mac"><div class="s-kopf"><i></i><i></i><i></i></div><div class="s-karo">${strich()}</div></div>`,
@@ -27,6 +28,8 @@ const SZENEN = {
   haken: `<div class="s-spalte"><div class="s-abgabe fertig"><i></i><div><b>Blatt 4</b><span>AUTO, erledigt</span></div></div><div class="s-abgabe"><i></i><div><b>Übung 4</b><span>SYS, morgen 23:59</span></div></div></div>`,
   rechte: `<div class="s-blatt">${schalter('Moodle lesen', 1)}${schalter('Blätter ablegen', 1)}${schalter('Mitteilungen', 0)}${schalter('Claude im Kursordner', 0)}</div>`,
   feld: `<div class="s-blatt">${titel('#6cb8ff', 'ROBO Labor')}${zeile('Dienstag', '15:00–16:30')}${zeile('Raum', 'Linde')}${zeile('Gilt', 'nur diesmal')}</div>`,
+  symbol: `<div class="s-blatt s-symbol"><div class="s-eingabe">Eine Wolke mit einer Messkurve</div><div class="s-drei"><span class="an"><svg viewBox="0 0 20 20"><path d="M5.9 10.4a3.2 3.2 0 0 1-.2-6.3 4.5 4.5 0 0 1 8.5 1 2.7 2.7 0 0 1-.1 5.300z"/><path d="M2.5 15.5h2.700l1.500-2 2.4 4 2.300-3.5 1.3 1.5h4.800"/></svg></span><span><svg viewBox="0 0 20 20"><circle cx="10" cy="10.5" r="6.8"/><path d="M5.8 12.600c1.3-.2 2-2.8 3.3-2.7 1.2.1 1.5 1.7 2.6 1.5 1.2-.2 1.7-3.5 3-4.1"/><path d="M14.7 9.300V7.300h-2"/></svg></span><span><svg viewBox="0 0 20 20"><path d="M5.9 11.400a3.2 3.2 0 0 1-.2-6.3 4.5 4.5 0 0 1 8.5 1 2.7 2.7 0 0 1-.1 5.300z"/><path d="M5.5 17.400v-2.400M8.5 17.400v-3.600M11.5 17.400v-2.900M14.5 17.400v-4.3"/></svg></span></div><div class="s-farben"><i style="background:#6e99f7"></i><i style="background:#85c2fc"></i><i style="background:#3cc95e" class="hier"></i><i style="background:#cca10c"></i><i style="background:#e8957e"></i><i style="background:#f06fa9"></i><i style="background:#cf90d9"></i><i class="bunt"></i></div><div class="s-knopf">Symbol verwenden</div></div>`,
+  start: `<figure><img src="bilder/logo.png" alt=""><figcaption>Willkommen bei Kolleg</figcaption></figure><div class="s-blatt">${schritt('Semester anlegen', 'fertig')}${schritt('Ersten Kurs anlegen', 'fertig')}${schritt('Mit Moodle verbinden', 'dran')}${schritt('Tutor einrichten', '')}</div>`,
   geraete: `<svg class="s-linie" viewBox="0 0 220 120"><rect x="6" y="14" width="124" height="78" rx="7"/><path d="M0 98h136"/><rect x="142" y="34" width="44" height="62" rx="6"/><rect x="194" y="52" width="22" height="44" rx="5"/></svg>`,
 };
 const EN = {
@@ -39,6 +42,8 @@ const EN = {
   'In der Schublade liegen Socken.': 'There are socks in the drawer.', 'Socken im Schrank': 'Socks in the wardrobe', 'Verwerfen': 'Discard', 'Behalten': 'Keep', 'Wie kommt die Tabelle in die Mitte?': 'How do I centre the table?',
   'Setz <code>#align(center)</code> davor.': 'Put <code>#align(center)</code> in front of it.', 'erledigt': 'done', 'Moodle lesen': 'Read Moodle', 'Blätter ablegen': 'Save sheets', 'Mitteilungen': 'Notifications',
   'Claude im Kursordner': 'Claude in the course folder', 'Dienstag': 'Tuesday', 'Gilt': 'Applies', 'nur diesmal': 'just this once', 'Vorlesung': 'Lecture', 'Labor': 'Lab', 'Blatt': 'Sheet', 'Übung': 'Exercise',
+  'Eine Wolke mit einer Messkurve': 'A cloud with a chart line', 'Symbol verwenden': 'Use icon', 'Willkommen bei Kolleg': 'Welcome to Kolleg',
+  'Semester anlegen': 'Create a semester', 'Ersten Kurs anlegen': 'Create the first course', 'Mit Moodle verbinden': 'Connect to Moodle', 'Tutor einrichten': 'Set up the tutor',
   'Eiche': 'Oak', 'Linde': 'Lime', 'Buche': 'Beech', 'bilder/iphone.png': 'bilder/en/iphone.png',
 };
 const EN_SUCHE = new RegExp(Object.keys(EN).sort((a, b) => b.length - a.length).map(w => '(?<![A-Za-zÄÖÜäöüß])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-zäöüß])').join('|'), 'g');
