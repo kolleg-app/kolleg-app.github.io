@@ -87,6 +87,7 @@
   .tagblock h2 { font-size: 21px; font-weight: 700; } .tagblock > summary > span { color: var(--leise); font-size: 14.5px; }
   .streifen { grid-column: 1 / -1; order: 2; display: block; width: 100%; height: 12px; border-radius: 4px; background: #2b2b2d; }
   .streifen rect { fill: #6aa5ff; }
+  .tagblock .tagblock { margin-left: 22px; padding-bottom: 6px; } .tagblock .tagblock h3 { font-size: 17px; font-weight: 650; } .tagblock .tagblock > summary { padding: 13px 0; }
   .stunden { display: none; position: relative; grid-column: 1 / -1; order: 3; height: 16px; color: var(--leise); font-size: 12.5px; font-variant-numeric: tabular-nums; } .tagblock[open] > summary .stunden { display: block; }
   .stunden i { position: absolute; left: 0; font-style: normal; } .stunden i:nth-child(n+2) { transform: translateX(-50%); } .stunden i:nth-child(2) { left: 25%; } .stunden i:nth-child(3) { left: 50%; } .stunden i:nth-child(4) { left: 75%; } .stunden i:nth-child(5) { left: auto; right: 0; transform: none; }
   .neu { padding: 0 0 26px; list-style: none; }
@@ -97,13 +98,16 @@
   .neu img { display: block; width: 100%; max-width: 620px; height: auto; margin-top: 14px; border-radius: 10px; box-shadow: 0 0 0 1px #3c3c3e; }
   /* Fortschritt: ein kleines Bild neben dem Eintrag, Kleinigkeiten zusammengefasst */
   .neu li.mitbild { grid-template-columns: 5.5em 1fr 320px; align-items: start; gap: 2px 18px; padding: 18px 0; } .neu .mitbild .szene { height: 196px; margin-left: 14px; padding: 16px; font-size: 12.5px; gap: 14px; }
-  
+  /* Zwischen schmalem Fenster und Telefon passt das kleine Bild nicht mehr daneben, dann steht es darunter */
+  @media (max-width: 1020px) { .neu li.mitbild { grid-template-columns: 5.5em 1fr; } .neu .mitbild .szene { grid-column: 2; max-width: 360px; margin: 12px 0 0; } }
   .mehr { margin: 6px 0 0 calc(5.5em + 18px); padding: 14px 0; color: var(--leise); font-size: 15px; } .mehr summary { max-width: 46em; cursor: pointer; list-style: none; } .mehr summary::-webkit-details-marker { display: none; } .mehr summary:hover { color: #d0d0d4; } .mehr summary b { color: #c9c9cd; font-weight: 600; }
   .mehr ul { padding: 8px 0 0; list-style: none; } .mehr li { display: block; padding: 5px 0; } .mehr li b { display: inline; color: #e2e2e5; font-size: 15px; font-weight: 600; }
 
   /* Versionen */
-  .tuerme { display: grid; grid-template-columns: repeat(13, 1fr); align-items: end; gap: 0 12px; margin: 46px 0 70px; } .turm { display: grid; gap: 4px; } .turm > span { padding-top: 8px; border-top: 1px solid #505053; color: var(--leise); font-size: 13px; text-align: center; margin: 2px -6px 0; }
+  .tuerme { display: grid; grid-template-columns: repeat(var(--n), minmax(26px, 1fr)); align-items: end; gap: 0 12px; margin: 46px -6px 70px; padding: 0 6px; overflow-x: auto; } .turm { display: grid; gap: 4px; } .turm > span { padding-top: 8px; border-top: 1px solid #505053; color: var(--leise); font-size: 13px; text-align: center; margin: 2px -6px 0; }
   .turm a { display: grid; place-content: center; height: 29px; border-radius: 6px; background: var(--f); color: #131314; font-size: 13.5px; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; } .turm a:hover { background: #fff; }
+  /* Ab drei Wochen steht ein Turm für eine Woche oder einen Monat: mehrere Nummern nebeneinander, von unten nach oben */
+  .turm .viele { display: flex; flex-wrap: wrap-reverse; gap: 4px; } .turm .viele a { flex: 0 0 38px; }
   .kapitel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 44px; margin-top: 22px; } .kapitel > img { display: block; width: 100%; height: auto; max-height: 380px; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 0 0 1px #3c3c3e; }
   .kapitel details { border-top: 1px solid var(--linie); scroll-margin-top: 40px; } .kapitel details:first-child { border-top: 0; } .kapitel summary { display: grid; grid-template-columns: 3.1em 1fr; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; cursor: pointer; list-style: none; font-size: 16.5px; font-weight: 600; line-height: 1.3; } .kapitel summary::-webkit-details-marker { display: none; } .kapitel summary:hover { color: #fff; }
   .kapitel summary i { padding: 3px 0; border-radius: 6px; background: var(--f); color: #131314; font-size: 13.5px; font-style: normal; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
@@ -154,6 +158,7 @@
   .wahl button { padding: 6px 14px; border: 0; border-radius: 7px; background: none; color: #c9c9cd; font: 600 14px/1.3 inherit; font-family: inherit; cursor: pointer; } .wahl button:hover { color: #fff; } .wahl button[aria-pressed="true"] { background: #48484c; color: #fff; }
   .saeulen span { position: absolute; left: 0; right: 0; top: -24px; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
   .tage { display: flex; gap: 1.2%; color: var(--leise); font-size: 13px; line-height: 30px; text-align: center; } .tage span { flex: 1; }
+  @media (max-width: 1100px) { .saeulen.eng span { display: none; } .saeulen.eng .top span { display: block; left: -20px; right: -20px; } .saeulen.eng .top span span { display: inline; } .eng + .tage { font-size: 11px; } }
   .klein { max-width: 42em; margin-top: 14px; color: var(--leise); font-size: 14px; }
 
   @media (max-width: 860px) {
@@ -167,7 +172,7 @@
     .station h2 { font-size: 23px; line-height: 29px; }
     .station .rahmen { margin-right: -20px; overflow-x: auto; } .station .rahmen img { width: 720px; max-width: none; box-shadow: 0 0 0 1px #3c3c3e; }
     .station .rahmen img.ipad { width: 560px; }
-    .neu li.mitbild { grid-template-columns: 1fr; } .neu .mitbild .szene { width: 100%; height: 220px; margin: 12px 0 0; } .mehr { margin-left: 0; }
+    .neu li.mitbild { grid-template-columns: 1fr; } .neu .mitbild .szene { grid-column: 1; max-width: none; width: 100%; height: 220px; margin: 12px 0 0; } .mehr { margin-left: 0; }
     .raster { gap: 34px 0; } .raster article { grid-column: 1 / -1; } .sz-mitlesen { height: 230px; padding: 20px 14px; } .s-ausklapp { margin-right: 14px; } .paar, .anteil, .rekorde { grid-template-columns: 1fr; }
     .geld p { padding: 11px 12px; font-size: 13px; } .geld b { font-size: 17px; }
     .sprache.oben { display: flex; margin: 0 0 26px auto; } .station .rahmen img.iphone { width: 100%; }
@@ -216,33 +221,33 @@
     <p class="dazu"><span lang="de">Woran gerade gebaut wird und was danach kommt. Feste Termine gibt es nicht, und die Reihenfolge kann sich ändern.</span><span lang="en">What is being built and what comes after. There are no fixed dates, and the order may change.</span></p><div class="tageslauf" id="lauf-plan"><div class="jetzt" aria-hidden="true"><b></b></div></div></section>
 
   <section class="blatt" id="s-zahlen" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div><h1><span lang="de">Zahlen</span><span lang="en">Numbers</span></h1>
-    <p class="satz"><span lang="de">Claude hat an 13 Tagen <b>226 Stunden</b> an Kolleg gearbeitet, das sind <b>73&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>6.166&nbsp;$</b> gekostet, also <b>27&nbsp;$</b> die Stunde.</span><span lang="en">Claude has worked on Kolleg for <b>226 hours</b> over 13 days, or <b>73%</b> of the time. At list prices that would have cost <b>$6,166</b>, which is <b>$27</b> an hour.</span></p>
+    <p class="satz" id="satz"></p>
     <div class="tageslauf" id="lauf-zahlen"><div class="jetzt" aria-hidden="true"><b></b></div>
     <div class="gruppe halt" id="arbeitszeit"><h2><span lang="de">Wie viel vom Tag Claude läuft</span><span lang="en">How much of the day Claude is running</span></h2>
-      <div class="anteil"><figure id="ring"></figure><dl><div><dt><span lang="de">am Tag im Schnitt</span><span lang="en">a day on average</span></dt><dd><span lang="de">17 Std. 25 Min.</span><span lang="en">17 h 25 min</span></dd></div><div><dt><span lang="de">in den letzten sieben Tagen</span><span lang="en">over the last seven days</span></dt><dd><span lang="de">85&nbsp;%</span><span lang="en">85%</span></dd></div></dl></div>
+      <div class="anteil"><figure id="ring"></figure><dl><div><dt><span lang="de">am Tag im Schnitt</span><span lang="en">a day on average</span></dt><dd id="schnitt"></dd></div><div><dt><span lang="de">in den letzten sieben Tagen</span><span lang="en">over the last seven days</span></dt><dd id="woche"></dd></div></dl></div>
       <p class="klein"><span lang="de">Jeden Tag einzeln, mit Uhrzeiten, gibt es unter <a href="#fortschritt">Fortschritt</a>.</span><span lang="en">Every single day, with the exact hours, is listed under <a href="#fortschritt">Progress</a>.</span></p></div>
     <div class="gruppe halt" id="rekorde"><h2><span lang="de">Rekorde</span><span lang="en">Records</span></h2><div class="rekorde" id="rekordliste"></div></div>
-    <div class="gruppe halt" id="zeilen"><h2><span lang="de">Tag für Tag</span><span lang="en">Day by day</span></h2><div class="wahl" id="wahl" role="group"></div><p class="einheit" id="einheit"></p>
+    <div class="gruppe halt" id="zeilen"><h2 id="balkentitel"></h2><div class="wahl" id="wahl" role="group"></div><p class="einheit" id="einheit"></p>
       <div class="saeulen" id="saeulen" role="img" style="margin-top:44px"></div><div class="tage" id="tage" aria-hidden="true"></div></div>
-    <div class="gruppe halt" id="kosten"><h2><span lang="de">Bauen und planen</span><span lang="en">Building and planning</span></h2><div class="geld">
-      <div><p style="flex:4388"><span lang="de">Bau</span><span lang="en">Building</span><b><span lang="de">4.388&nbsp;$</span><span lang="en">$4,388</span></b></p><p style="flex:1778"><span lang="de">Planung</span><span lang="en">Planning</span><b><span lang="de">1.778&nbsp;$</span><span lang="en">$1,778</span></b></p></div>
-      <div><p style="flex:2025"><span lang="de">Bau</span><span lang="en">Building</span><b><span lang="de">202 Std. 30 Min.</span><span lang="en">202 h 30 min</span></b></p><p style="flex:795"><span lang="de">Planung</span><span lang="en">Planning</span><b><span lang="de">79 Std. 30 Min.</span><span lang="en">79 h 30 min</span></b></p></div></div>
-      <p class="klein"><span lang="de">Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 226 Stunden.</span><span lang="en">The two often ran at the same time, so together they come to more than 226 hours.</span></p></div>
-    <div class="gruppe halt" id="tokens"><h2><span lang="de">Für jedes geschriebene Token hat Claude 140 gelesen</span><span lang="en">For every token written, Claude has read 140</span></h2>
-      <svg id="tokenbild" viewBox="0 0 940 60" aria-hidden="true"></svg>
-      <div class="tokenzahl"><p><b><span lang="de">11,7 Milliarden</span><span lang="en">11.7 billion</span></b> <span lang="de">gelesen</span><span lang="en">read</span></p><p><b><span lang="de">84 Millionen</span><span lang="en">84 million</span></b> <span lang="de">geschrieben</span><span lang="en">written</span></p></div>
+    <div class="gruppe halt" id="kosten"><h2><span lang="de">Bauen und planen</span><span lang="en">Building and planning</span></h2><div class="geld" id="geld"></div>
+      <p class="klein" id="geldsatz"></p></div>
+    <div class="gruppe halt" id="tokens"><h2 id="tokentitel"></h2>
+      <svg id="tokenbild" aria-hidden="true"></svg>
+      <div class="tokenzahl"><p><b id="gelesen"></b> <span lang="de">gelesen</span><span lang="en">read</span></p><p><b id="geschrieben"></b> <span lang="de">geschrieben</span><span lang="en">written</span></p></div>
       <p class="klein"><span lang="de">Ein Token ist ein Stück Text, oft ein kurzes Wort oder ein Teil davon. Gelesen wird so viel, weil Claude bei jedem Schritt den ganzen Chat noch einmal durchgeht.</span><span lang="en">A token is a piece of text, often a short word or part of one. The reading adds up because Claude goes through the whole chat again at every step.</span></p></div>
-    <div class="paar halt" id="umfang"><div><h2><span lang="de">704.871 Wörter Doku</span><span lang="en">704,871 words of docs</span></h2><p><span lang="de">So viel wie in fast acht Romanen. Wer alles liest, braucht etwa 47 Stunden.</span><span lang="en">As much as almost eight novels. Reading it all would take about 47 hours.</span></p><svg id="romane" viewBox="0 0 440 280" aria-hidden="true"></svg></div><div><h2><span lang="de">560.052 Zeilen</span><span lang="en">560,052 lines</span></h2><p><span lang="de">Ausgedruckt wäre das ein Stapel von etwa 1,24 Metern neben dem Schreibtisch.</span><span lang="en">Printed out, that is a stack about 1.24 metres high next to a desk.</span></p><svg id="stapel" viewBox="0 0 440 280" aria-hidden="true"></svg></div>
-      <div><h2><span lang="de">5.281 Prüfungen</span><span lang="en">5,281 tests</span></h2><p><span lang="de">Jeder Punkt ist eine. Jede neue Version muss alle bestehen.</span><span lang="en">Each dot is one. Every new version has to pass them all.</span></p><svg id="punkte" viewBox="0 0 440 280" aria-hidden="true"></svg></div></div>
+    <div class="paar halt" id="umfang"><div><h2 id="woerter"></h2><p id="woertersatz"></p><svg id="romane" viewBox="0 0 440 280" aria-hidden="true"></svg></div><div><h2 id="zeilenzahl"></h2><p id="zeilensatz"></p><svg id="stapel" viewBox="0 0 440 280" aria-hidden="true"></svg></div>
+      <div><h2 id="pruefungentitel"></h2><p><span lang="de">Jeder Punkt ist eine. Jede neue Version muss alle bestehen.</span><span lang="en">Each dot is one. Every new version has to pass them all.</span></p><svg id="punkte" viewBox="0 0 440 280" aria-hidden="true"></svg></div></div>
     </div>
-    <p class="klein" style="margin-top:44px"><span lang="de">Stand: 29. Dezember, 0:21 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Montag, der 28., lief da noch. Beim Papier sind 45 Zeilen je Blatt gerechnet, einseitig bedruckt, beim Lesen 250 Wörter in der Minute und 90.000 je Roman.</span><span lang="en">As of 29 December, 12:21 am. A day runs from 7 am to 7 am. Monday the 28th was still running. The paper figures assume 45 lines per sheet, printed on one side; reading assumes 250 words a minute and 90,000 per novel.</span></p></section>
+    <p class="klein" style="margin-top:44px"><span id="stand"></span> <span lang="de">Beim Papier sind 45 Zeilen je Blatt gerechnet, einseitig bedruckt, beim Lesen 250 Wörter in der Minute und 90.000 je Roman.</span><span lang="en">The paper figures assume 45 lines per sheet, printed on one side; reading assumes 250 words a minute and 90,000 per novel.</span></p></section>
 </main>
 <script src="szenen.js"></script>
 <script src="inhalt.js"></script>
+<script src="daten.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const T = ([de, en]) => de === en ? de : `<span lang="de">${de}</span><span lang="en">${en}</span>`;
 const bild = (datei, art, alt) => `<img src="" data-bild="${datei}" ${art ? `class="${art}"` : ''} data-alt='${JSON.stringify(alt).replace(/'/g, '&#39;')}' alt="">`;
+const { tage: TAGE, balken: BALKEN, liste: LISTE, neues: NEUES, kapitel: KAPITEL, plan: PLAN, zahlen: ZAHLEN } = DATEN;
 const zeilen = f => f.map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${T(b)}</dd></div>`).join('');
 
 $('#lauf').insertAdjacentHTML('beforeend', STATIONEN.map((s, i) => `<article class="station${i === STATIONEN.length - 1 ? ' ende' : ''}${s.bild ? '' : ' ohnebild'}" id="${s.id}" style="--f:${s.farbe}">
@@ -250,79 +255,111 @@ $('#lauf').insertAdjacentHTML('beforeend', STATIONEN.map((s, i) => `<article cla
 $('#rechte').innerHTML = zeilen(RECHTE);
 const STAND = { 2: ['ja', ['geht', 'yes']], 1: ['sehen', ['nur ansehen', 'view only']], 0: ['bau', ['im Bau', 'being built']], '-1': ['', ['noch nicht', 'not yet']] };
 $('#geraete').innerHTML = GERAETE.map(([n, ...g]) => `<tr><th scope="row">${T(n)}</th>${g.map(x => `<td class="${STAND[x][0]}">${T(STAND[x][1])}</td>`).join('')}</tr>`).join('');
-$('#lauf-plan').insertAdjacentHTML('beforeend', PLAN.map(([n, l], i) => `<div class="gruppe halt" id="${['im-bau', 'als-naechstes'][i]}"><h2>${T(n)}</h2><div class="raster">${l.map(([s, b, a, x]) => `<article style="--b:${b}">${szene(s)}<h3>${T(a)}</h3><p>${T(x)}</p></article>`).join('')}</div></div>`).join('')
-  + `<div class="gruppe halt" id="spaeter"><h2>${T(['Später', 'Later'])}</h2><div class="spaeter">${SPAETER.map(([a], i) => `<button type="button" aria-pressed="${!i}" data-spaeter="${i}">${T(a)}</button>`).join(', ')}</div><p class="spaeter-text" aria-live="polite">${T(SPAETER[0][1])}</p></div>`);
-$$('[data-spaeter]').forEach(b => b.onclick = () => { $$('[data-spaeter]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.spaeter-text').innerHTML = T(SPAETER[b.dataset.spaeter][1]); });
+$('#lauf-plan').insertAdjacentHTML('beforeend', [['im-bau', ['Gerade im Bau', 'Being built now'], PLAN.im_bau], ['als-naechstes', ['Als Nächstes', 'Up next'], PLAN.als_naechstes]].map(([id, n, l]) => `<div class="gruppe halt" id="${id}"><h2>${T(n)}</h2><div class="raster">${l.map(k => `<article style="--b:${k.breite}">${szene(k.szene)}<h3>${T(k.titel)}</h3><p>${T(k.text)}</p></article>`).join('')}</div></div>`).join('')
+  + `<div class="gruppe halt" id="spaeter"><h2>${T(['Später', 'Later'])}</h2><div class="spaeter">${PLAN.spaeter.map((p, i) => `<button type="button" aria-pressed="${!i}" data-spaeter="${i}">${T(p.titel)}</button>`).join(', ')}</div><p class="spaeter-text" aria-live="polite">${T(PLAN.spaeter[0].text)}</p></div>`);
+$$('[data-spaeter]').forEach(b => b.onclick = () => { $$('[data-spaeter]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.spaeter-text').innerHTML = T(PLAN.spaeter[b.dataset.spaeter].text); });
 
 // Fortschritt: ein Tag geht wie der Streifen von 7 bis 7 Uhr
 const tagVon = z => { const d = new Date(z + ':00Z'); d.setUTCHours(d.getUTCHours() - 7); return d.toISOString().slice(0, 10); };
 const datum = d => ['de-DE', 'en-GB'].map(l => new Date(d + 'T12:00Z').toLocaleDateString(l, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }));
 // Was nach Mitternacht kam, steht mit dem Wochentag da
 const uhrzeit = (z, d) => z.slice(0, 10) === d ? z.slice(11) : T(['de-DE', 'en-GB'].map(l => new Date(z + ':00Z').toLocaleDateString(l, { weekday: 'short', timeZone: 'UTC' }) + ' ' + z.slice(11)));
-$('#lauf-fortschritt').insertAdjacentHTML('beforeend', Object.keys(LAUF).sort().reverse().map((d, i) => {
-  const m = LAUF[d].reduce((a, [, l]) => a + l * 10, 0), h = Math.floor(m / 60), r = m % 60, n = NEU.filter(e => tagVon(e[0]) === d), gross = n.filter(e => e[1]), klein = n.filter(e => !e[1]);
-  return `<details class="tagblock halt" id="tag-${d}"${i < 2 ? ' open' : ''}><summary><h2>${T(datum(d))}</h2><span>${T([`${h} Std.${r ? ` ${r} Min.` : ''} gearbeitet, ${Math.round(m / 14.4)} %`, `${h} h${r ? ` ${r} min` : ''} of work, ${Math.round(m / 14.4)}%`])}</span>
-    <svg class="streifen" viewBox="0 0 144 10" preserveAspectRatio="none" aria-hidden="true">${LAUF[d].map(([a, l]) => `<rect x="${a}" y="0" width="${l}" height="10"/>`).join('')}</svg>
+// Tage a bis b zusammen: gearbeitete Stunden und der Streifen dazu, ein Schritt sind zehn Minuten
+const schritte = (a, b = a) => TAGE.slice(a, b + 1).reduce((s, t) => s + t.lauf.reduce((x, [, l]) => x + l, 0), 0);
+const gearbeitet = (a, b = a) => { const m = schritte(a, b) * 10, h = Math.floor(m / 60), r = m % 60, p = Math.round(m / 14.4 / (b - a + 1));
+  return T([`${h || !r ? h + ' Std.' : ''}${h && r ? ' ' : ''}${r ? r + ' Min.' : ''} gearbeitet, ${p} %`, `${h || !r ? h + ' h' : ''}${h && r ? ' ' : ''}${r ? r + ' min' : ''} of work, ${p}%`]); };
+const streifen = (a, b = a) => `<svg class="streifen" viewBox="0 0 ${144 * (b - a + 1)} 10" preserveAspectRatio="none" aria-hidden="true">${TAGE.slice(a, b + 1).map((t, i) => t.lauf.map(([x, l]) => `<rect x="${144 * i + x}" y="0" width="${l}" height="10"/>`).join('')).join('')}</svg>`;
+const ohneNeues = (i, klein) => TAGE[i].laeuft ? (klein ? '' : ['Heute ist noch nichts Neues dazugekommen.', 'Nothing new yet today.'])
+  : schritte(i) ? ['An diesem Tag wurde geplant und vorbereitet.', 'This day went into planning and groundwork.'] : ['An diesem Tag wurde nicht gearbeitet.', 'No work on this day.'];
+const tagblock = (i, art, h, offen) => {
+  const d = TAGE[i].d, n = NEUES.filter(e => tagVon(e.zeit) === d), gross = n.filter(e => e.gross), klein = n.filter(e => !e.gross), leer = ohneNeues(i, klein.length);
+  return `<details class="tagblock${art}" id="tag-${d}"${offen ? ' open' : ''}><summary><${h}>${T(datum(d))}</${h}><span>${gearbeitet(i)}</span>
+    ${streifen(i)}
     <div class="stunden" aria-hidden="true">${[['7 Uhr', '7 am'], ['13', '1 pm'], ['19', '7 pm'], ['1', '1 am'], ['7 Uhr', '7 am']].map(x => `<i>${T(x)}</i>`).join('')}</div></summary>
-    <ul class="neu">${gross.map(e => { const s = DAZU[e[2][0]]; return `<li class="${s ? 'mitbild' : ''}"><time>${uhrzeit(e[0], d)}</time><div><b>${T(e[2])}</b> <p>${T(e[3])}</p>${e[5] ? bild(e[5], '', e[2]) : ''}</div>${s ? szene(s) : ''}</li>`; }).join('')
-      || `<li><time></time><p>${T(['An diesem Tag wurde geplant und vorbereitet.', 'This day went into planning and groundwork.'])}</p></li>`}</ul>${klein.length ? `<details class="mehr"><summary><b>${T(['Außerdem:', 'Also:'])}</b> ${T([0, 1].map(k => klein.map(e => e[2][k]).join(', ')))}</summary><ul>${klein.map(e => `<li><b>${T(e[2])}.</b> ${T(e[3])}</li>`).join('')}</ul></details>` : ''}</details>`; }).join(''));
+    <ul class="neu">${gross.map(e => `<li class="${e.szene ? 'mitbild' : ''}"><time>${uhrzeit(e.zeit, d)}</time><div><b>${T(e.titel)}</b> <p>${T(e.text)}</p>${e.bild ? bild(e.bild, '', e.titel) : ''}</div>${e.szene ? szene(e.szene) : ''}</li>`).join('')
+      || (leer ? `<li><time></time><p>${T(leer)}</p></li>` : '')}</ul>${klein.length ? `<details class="mehr"><summary><b>${T(['Außerdem:', 'Also:'])}</b> ${T([0, 1].map(k => klein.map(e => e.titel[k]).join(', ')))}</summary><ul>${klein.map(e => `<li><b>${T(e.titel)}.</b> ${T(e.text)}</li>`).join('')}</ul></details>` : ''}</details>`; };
+// Ältere Tage stehen in ihrer Woche oder ihrem Monat und klappen dort auf
+$('#lauf-fortschritt').insertAdjacentHTML('beforeend', LISTE.map((g, n) => g.art === 'tag' ? tagblock(g.von, ' halt', 'h2', n < 2)
+  : `<details class="tagblock halt" id="${g.id}"><summary><h2>${T(g.kopf)}</h2><span>${gearbeitet(g.von, g.bis)}</span>${streifen(g.von, g.bis)}</summary>${Array.from({ length: g.bis - g.von + 1 }, (_, i) => tagblock(g.bis - i, '', 'h3', false)).join('')}</details>`).join(''));
 
-// Versionen: oben ein Turm je Tag, darunter die Abschnitte. Ein Klick auf eine Nummer führt zur Version.
-const zuVersion = v => NEU.filter(x => x[4] === v), vid = v => 'version-' + String(v).replace(/\./g, '-');
-const TAG_ZEIT = { 18: '2026-12-27T06:29' }; // sonst passt die Zeit des Eintrags zum Tag der Version
-const ALLE = VERSIONEN.flatMap(([, f, , , , l]) => l.map(v => { const x = zuVersion(v); return { v, f, zeit: TAG_ZEIT[v] || x[0][0], haupt: x.find(e => e[1]) || x[0], alle: x }; }));
-$('#vsatz').innerHTML = T([`<b>${ALLE.length} Versionen</b> in 13 Tagen. Bis zur ersten festen Version heißt jede „Vorschau“, die neueste ist die <b>Nummer ${ALLE[0].v}</b>.`, `<b>${ALLE.length} releases</b> in 13 days. Until the first stable one, each is called a preview. The latest is <b>number ${ALLE[0].v}</b>.`]);
-$('#tuerme').innerHTML = Object.keys(LAUF).sort().map(d => `<div class="turm">${ALLE.filter(x => tagVon(x.zeit) === d).map(x => `<a href="#${vid(x.v)}" style="--f:${x.f}">${x.v}</a>`).join('')}<span>${T([+d.slice(8) + '.', String(+d.slice(8))])}</span></div>`).join('');
-$('#lauf-versionen').insertAdjacentHTML('beforeend', VERSIONEN.map(([id, f, n, satz, b, l]) => `<div class="gruppe halt" id="${id}" style="--f:${f}"><h2>${T(n)}</h2><p>${T(satz)}</p><div class="kapitel">${bild(b, '', n)}<div>${ALLE.filter(x => l.includes(x.v)).map(x => {
-  const wann = datum(tagVon(x.zeit)), rest = x.alle.filter(e => e !== x.haupt);
-  return `<details id="${vid(x.v)}"><summary><i>${x.v}</i><span>${T(x.haupt[2])}</span></summary><div class="vtext"><p>${T(x.haupt[3])}</p>${rest.map(e => `<p><b>${T(e[2])}.</b> ${T(e[3])}</p>`).join('')}<time>${T(wann)}</time></div></details>`; }).join('')}</div></div></div>`).join(''));
+// Versionen: oben die Türme, darunter die Abschnitte. Ein Klick auf eine Nummer führt zur Version.
+const vid = v => 'version-' + v.replace(/-/g, '_').replace(/\./g, '-');
+const ALLE = KAPITEL.flatMap(k => k.versionen.map(x => { const alle = NEUES.filter(e => e.v === x.v); return { ...x, k: k.id, f: k.farbe, haupt: alle.find(e => e.gross) || alle[0], alle }; }));
+const marke = x => `<a href="#${vid(x.v)}" style="--f:${x.f}">${x.v}</a>`;
+$('#vsatz').innerHTML = T(DATEN.versionssatz);
+$('#tuerme').style.setProperty('--n', BALKEN.gruppen.length);
+$('#tuerme').innerHTML = BALKEN.gruppen.map(g => { const l = ALLE.filter(x => { const d = tagVon(x.zeit); return d >= TAGE[g.von].d && d <= TAGE[g.bis].d; });
+  return `<div class="turm">${BALKEN.art === 'tag' ? l.map(marke).join('') : `<div class="viele">${l.reverse().map(marke).join('')}</div>`}<span>${T(g.name)}</span></div>`; }).join('');
+$('#lauf-versionen').insertAdjacentHTML('beforeend', KAPITEL.map(k => `<div class="gruppe halt" id="${k.id}" style="--f:${k.farbe}"><h2>${T(k.name)}</h2><p>${T(k.satz)}</p><div class="kapitel">${bild(k.bild, '', k.name)}<div>${ALLE.filter(x => x.k === k.id).map(x =>
+  `<details id="${vid(x.v)}"><summary><i>${x.v}</i><span>${T(x.haupt.titel)}</span></summary><div class="vtext"><p>${T(x.haupt.text)}</p>${x.alle.filter(e => e !== x.haupt).map(e => `<p><b>${T(e.titel)}.</b> ${T(e.text)}</p>`).join('')}<time>${T(datum(tagVon(x.zeit)))}</time></div></details>`).join('')}</div></div></div>`).join(''));
 
-// Was es je Tag gibt, vom 16. bis 28. Dezember, immer von 7 bis 7 Uhr. Die Summen ergeben die Gesamtzahlen der Seite.
+// Zahlen: Die Sätze kommen fertig aus daten.js
+for (const id of ['satz', 'schnitt', 'woche', 'geldsatz', 'tokentitel', 'gelesen', 'geschrieben', 'woerter', 'woertersatz', 'zeilensatz', 'pruefungentitel', 'stand']) $('#' + id).innerHTML = T(ZAHLEN[id]);
+$('#zeilenzahl').innerHTML = T(ZAHLEN.zeilen);
+$('#balkentitel').innerHTML = T(BALKEN.titel);
+$('#geld').innerHTML = ZAHLEN.geld.map(g => `<div>${[['Bau', 'Building'], ['Planung', 'Planning']].map((n, i) => `<p style="flex:${g.teile[i]}">${T(n)}<b>${T(g.texte[i])}</b></p>`).join('')}</div>`).join('');
+
+// Was es je Tag gibt (später je Woche oder Monat), immer von 7 bis 7 Uhr. Die Summen ergeben die Gesamtzahlen der Seite.
+const jeGruppe = (was, teiler) => BALKEN.gruppen.map(g => TAGE.slice(g.von, g.bis + 1).reduce((s, t) => s + t[was], 0) / teiler);
 const JE_TAG = {
-  stunden: [['Stunden', 'Hours'], ['Stunden, in denen Claude lief', 'Hours Claude was running'], Object.keys(LAUF).sort().map(d => LAUF[d].reduce((s, [, l]) => s + l, 0) / 6), 1],
-  zeilen: [['Zeilen', 'Lines'], ['Geschriebene Zeilen in Tausend', 'Lines written, in thousands'], [28.3, 14.9, 12.1, 28.3, 16.2, 30.1, 74.1, 24.1, 23.6, 77.4, 106.2, 79.6, 45.1], 0],
-  tokens: [['Tokens', 'Tokens'], ['Geschriebene Tokens in Millionen', 'Tokens written, in millions'], [3.55, 4.42, 4.13, 4.46, 2.09, 7.48, 10.15, 8.10, 9.42, 7.73, 8.84, 7.30, 6.01], 1],
-  kosten: [['Kosten', 'Cost'], ['Dollar nach Preisliste', 'Dollars at list prices'], [188, 309, 291, 325, 149, 511, 749, 591, 658, 593, 695, 601, 503], 0],
+  stunden: [['Stunden', 'Hours'], ['Stunden, in denen Claude lief', 'Hours Claude was running'], BALKEN.gruppen.map(g => schritte(g.von, g.bis) / 6), 1],
+  zeilen: [['Zeilen', 'Lines'], ['Geschriebene Zeilen in Tausend', 'Lines written, in thousands'], jeGruppe('zeilen', 1e3), 0],
+  tokens: [['Tokens', 'Tokens'], ['Geschriebene Tokens in Millionen', 'Tokens written, in millions'], jeGruppe('tokens', 1e6), 1],
+  kosten: [['Kosten', 'Cost'], ['Dollar nach Preisliste', 'Dollars at list prices'], jeGruppe('cent', 100), 0],
 };
 $('#wahl').innerHTML = Object.keys(JE_TAG).map(k => `<button type="button" data-jetag="${k}">${T(JE_TAG[k][0])}</button>`).join('');
-$('#saeulen').innerHTML = JE_TAG.zeilen[2].map(() => '<div><span></span></div>').join('');
+$('#saeulen').classList.toggle('eng', BALKEN.gruppen.length > 13);
+$('#saeulen').innerHTML = BALKEN.gruppen.map(() => '<div><span></span></div>').join('');
 function zeigeJeTag(k) {
-  const [, einheit, werte, stellen] = JE_TAG[k], meiste = Math.max(...werte), zahl = l => werte.map(w => w.toLocaleString(l, { minimumFractionDigits: stellen, maximumFractionDigits: stellen }));
+  const [, einheit, werte, stellen] = JE_TAG[k], meiste = Math.max(...werte) || 1, zahl = l => werte.map(w => w.toLocaleString(l, { minimumFractionDigits: stellen, maximumFractionDigits: stellen }));
   const de = zahl('de-DE'), en = zahl('en-GB');
   $$('[data-jetag]').forEach(b => b.setAttribute('aria-pressed', b.dataset.jetag === k));
-  $('#einheit').innerHTML = T(einheit);
+  $('#einheit').innerHTML = T(einheit.map((e, i) => e + BALKEN.zusatz[i]));
   $$('#saeulen > div').forEach((s, i) => { s.style.height = werte[i] / meiste * 100 + '%'; s.className = werte[i] === meiste ? 'top' : ''; s.firstChild.innerHTML = T([de[i], en[i]]); });
-  $('#saeulen').setAttribute('aria-label', de.map((w, i) => `${16 + i}.12.: ${w}`).join(', '));
+  $('#saeulen').setAttribute('aria-label', de.map((w, i) => `${BALKEN.gruppen[i].lang[0]}: ${w}`).join(', '));
 }
 $$('[data-jetag]').forEach(b => b.onclick = () => zeigeJeTag(b.dataset.jetag));
 zeigeJeTag('stunden');
-const anteil = d => Math.round(LAUF[d].reduce((s, [, l]) => s + l, 0) / 1.44), prozent = n => T([n + ' %', n + '%']);
+const prozent = n => T([n + ' %', n + '%']);
 const ring = (n, dick) => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${50 - dick / 2}" stroke-width="${dick}"/><circle class="voll" cx="50" cy="50" r="${50 - dick / 2}" stroke-width="${dick}" pathLength="100" stroke-dasharray="${n} 100" transform="rotate(-90 50 50)"/></svg>`;
-$('#ring').innerHTML = ring(73, 11) + `<figcaption><b>${prozent(73)}</b>${T(['des Tages', 'of the day'])}</figcaption>`;
+$('#ring').innerHTML = ring(ZAHLEN.anteil, 11) + `<figcaption><b>${prozent(ZAHLEN.anteil)}</b>${T(['des Tages', 'of the day'])}</figcaption>`;
 
 // Rekorde. Beide Uhren gehen einmal in 24 Stunden herum, Mitternacht ist oben.
 const punktBei = (st, r) => { const w = st / 24 * 2 * Math.PI; return [120 + r * Math.sin(w), 120 - r * Math.cos(w)].map(x => x.toFixed(1)); };
 const ziffern = [0, 6, 12, 18].map(st => { const [x, y] = punktBei(st, 66); return `<text x="${x}" y="${+y + 5}">${st}</text>`; }).join('');
 const mitte = (gross, klein) => `<text class="gross" x="120" y="122">${gross}</text><text x="120" y="142">${klein}</text>`;
-const uhrLang = `<svg viewBox="0 0 240 240" aria-hidden="true"><circle class="bahn" cx="120" cy="120" r="96"/><path class="bogen" d="M${punktBei(13 / 6, 96)}A96 96 0 1 1 ${punktBei(125 / 6, 96)}"/>${ziffern}${mitte('18:40', 'h')}</svg>`;
-const belegt = new Set(LAUF['2026-12-27'].flatMap(([a, l]) => Array.from({ length: l }, (_, i) => (a + i + 42) % 144)));
-const uhrTag = `<svg viewBox="0 0 240 240" aria-hidden="true">${Array.from({ length: 144 }, (_, i) => { const st = (i + .5) / 6, [a, b] = punktBei(st, 86), [c, d] = punktBei(st, 106); return `<path class="${belegt.has(i) ? 'an' : 'aus'}" d="M${a} ${b}L${c} ${d}"/>`; }).join('')}${ziffern}${mitte('23:10', 'h')}</svg>`;
-// 106.219 Zeilen sind bei 45 je Blatt 2.360 Blatt, also 4,7 Pakete zu 500
-const pakete = `<svg viewBox="0 0 240 240" aria-hidden="true">${[1, 1, 1, 1, .72].map((h, i) => { const u = 216 - i * 41, k = 38 * h; return `<path class="papier" d="M34 ${u - k}h150v${k}H34z"/><path class="kante" d="m184 ${u - k} 24-14v${k}l-24 14z"/>${i === 4 ? `<path class="oben" d="m34 ${u - k} 24-14h150l-24 14z"/>` : ''}${h === 1 ? `<path class="band" d="M88 ${u - k}h42v${k}H88z"/>` : ''}`; }).join('')}</svg>`;
-$('#rekordliste').innerHTML = [
-  [uhrLang, ['Längster Lauf', 'Longest run'], ['18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.', '18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm.']],
-  [uhrTag, ['Vollster Tag', 'Fullest day'], ['Sonntag, 27. Dezember: 97 % des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.', 'Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty.']],
-  [pakete, ['Meiste Zeilen', 'Most lines'], ['106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.', '106,219 on Saturday 26 December. Printed out, that is almost five packs of paper.']],
-].map(([b, a, x]) => `<article>${b}<h3>${T(a)}</h3><p>${T(x)}</p></article>`).join('');
-// 11.741 Mio. gelesen zu 83,7 Mio. geschrieben: 140 zu 1, dazu das eine geschriebene
-$('#tokenbild').innerHTML = Array.from({ length: 141 }, (_, i) => `<rect x="${Math.floor(i / 3) * 20}" y="${i % 3 * 20}" width="16" height="16" rx="3" fill="${i === 140 ? '#ff9f0a' : '#4b7fd1'}"/>`).join('');
-// Ein Roman mit 90.000 Wörtern: 704.871 sind 7,8 Bände, der letzte ist erst zu 83 % voll
-$('#romane').innerHTML = `<path d="M0 262h440" stroke="#505053" stroke-width="2"/>` + ['#3f6fb5', '#5f8fd6', '#345c99', '#7aa6e6', '#4b7fd1', '#2f5590', '#6b9ae0'].map((f, i) => `<rect x="${22 + i * 50}" y="82" width="46" height="179" rx="3" fill="${f}"/><path d="M${22 + i * 50} 106h46M${22 + i * 50} 236h46" stroke="#ffffff55" stroke-width="3"/>`).join('')
-  + `<rect x="373" y="83" width="44" height="177" rx="3" fill="none" stroke="#6a6a6f" stroke-width="2" stroke-dasharray="5 5"/><rect x="372" y="112" width="46" height="149" rx="3" fill="#5f8fd6"/>`;
-$('#stapel').innerHTML = `<path d="M0 262h440" stroke="#505053" stroke-width="2"/><g fill="#d9d9d4">${Array.from({ length: 62 }, (_, i) => `<rect x="${60 + Math.sin(i * 2.3) * 2.5}" y="${258 - i * 4}" width="62" height="3.2"/>`).join('')}</g>
-  <g fill="#6d6d72"><rect x="180" y="113" width="230" height="7" rx="2"/><rect x="190" y="120" width="6" height="141"/><rect x="394" y="120" width="6" height="141"/><path d="M262 110h66v3h-66zM266 70h58v40h-58z"/></g><text x="91" y="282" visibility="hidden">.</text>`;
-$('#punkte').innerHTML = `<defs><pattern id="p" width="4.4" height="4.4" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1.45" fill="#5fd07e"/></pattern></defs><rect width="440" height="228.8" fill="url(#p)"/><rect y="228.8" width="356.4" height="4.4" fill="url(#p)"/>`;
-$('#tage').innerHTML = JE_TAG.zeilen[2].map((s, i) => `<span>${T([16 + i + '.', String(16 + i)])}</span>`).join('');
+const { lauf: LANG, tag: VOLL, zeilen: VIEL } = ZAHLEN.rekorde, bis = LANG.von + LANG.dauer;
+const uhrLang = `<svg viewBox="0 0 240 240" aria-hidden="true"><circle class="bahn" cx="120" cy="120" r="96"/>${LANG.dauer >= 1440 ? '<circle class="bogen" cx="120" cy="120" r="96"/>'
+  : `<path class="bogen" d="M${punktBei(LANG.von / 60, 96)}A96 96 0 ${+(LANG.dauer > 720)} 1 ${punktBei(bis / 60, 96)}"/>`}${ziffern}${mitte(LANG.kurz, 'h')}</svg>`;
+const belegt = new Set(TAGE[VOLL.stelle].lauf.flatMap(([a, l]) => Array.from({ length: l }, (_, i) => (a + i + 42) % 144)));
+const uhrTag = `<svg viewBox="0 0 240 240" aria-hidden="true">${Array.from({ length: 144 }, (_, i) => { const st = (i + .5) / 6, [a, b] = punktBei(st, 86), [c, d] = punktBei(st, 106); return `<path class="${belegt.has(i) ? 'an' : 'aus'}" d="M${a} ${b}L${c} ${d}"/>`; }).join('')}${ziffern}${mitte(VOLL.kurz, 'h')}</svg>`;
+// Pakete zu 500 Blatt, das oberste ist angebrochen. Mehr als fünf werden flacher, damit der Stapel ins Bild passt
+const anzahl = Math.max(1, Math.ceil(VIEL.pakete - .005)), hoch = Math.min(41, 205 / anzahl), rund = x => +x.toFixed(2);
+const pakete = `<svg viewBox="0 0 240 240" aria-hidden="true">${Array.from({ length: anzahl }, (_, i) => { const h = Math.min(1, VIEL.pakete - i), u = rund(216 - i * hoch), k = rund(hoch * 38 / 41 * h), o = rund(u - k);
+  return `<path class="papier" d="M34 ${o}h150v${k}H34z"/><path class="kante" d="m184 ${o} 24-14v${k}l-24 14z"/>${i === anzahl - 1 ? `<path class="oben" d="m34 ${o} 24-14h150l-24 14z"/>` : ''}${h > .995 ? `<path class="band" d="M88 ${o}h42v${k}H88z"/>` : ''}`; }).join('')}</svg>`;
+$('#rekordliste').innerHTML = [[uhrLang, ['Längster Lauf', 'Longest run'], LANG.satz], [uhrTag, ['Vollster Tag', 'Fullest day'], VOLL.satz], [pakete, ['Meiste Zeilen', 'Most lines'], VIEL.satz]]
+  .map(([b, a, x]) => `<article>${b}<h3>${T(a)}</h3><p>${T(x)}</p></article>`).join('');
+// So viele gelesene Tokens auf ein geschriebenes, dazu das eine geschriebene
+const quadrate = ZAHLEN.je_token + 1, reihen = Math.max(3, Math.ceil(quadrate / 180));
+$('#tokenbild').setAttribute('viewBox', `0 0 ${Math.ceil(quadrate / reihen) * 20} ${reihen * 20}`);
+$('#tokenbild').innerHTML = Array.from({ length: quadrate }, (_, i) => `<rect x="${Math.floor(i / reihen) * 20}" y="${i % reihen * 20}" width="16" height="16" rx="3" fill="${i === quadrate - 1 ? '#ff9f0a' : '#4b7fd1'}"/>`).join('');
+// Je Roman ein Band, der letzte ist erst zum Teil voll. Ab neun Bänden rücken sie zusammen, ab fünfzehn kommt ein Regalbrett dazu
+const baende = Math.max(1, Math.ceil(ZAHLEN.romane)), bretter = Math.ceil(baende / 14), jeBrett = Math.ceil(baende / bretter), bandhoehe = bretter === 1 ? 179 : 220 / bretter - 6;
+const rueckt = Math.min(bretter === 1 ? 50 : 32, 400 / jeBrett), dick = rund(rueckt * .92), FARBEN = ['#3f6fb5', '#5f8fd6', '#345c99', '#7aa6e6', '#4b7fd1', '#2f5590', '#6b9ae0', '#5f8fd6'];
+const brett = n => rund(262 - (bretter - 1 - n) * 220 / bretter);
+$('#romane').innerHTML = Array.from({ length: bretter }, (_, n) => `<path d="M0 ${brett(n)}h440" stroke="#505053" stroke-width="2"/>`).join('') + Array.from({ length: baende }, (_, i) => {
+  const x = rund(22 + i % jeBrett * rueckt), unten = brett(Math.floor(i / jeBrett)) - 1, voll = Math.min(1, ZAHLEN.romane - i), h = rund(bandhoehe * voll), oben = rund(unten - bandhoehe), rand = rund(bandhoehe * .134);
+  return voll > .995 ? `<rect x="${x}" y="${oben}" width="${dick}" height="${rund(bandhoehe)}" rx="3" fill="${FARBEN[i % 8]}"/><path d="M${x} ${rund(oben + rand)}h${dick}M${x} ${rund(unten - rand)}h${dick}" stroke="#ffffff55" stroke-width="${rund(3 * bandhoehe / 179)}"/>`
+    : `<rect x="${rund(x + 1)}" y="${rund(oben + 1)}" width="${rund(dick - 2)}" height="${rund(bandhoehe - 2)}" rx="3" fill="none" stroke="#6a6a6f" stroke-width="2" stroke-dasharray="5 5"/><rect x="${x}" y="${rund(unten - h)}" width="${dick}" height="${h}" rx="3" fill="${FARBEN[i % 8]}"/>`; }).join('');
+// Stapel und Schreibtisch im selben Maßstab: 200 Punkte je Meter, ein Strich sind zwei Zentimeter. Über 1,24 Meter schrumpft beides
+const meter = ZAHLEN.blatt / 1e4, massstab = Math.min(1, 1.26 / meter), dicke = Math.max(1, Math.round(1 / massstab));
+$('#stapel').innerHTML = `<path d="M0 262h440" stroke="#505053" stroke-width="2"/><g transform="translate(${rund(220 * (1 - massstab))} ${rund(262 * (1 - massstab))}) scale(${massstab.toFixed(4)})"><g fill="#d9d9d4">${Array.from({ length: Math.max(1, Math.round(meter * 50 / dicke)) }, (_, i) => `<rect x="${60 + Math.sin(i * 2.3) * 2.5}" y="${262 - (i + 1) * 4 * dicke}" width="62" height="${3.2 * dicke}"/>`).join('')}</g>
+  <g fill="#6d6d72"><rect x="180" y="113" width="230" height="7" rx="2"/><rect x="190" y="120" width="6" height="141"/><rect x="394" y="120" width="6" height="141"/><path d="M262 110h66v3h-66zM266 70h58v40h-58z"/></g></g>`;
+// 100 Punkte je Reihe, und mehr, sobald das Bild sonst zu hoch würde
+let jeReihe = 100; while (Math.ceil(ZAHLEN.pruefungen / jeReihe) * 440 / jeReihe > 280) jeReihe++;
+const punkt = 440 / jeReihe, voll = Math.floor(ZAHLEN.pruefungen / jeReihe);
+$('#punkte').innerHTML = `<defs><pattern id="p" width="${punkt}" height="${punkt}" patternUnits="userSpaceOnUse"><circle cx="${punkt / 2}" cy="${punkt / 2}" r="${rund(punkt * .33)}" fill="#5fd07e"/></pattern></defs><rect width="440" height="${voll * punkt}" fill="url(#p)"/><rect y="${voll * punkt}" width="${ZAHLEN.pruefungen % jeReihe * punkt}" height="${punkt}" fill="url(#p)"/>`;
+$('#tage').innerHTML = BALKEN.gruppen.map(g => `<span>${T(g.name)}</span>`).join('');
 
 function setzeSprache(s, merken) {
   document.documentElement.lang = s;
@@ -342,22 +379,19 @@ $$('[data-sprache]').forEach(b => b.onclick = () => {
 
 // Jede Seite hat eine Führung: Die Leiste links zeigt nur ihre eigenen Punkte, und beim Scrollen läuft eine Marke mit
 const min = t => { const [a, b] = t.split(':'); return a * 60 + +b; };
-const tagKurz = d => T(['de-DE', 'en-GB'].map(l => new Date(d + 'T12:00Z').toLocaleDateString(l, { weekday: 'long', timeZone: 'UTC' })));
-const tagZahl = d => { const n = +d.slice(8); return T([`${n}.12.`, `${n} Dec`]); };
-const tageNeu = Object.keys(LAUF).sort().reverse();
 const SEITEN = {
   kolleg: { kopf: ['Ein Dienstag mit Kolleg', 'A Tuesday with Kolleg'], punkte: STATIONEN.map(s => [s.id, s.farbe, s.zeit, T(s.kurz)]),
     // zwischen zwei Stationen läuft die Uhr gleichmäßig weiter
     marke: (i, anteil) => { const a = min(STATIONEN[i].zeit), b = STATIONEN[i + 1] ? min(STATIONEN[i + 1].zeit) : a, m = Math.floor((a + (b - a) * anteil) / 5) * 5;
       return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); } },
-  fortschritt: { kopf: ['Tag für Tag zurück', 'Back in time'], punkte: tageNeu.map(d => ['tag-' + d, '#2f7bf6', tagZahl(d), tagKurz(d)]), marke: i => tagZahl(tageNeu[i]) },
-  versionen: { kopf: ['Neueste zuerst', 'Newest first'], punkte: VERSIONEN.map(([id, f, n, , , l]) => [id, f, typeof l[0] === 'number' && l.at(-1) > 3 ? `${l.at(-1)}–${l[0]}` : '0–3', T([['Am iPad', 'On the iPad'], ['Termine', 'Events'], ['Hausaufgaben', 'Homework'], ['Fenster', 'Window'], ['Anfang', 'Beginning']][VERSIONEN.findIndex(x => x[0] === id)])]),
-    marke: (i, anteil) => { const l = VERSIONEN[i][5], v = l[Math.min(l.length - 1, Math.floor(anteil * l.length))]; return typeof v === 'number' ? T(['Nr. ' + v, 'No. ' + v]) : v; } },
-  plan: { kopf: ['Der Weg', 'The road ahead'], punkte: [['im-bau', '#d9730d', '', T(PLAN[0][0])], ['als-naechstes', '#8d6a4c', '', T(PLAN[1][0])], ['spaeter', '#5d5d61', '', T(['Später', 'Later'])]],
+  fortschritt: { kopf: ['Tag für Tag zurück', 'Back in time'], punkte: LISTE.map(g => [g.id, '#2f7bf6', T(g.marke), T(g.name)]), marke: i => T(LISTE[i].marke) },
+  versionen: { kopf: ['Neueste zuerst', 'Newest first'], punkte: KAPITEL.map(k => [k.id, k.farbe, k.bereich, T(k.kurz)]),
+    marke: (i, anteil) => { const l = KAPITEL[i].versionen, { v } = l[Math.min(l.length - 1, Math.floor(anteil * l.length))]; return /^\d+$/.test(v) ? T(['Nr. ' + v, 'No. ' + v]) : v; } },
+  plan: { kopf: ['Der Weg', 'The road ahead'], punkte: [['im-bau', '#d9730d', '', T(['Gerade im Bau', 'Being built now'])], ['als-naechstes', '#8d6a4c', '', T(['Als Nächstes', 'Up next'])], ['spaeter', '#5d5d61', '', T(['Später', 'Later'])]],
     marke: i => T([['Jetzt', 'Now'], ['Bald', 'Soon'], ['Später', 'Later']][i]) },
-  zahlen: { kopf: ['In Diagrammen', 'In charts'], punkte: [['arbeitszeit', '#6aa5ff', '', T(['Anteil am Tag', 'Share of the day'])], ['rekorde', '#ff9f0a', '', T(['Rekorde', 'Records'])], ['zeilen', '#8a8a8f', '', T(['Tag für Tag', 'Day by day'])], ['kosten', '#ffd257', '', T(['Kosten', 'Cost'])], ['tokens', '#4b7fd1', '', 'Tokens'], ['umfang', '#5fd07e', '', T(['Umfang', 'Size'])]],
+  zahlen: { kopf: ['In Diagrammen', 'In charts'], punkte: [['arbeitszeit', '#6aa5ff', '', T(['Anteil am Tag', 'Share of the day'])], ['rekorde', '#ff9f0a', '', T(['Rekorde', 'Records'])], ['zeilen', '#8a8a8f', '', T(BALKEN.titel)], ['kosten', '#ffd257', '', T(['Kosten', 'Cost'])], ['tokens', '#4b7fd1', '', 'Tokens'], ['umfang', '#5fd07e', '', T(['Umfang', 'Size'])]],
     // die gearbeiteten Stunden zählen von oben bis unten hoch
-    marke: (i, anteil, weg) => { const h = Math.round(226 * weg); return T([h + ' Std.', h + ' h']); } },
+    marke: (i, anteil, weg) => { const h = Math.round(ZAHLEN.stunden * weg); return T([h + ' Std.', h + ' h']); } },
 };
 let seite = '';
 const lauf = () => $(seite === 'kolleg' ? '#lauf' : '#lauf-' + seite);
@@ -369,8 +403,9 @@ const zeige = () => {
     Object.keys(SEITEN).forEach(n => { $('#s-' + n).hidden = n !== seite; });
     $$('nav a').forEach(a => a.getAttribute('href') === '#' + seite ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     $('#tag').innerHTML = `<h2>${T(SEITEN[seite].kopf)}</h2>` + SEITEN[seite].punkte.map(([id, f, z, n]) => `<a href="#${id}" style="--f:${f}"><time>${z}</time><span>${n}</span></a>`).join('');
+    $('#tuerme').scrollLeft = 1e5; // passt nicht alles nebeneinander, steht das Neueste im Bild
   }
-  if (ziel && ziel.tagName === 'DETAILS') ziel.open = true;
+  for (let e = ziel; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true;
   ziel ? ziel.scrollIntoView() : scrollTo(0, 0); uhr();
 };
 function uhr() {
