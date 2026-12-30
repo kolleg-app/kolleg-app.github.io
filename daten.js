@@ -1,10 +1,10 @@
 // Von selbst erzeugt, nicht von Hand ändern. / Generated, do not edit.
 const DATEN = {
 "gesamt":{
-"slots":1550,
-"zeilen":637931,
-"tokens":95581827,
-"cent":717821},
+"slots":1551,
+"zeilen":638182,
+"tokens":95632655,
+"cent":718381},
 "tage":[
 {"d":"2026-12-16","lauf":[[85,14],[101,1],[103,19],[124,1],[127,1],[130,1],[133,11]],"zeilen":28328,"tokens":3554469,"cent":18843},
 {"d":"2026-12-17","lauf":[[0,2],[4,1],[7,1],[10,3],[19,1],[23,9],[38,1],[40,2],[43,4],[49,10],[60,7],[68,8],[77,1],[79,7],[89,7],[97,1],[100,1],[103,1],[106,1],[109,13],[124,1],[127,1],[130,1],[133,1],[136,8]],"zeilen":14872,"tokens":4417227,"cent":30909},
@@ -20,7 +20,7 @@ const DATEN = {
 {"d":"2026-12-27","lauf":[[0,30],[31,1],[34,62],[97,8],[106,38]],"zeilen":79624,"tokens":7296484,"cent":60073},
 {"d":"2026-12-28","lauf":[[0,48],[49,16],[67,1],[69,57],[127,4],[133,11]],"zeilen":75003,"tokens":8504055,"cent":69415},
 {"d":"2026-12-29","lauf":[[0,71],[72,5],[79,28],[109,18]],"zeilen":43676,"tokens":7390182,"cent":63731},
-{"d":"2026-12-30","lauf":[[8,25],[34,1],[37,8]],"zeilen":4253,"tokens":2022515,"cent":18441,"laeuft":true}],
+{"d":"2026-12-30","lauf":[[8,25],[34,1],[37,9]],"zeilen":4504,"tokens":2073343,"cent":19001,"laeuft":true}],
 "balken":{
 "art":"tag",
 "titel":["Tag für Tag","Day by day"],
@@ -123,29 +123,29 @@ const DATEN = {
 {"id":"v-anfang","farbe":"#b99cff","name":["Der Anfang","The beginning"],"kurz":["Anfang","Beginning"],"satz":["Vom ersten Abend bis zu den echten Fristen auf dem iPhone.","From the first evening to real deadlines on the iPhone."],"bild":"iphone.png","bereich":"0–3","versionen":[{"v":"3","zeit":"2026-12-23T16:34"},{"v":"2","zeit":"2026-12-21T07:22"},{"v":"1","zeit":"2026-12-20T07:10"},{"v":"0.1.0","zeit":"2026-12-17T15:51"},{"v":"0.0.1","zeit":"2026-12-16T21:33"}]}],
 "versionssatz":["<b>43 Versionen</b> in 15 Tagen. Bis zur ersten festen Version heißt jede „Vorschau“, die neueste ist die <b>Nummer 41</b>.","<b>43 releases</b> in 15 days. Until the first stable one, each is called a preview. The latest is <b>number 41</b>."],
 "plan":{
-"im_bau":[{"szene":"worte","breite":6,"titel":["Ein Kurs in eigenen Worten","A course in your own words"],"text":["Beschreiben, wie der Kurs läuft. Kolleg macht daraus Einstellungen, probiert sie an einem echten Blatt aus und fragt nach, wenn etwas unklar ist.","Describe how the course works. Kolleg turns it into settings, tries them on a real sheet and asks when something is unclear."]},{"szene":"kurse","breite":3,"titel":["Freie Kurse","Courses your way"],"text":["Jeden Kurs selbst anlegen: woher die Blätter kommen, welche Dateien entstehen, was Pflicht ist.","Create every course yourself: where sheets come from, which files to make, what is required."]},{"szene":"regel","breite":3,"titel":["Termine nach Regel","Dates that follow a rule"],"text":["Ein Satz genügt, und die Termine stehen im Kalender.","One sentence and the dates are in the calendar."]}],
-"als_naechstes":[{"szene":"symbol","breite":3,"titel":["Eigenes Symbol","Your own icon"],"text":["Ein Symbol für den Kurs aussuchen oder zeichnen lassen, in jeder Farbe.","Pick an icon for the course or have one drawn, in any colour."]},{"szene":"start","breite":3,"titel":["Der erste Start","First launch"],"text":["Kolleg beginnt leer. Nach vier Schritten steht das eigene Semester.","Kolleg starts out empty. Four steps and your own semester is set up."]},{"szene":"laufend","breite":3,"titel":["Der laufende Termin","The current event"],"text":["Wie lange es noch geht, steht in der Menüleiste.","The menu bar shows how long it still takes."]},{"szene":"widgets","breite":3,"titel":["Widgets","Widgets"],"text":["Auch auf dem Sperrbildschirm.","On the lock screen as well."]},{"szene":"claude","breite":3,"titel":["Ein Bild aus Worten","A picture from words"],"text":["Beschreiben, was zu sehen sein soll, und Kolleg zeichnet es, am Mac und am iPad.","Describe what you want to see and Kolleg draws it, on the Mac and the iPad."]},{"szene":"layout","breite":3,"titel":["Eigenes Layout","Your own layout"],"text":["Zeigen, was du brauchst.","Show only what you need."]},{"szene":"version","breite":6,"titel":["Die erste feste Version","The first stable release"],"text":["Eine App für den Alltag, eine zweite zum Ausprobieren.","One app for every day, a second one for trying things out."]}],
+"im_bau":[{"szene":"eintraege","breite":6,"titel":["Neue Blätter von selbst","New sheets on their own"],"text":["Einmal beschreiben, woher die Blätter kommen und was dann passieren soll. Daneben steht sofort, was Kolleg bei einem echten Blatt daraus macht.","Describe once where the sheets come from and what should happen next. Right beside it, Kolleg shows the result for a real sheet."]},{"szene":"bereiche","breite":3,"titel":["Eigene Bereiche","Your own areas"],"text":["Hausaufgaben, Vorlesungen oder etwas ganz Eigenes: Jeder Kurs bekommt, was er braucht.","Homework, lectures or something entirely your own: every course gets what it needs."]},{"szene":"regel","breite":3,"titel":["Termine nach Regel","Dates that follow a rule"],"text":["Ein Satz genügt, und die Termine stehen im Kalender.","One sentence and the dates are in the calendar."]}],
+"als_naechstes":[{"szene":"aufbau","breite":6,"titel":["Die Seite selbst aufbauen","Build your own page"],"text":["Festlegen, was links und rechts steht und wie breit es ist. Auf dem iPad kommt die Schreibseite auf die Seite deiner Schreibhand.","Choose what sits left and right, and how wide. On the iPad, the writing page goes on the side of your writing hand."]},{"szene":"vorlage","breite":3,"titel":["Eigene Vorlagen","Your own templates"],"text":["Aus einer eigenen Datei, aus einer Beschreibung oder ganz leer.","From a file of yours, from a description or from scratch."]},{"szene":"symbol","breite":3,"titel":["Eigenes Symbol","Your own icon"],"text":["Ein Symbol für den Kurs aussuchen oder zeichnen lassen, in jeder Farbe.","Pick an icon for the course or have one drawn, in any colour."]},{"szene":"start","breite":6,"titel":["Der erste Start","First launch"],"text":["Kolleg beginnt leer. Nach vier Schritten steht das eigene Semester.","Kolleg starts out empty. Four steps and your own semester is set up."]},{"szene":"laufend","breite":3,"titel":["Der laufende Termin","The current event"],"text":["Wie lange es noch geht, steht in der Menüleiste.","The menu bar shows how long it still takes."]},{"szene":"widgets","breite":3,"titel":["Widgets","Widgets"],"text":["Auch auf dem Sperrbildschirm.","On the lock screen as well."]},{"szene":"claude","breite":3,"titel":["Ein Bild aus Worten","A picture from words"],"text":["Beschreiben, was zu sehen sein soll, und Kolleg zeichnet es, am Mac und am iPad.","Describe what you want to see and Kolleg draws it, on the Mac and the iPad."]},{"szene":"layout","breite":3,"titel":["Eigenes Layout","Your own layout"],"text":["Zeigen, was du brauchst.","Show only what you need."]},{"szene":"version","breite":6,"titel":["Die erste feste Version","The first stable release"],"text":["Eine App für den Alltag, eine zweite zum Ausprobieren.","One app for every day, a second one for trying things out."]}],
 "spaeter":[{"titel":["Lernen","Studying"],"text":["Karteikarten und Probeklausuren aus den eigenen Unterlagen.","Flashcards and mock exams made from your own notes."]},{"titel":["Prüfungen und Noten","Exams and grades"],"text":["Termine, Anmeldung und Ergebnisse an einem Ort.","Dates, registration and results in one place."]},{"titel":["Prüfen vor der Abgabe","A check before handing in"],"text":["Fehlt eine Aufgabe, der Name oder eine Datei?","Is an exercise, your name or a file missing?"]},{"titel":["Neuigkeiten","News"],"text":["Ankündigungen und neue Dateien aus Moodle.","Announcements and new files from Moodle."]},{"titel":["Tutor auf dem iPad","The tutor on the iPad"],"text":["Erst über den Mac, danach über einen eigenen Server, der immer läuft.","First through the Mac, later through a home server that is always on."]},{"titel":["Chat über alle Kurse","Chat across all courses"],"text":["Fragen, was ansteht, direkt in Heute, im Kalender und bei den Abgaben.","Ask what is due, right in Today, the calendar and the assignments."]},{"titel":["Freie Notizen","Free-form notes"],"text":["Schreibseiten, die zu keinem Blatt gehören.","Handwriting pages that don’t belong to a sheet."]},{"titel":["Präsentationen","Presentations"],"text":["Folien in Kolleg erstellen.","Create slides in Kolleg."]},{"titel":["Andere Designs","Other looks"],"text":["Hell, bunt oder ganz anders.","Light, colourful or something else entirely."]},{"titel":["Kolleg auf Englisch","Kolleg in English"],"text":["Diese Seite kann es schon.","This page already is."]}]},
 "zahlen":{
-"satz":["Claude hat an 15 Tagen <b>258 Stunden</b> an Kolleg gearbeitet, das sind <b>75&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>7.178&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>258 hours</b> over 15 days, or <b>75%</b> of the time. At list prices that would have cost <b>$7,178</b>, which is <b>$28</b> an hour."],
+"satz":["Claude hat an 15 Tagen <b>258 Stunden</b> an Kolleg gearbeitet, das sind <b>75&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>7.184&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>258 hours</b> over 15 days, or <b>75%</b> of the time. At list prices that would have cost <b>$7,184</b>, which is <b>$28</b> an hour."],
 "stunden":258,
 "anteil":75,
 "schnitt":["18 Std. 3 Min.","18 h 3 min"],
 "woche":["88&nbsp;%","88%"],
-"geld":[{"teile":[529825,187996],"texte":[["5.298&nbsp;$","$5,298"],["1.880&nbsp;$","$1,880"]]},{"teile":[1407,544],"texte":[["234 Std. 30 Min.","234 h 30 min"],["90 Std. 40 Min.","90 h 40 min"]]}],
+"geld":[{"teile":[530340,188041],"texte":[["5.303&nbsp;$","$5,303"],["1.880&nbsp;$","$1,880"]]},{"teile":[1408,545],"texte":[["234 Std. 40 Min.","234 h 40 min"],["90 Std. 50 Min.","90 h 50 min"]]}],
 "geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 258 Stunden.","The two often ran at the same time, so together they come to more than 258 hours."],
 "je_token":139,
 "tokentitel":["Für jedes geschriebene Token hat Claude 139 gelesen","For every token written, Claude has read 139"],
 "gelesen":["13,3 Milliarden","13.3 billion"],
 "geschrieben":["96 Millionen","96 million"],
 "romane":8.183,
-"woerter":["736.464 Wörter Doku","736,464 words of docs"],
+"woerter":["736.493 Wörter Doku","736,493 words of docs"],
 "woertersatz":["So viel wie in gut acht Romanen. Wer alles liest, braucht etwa 49 Stunden.","As much as just over eight novels. Reading it all would take about 49 hours."],
-"blatt":14177,
-"zeilen":["637.931 Zeilen","637,931 lines"],
+"blatt":14182,
+"zeilen":["638.182 Zeilen","638,182 lines"],
 "zeilensatz":["Ausgedruckt wäre das ein Stapel von etwa 1,42 Metern neben dem Schreibtisch.","Printed out, that is a stack about 1.42 metres high next to a desk."],
 "pruefungen":6441,
 "pruefungentitel":["6.441 Prüfungen","6,441 tests"],
-"stand":["Stand: 30. Dezember, 14:29 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Mittwoch, der 30., lief da noch.","As of 30 December, 2:29 pm. A day runs from 7 am to 7 am. Wednesday the 30th was still running."],
+"stand":["Stand: 30. Dezember, 14:36 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Mittwoch, der 30., lief da noch.","As of 30 December, 2:36 pm. A day runs from 7 am to 7 am. Wednesday the 30th was still running."],
 "rekorde":{"lauf":{"von":130,"dauer":1120,"kurz":"18:40","satz":["18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.","18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm."]},"tag":{"stelle":11,"kurz":"23:10","satz":["Sonntag, 27. Dezember: 97&nbsp;% des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.","Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty."]},"zeilen":{"pakete":4.72,"satz":["106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.","106,219 on Saturday 26 December. Printed out, that is almost five packs of paper."]}}}
 };

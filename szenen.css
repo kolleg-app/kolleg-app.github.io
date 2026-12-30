@@ -68,3 +68,17 @@
 .s-karte { position: absolute; right: calc(8% + 26px); top: 66px; width: 214px; padding: 14px 15px; border-radius: 16px; background: #2a2a2c; box-shadow: 0 14px 34px #0009, 0 0 0 1px #ffffff24; } .s-karte small, .s-karte b { display: block; } .s-karte small { color: #a5a5aa; font-size: 12px; }
 .s-datei { display: flex; align-items: center; gap: 10px; margin-top: 11px; padding: 9px 11px; border-radius: 9px; background: #3a3a3d; } .szene .s-datei svg { width: 18px; stroke-width: 1.7; }
 .szene .s-zug { position: absolute; right: calc(8% + 216px); top: 152px; width: 92px; stroke: var(--blau); stroke-width: 3; }
+.sz-eintraege .s-worte { max-width: 290px; } .sz-eintraege .s-blatt { width: 260px; }
+.s-bereiche { width: 250px; padding: 3px 9px 7px; } .s-bereiche .s-titel { padding: 0 6px; } .s-bereich { display: flex; align-items: center; gap: 10px; height: 31px; padding: 0 8px; border-radius: 7px; } .s-bereich.an { background: #48484c; font-weight: 600; }
+.szene .s-bereich svg { width: 17px; stroke: #d0d0d4; stroke-width: 1.6; } .s-unter { height: 28px; padding: 4px 0 0 31px; color: #a5a5aa; }
+.sz-aufbau { height: 300px; gap: 5%; padding: 28px 6%; } .s-seite { display: flex; flex-direction: column; width: 56%; height: 100%; overflow: hidden; border-radius: 11px; background: #242427; box-shadow: 0 0 0 1px #4b4b4f; }
+.s-halb { display: grid; flex: 1; grid-template-columns: 2fr 3fr; } .s-halb > div { padding: 12px 14px; } .s-halb > div + div { border-left: 2px solid var(--blau); }
+.s-halb p { display: flex; gap: 7px; margin-bottom: 16px; white-space: nowrap; } .s-halb p b, .s-halb p span { padding: 3px 9px; border-radius: 6px; font-size: 12px; } .s-halb p b { background: #48484c; } .s-halb p span { color: #a5a5aa; }
+.s-halb u, .s-hand u { display: block; height: 7px; margin-top: 11px; border-radius: 4px; background: #48484c; } .s-halb u:nth-of-type(2), .s-hand u:nth-of-type(2) { width: 78%; } .s-halb u:nth-of-type(3), .s-hand u:nth-of-type(3) { width: 56%; }
+.s-hand { display: grid; grid-template-columns: 2fr 3fr; gap: 7px; width: 36%; height: 82%; } .s-hand > div:first-child { padding: 8px 10px; border-radius: 11px; background: #242427; }
+.s-wahl { padding: 9px 14px; border-radius: 10px; background: #2a2a2c; } .s-wahl.an { box-shadow: 0 0 0 2px var(--blau); } .s-wahl b, .s-wahl span { display: block; } .s-wahl span { color: #a5a5aa; }
+@media (max-width: 560px) {
+  .sz-eintraege { flex-direction: column; gap: 14px; height: 390px; } .sz-eintraege .s-worte { flex: none; width: 290px; } .sz-eintraege .s-blatt { width: 290px; } .sz-eintraege .s-pfeil { transform: rotate(90deg); }
+  .sz-aufbau { height: 250px; } .sz-aufbau .s-halb > div { padding: 10px 8px; } .sz-aufbau .s-halb p span { display: none; }
+  .sz-aufbau .s-halb p b { max-width: 100%; padding: 3px 6px; overflow: hidden; font-size: 10.5px; text-overflow: ellipsis; } .sz-aufbau .s-halb > div { min-width: 0; }
+}
