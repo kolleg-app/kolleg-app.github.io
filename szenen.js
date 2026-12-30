@@ -40,6 +40,8 @@ const SZENEN = {
   bereiche: `<div class="s-blatt s-bereiche">${titel('#6b9bff', 'AUTO')}${bereich('Termine')}${bereich('Übungen', 1)}<div class="s-unter">Übung 5</div><div class="s-unter">Übung 4</div>${bereich('Messprotokolle')}${bereich('Tutor')}</div>`,
   aufbau: `<div class="s-seite"><div class="s-kopf"><i></i><i></i><i></i></div><div class="s-halb"><div><p><b>Aufgaben</b><span>Vorlesung</span></p><u></u><u></u><u></u></div><div><p><b>Übung_5.typ</b></p><u></u><u></u><u></u></div></div></div><div class="s-ipad s-hand"><div><u></u><u></u><u></u></div><div class="s-karo">${strich()}</div></div>`,
   vorlage: `<div class="s-spalte">${wahl('Aus eigener Datei', 'Bericht_2.typ', 1)}${wahl('Beschreiben', 'mit Name, Datum und Gruppe')}${wahl('Leer', 'ohne alles anfangen')}</div>`,
+  hinweise: `<div class="s-seite"><div class="s-kopf"><i></i><i></i><i></i></div><div class="s-halb"><div><p><b>Übung_5.typ</b></p><u></u><u></u><u></u></div><div><p><b>Vorschau</b></p></div></div></div><div class="s-karten"><div class="gut"><i></i><b>ZIP erstellt</b><span>Messdaten_3.zip</span></div><div><i></i><b>1 Fehler im Text</b><span>Die Vorschau wartet.</span></div></div>`,
+  dateien: `<div class="s-ordner"><div class="s-dazeilen"><p>Abgaben</p><p>Übungen</p><p>Übung_5.typ</p><p class="an">Bericht_2.pdf</p></div><div class="s-davor"><div><b>Bericht 2</b><u></u><u></u><svg viewBox="0 0 90 40"><path d="M4 2v34h84"/><path d="M6 34c20 0 24-28 38-28s20 28 42 28"/></svg><u></u></div></div></div>`,
   geraete: `<svg class="s-linie" viewBox="0 0 220 120"><rect x="6" y="14" width="124" height="78" rx="7"/><path d="M0 98h136"/><rect x="142" y="34" width="44" height="62" rx="6"/><rect x="194" y="52" width="22" height="44" rx="5"/></svg>`,
 };
 const EN = {
@@ -62,6 +64,13 @@ const EN = {
   'Blatt_5.typ anlegen': 'Create Sheet_5.typ', 'Frist: Mo 26. Okt.': 'Due: Mon 26 Oct', 'Termine': 'Schedule', 'Übungen': 'Exercises', 'Messprotokolle': 'Lab reports', 'Aufgaben': 'Tasks', 'Übung_5.typ': 'Exercise_5.typ',
   'Aus eigener Datei': 'From your own file', 'Bericht_2.typ': 'Report_2.typ', 'Beschreiben': 'Describe it', 'mit Name, Datum und Gruppe': 'with name, date and group', 'Leer': 'Blank', 'ohne alles anfangen': 'start from nothing',
   'Eiche': 'Oak', 'Linde': 'Lime', 'Buche': 'Beech', 'bilder/iphone.png': 'bilder/en/iphone.png',
+  'ZIP erstellt': 'ZIP created',
+  '1 Fehler im Text': '1 mistake in the text',
+  'Die Vorschau wartet.': 'The preview is waiting.',
+  'Bericht_2.pdf': 'Report_2.pdf',
+  'Bericht 2': 'Report 2',
+  'Vorschau': 'Preview',
+  'Abgaben': 'Hand-ins',
 };
 const EN_SUCHE = new RegExp(Object.keys(EN).sort((a, b) => b.length - a.length).map(w => '(?<![A-Za-zÄÖÜäöüß])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-zäöüß])').join('|'), 'g');
 const szene = n => ['de', 'en'].map(s => `<div class="szene sz-${n}" lang="${s}" aria-hidden="true">${s === 'de' ? SZENEN[n] : SZENEN[n].replace(EN_SUCHE, w => EN[w])}</div>`).join('');
