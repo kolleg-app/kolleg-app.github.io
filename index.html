@@ -78,30 +78,26 @@
   th, td { padding: 12px 10px 12px 0; border-top: 1px solid var(--linie); text-align: left; font-weight: 400; } thead th { border: 0; color: var(--leise); }
   tbody th { font-weight: 600; } td { color: #7d7d82; } td.ja { color: #fff; } td.sehen { color: #c9c9cd; } td.bau { color: #ff9f7a; }
 
-  /* Fortschritt: je Tag eine Zeile mit dem Streifen der Arbeitszeit */
-  .tagblock { padding-bottom: 14px; border-top: 1px solid var(--linie); }
-  .tagblock > summary { display: grid; grid-template-columns: 1fr auto 14px; align-items: baseline; gap: 6px 14px; padding: 18px 0; border-radius: 8px; cursor: pointer; list-style: none; }
-  .tagblock > summary::-webkit-details-marker { display: none; }
-  .tagblock > summary::after { content: ""; order: 1; width: 8px; height: 8px; border: solid var(--leise); border-width: 0 2px 2px 0; transform: rotate(-45deg); align-self: center; }
-  .tagblock[open] > summary::after { transform: rotate(45deg); }
-  .tagblock h2 { font-size: 21px; font-weight: 700; } .tagblock > summary > span { color: var(--leise); font-size: 14.5px; }
-  .streifen { grid-column: 1 / -1; order: 2; display: block; width: 100%; height: 12px; border-radius: 4px; background: #2b2b2d; }
-  .streifen rect { fill: #6aa5ff; }
-  .tagblock .tagblock { margin-left: 22px; padding-bottom: 6px; } .tagblock .tagblock h3 { font-size: 17px; font-weight: 650; } .tagblock .tagblock > summary { padding: 13px 0; }
-  .stunden { display: none; position: relative; grid-column: 1 / -1; order: 3; height: 16px; color: var(--leise); font-size: 12.5px; font-variant-numeric: tabular-nums; } .tagblock[open] > summary .stunden { display: block; }
+  /* Fortschritt: aufgebaut wie der Plan, je Tag ein Kopf in der Farbe der Version, an der gebaut wurde */
+  .tagblock { margin-bottom: 18px; } #lauf-fortschritt::before { display: none; } .tagblock::before { content: ""; position: absolute; left: -22px; top: 0; bottom: 0; border-left: 4px solid var(--v); }
+  .tagblock > summary { display: grid; grid-template-columns: 1fr auto 14px; align-items: baseline; gap: 6px 14px; padding: 15px 22px 17px; border-radius: 14px; background: color-mix(in srgb, var(--v) 26%, #1e1e1e); cursor: pointer; list-style: none; }
+  .tagblock > summary::-webkit-details-marker { display: none; } .tagblock > summary:hover { background: color-mix(in srgb, var(--v) 32%, #1e1e1e); }
+  .tagblock > summary::after { content: ""; order: 1; width: 8px; height: 8px; border: solid #e2e2e5; border-width: 0 2px 2px 0; transform: rotate(-45deg); align-self: center; }
+  .tagblock[open] > summary::after { transform: rotate(45deg); } .tagblock[open] { margin-bottom: 64px; } .tagblock > summary + * { margin-top: 24px; }
+  .tagblock h2 { font-size: 24px; font-weight: 700; letter-spacing: -.012em; } .tagblock > summary > span { color: #e2e2e5; font-size: 14.5px; }
+  /* In einer Woche oder einem Monat stehen die Tage kleiner und ohne eigenen Balken */
+  .tagblock .tagblock { margin-bottom: 12px; margin-left: 22px; } .tagblock .tagblock::before { display: none; } .tagblock .tagblock[open] { margin-bottom: 40px; } .tagblock > summary h3 { margin: 0; color: inherit; font-size: 17px; font-weight: 650; } .tagblock .tagblock > summary { padding: 11px 18px 13px; border-radius: 11px; }
+  .streifen { grid-column: 1 / -1; order: 2; display: block; width: 100%; height: 10px; margin-top: 4px; border-radius: 4px; background: #0005; } .streifen rect { fill: var(--v); }
+  .stunden { display: none; position: relative; grid-column: 1 / -1; order: 3; height: 16px; color: #d6d6da; font-size: 12.5px; font-variant-numeric: tabular-nums; } .tagblock[open] > summary .stunden { display: block; }
   .stunden i { position: absolute; left: 0; font-style: normal; } .stunden i:nth-child(n+2) { transform: translateX(-50%); } .stunden i:nth-child(2) { left: 25%; } .stunden i:nth-child(3) { left: 50%; } .stunden i:nth-child(4) { left: 75%; } .stunden i:nth-child(5) { left: auto; right: 0; transform: none; }
-  .neu { padding: 0 0 26px; list-style: none; }
-  .neu li { display: grid; grid-template-columns: 5.5em 1fr; gap: 2px 18px; padding: 11px 0; }
-  .neu time { color: var(--leise); font-size: 14px; line-height: 25px; font-variant-numeric: tabular-nums; }
-  .neu li > div > b { display: block; font-size: 18px; font-weight: 650; } .neu li > div:not(.szene) > p { max-width: 42em; color: #c9c9cd; font-size: 16px; }
-  .neu .kleiner b { display: inline; font-size: 15px; font-weight: 600; } .neu .kleiner p { display: inline; color: var(--leise); font-size: 15px; }
-  .neu img { display: block; width: 100%; max-width: 620px; height: auto; margin-top: 14px; border-radius: 10px; box-shadow: 0 0 0 1px #3c3c3e; }
-  /* Fortschritt: ein kleines Bild neben dem Eintrag, Kleinigkeiten zusammengefasst */
-  .neu li.mitbild { grid-template-columns: 5.5em 1fr 320px; align-items: start; gap: 2px 18px; padding: 18px 0; } .neu .mitbild .szene { height: 196px; margin-left: 14px; padding: 16px; font-size: 12.5px; gap: 14px; }
-  /* Zwischen schmalem Fenster und Telefon passt das kleine Bild nicht mehr daneben, dann steht es darunter */
-  @media (max-width: 1020px) { .neu li.mitbild { grid-template-columns: 5.5em 1fr; } .neu .mitbild .szene { grid-column: 2; max-width: 360px; margin: 12px 0 0; } }
-  .mehr { margin: 6px 0 0 calc(5.5em + 18px); padding: 14px 0; color: var(--leise); font-size: 15px; } .mehr summary { max-width: 46em; cursor: pointer; list-style: none; } .mehr summary::-webkit-details-marker { display: none; } .mehr summary:hover { color: #d0d0d4; } .mehr summary b { color: #c9c9cd; font-weight: 600; }
-  .mehr ul { padding: 8px 0 0; list-style: none; } .mehr li { display: block; padding: 5px 0; } .mehr li b { display: inline; color: #e2e2e5; font-size: 15px; font-weight: 600; }
+  .tagblock h3 { margin: 28px 22px 6px; color: var(--v); font-size: 17px; font-weight: 700; } .nurplanung { padding: 0 22px; color: #b9b9be; font-size: 16px; }
+  .planbild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  /* Unter der Maus wird das Bild groß. Es wächst nach oben, damit sein Titel lesbar bleibt, und am Rand nach innen */
+  .planbild { position: relative; pointer-events: none; transform-origin: bottom center; transition: transform .16s ease-out, box-shadow .16s ease-out; }
+  @media (min-width: 1106px) and (max-width: 1160px) { .plankarten article:nth-child(2n) .planbild { transform-origin: bottom right; } }
+  @media (min-width: 1432px) { .plankarten article:nth-child(3n+1) .planbild { transform-origin: bottom left; } .plankarten article:nth-child(3n) .planbild { transform-origin: bottom right; } }
+  @media (hover: hover) and (min-width: 861px) { .plankarten article:hover .planbild { z-index: 3; transform: scale(1.6); box-shadow: 0 0 0 1px #6a6a6f, 0 0 40px #000c; } .plankarten article:hover :is(h4, p) { position: relative; z-index: 4; } }
+  @media (prefers-reduced-motion: reduce) { .planbild { transition: none; } }
 
   /* Versionen */
   .tuerme { display: grid; grid-template-columns: repeat(var(--n), minmax(26px, 1fr)); align-items: end; gap: 0 12px; margin: 46px -6px 70px; padding: 0 6px; overflow-x: auto; } .turm { display: grid; gap: 4px; } .turm > span { padding-top: 8px; border-top: 1px solid #505053; color: var(--leise); font-size: 13px; text-align: center; margin: 2px -6px 0; }
@@ -113,18 +109,23 @@
   .kapitel summary i { padding: 3px 0; border-radius: 6px; background: var(--f); color: #131314; font-size: 13.5px; font-style: normal; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
   .kapitel .vtext { padding: 0 0 14px calc(3.1em * 1.03 + 12px); color: #b9b9be; font-size: 15.5px; } .kapitel .vtext p { margin: 0 0 5px; color: inherit; font-size: inherit; } .kapitel .vtext b { color: #e2e2e5; font-weight: 600; } .kapitel time { color: var(--leise); font-size: 14px; }
 
-  /* Plan: oben Bilder, nach hinten immer weniger */
-  .raster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 44px 28px; margin-top: 24px; }
-  .raster article { grid-column: span var(--b); min-width: 0; } .raster h3 { margin-top: 15px; font-size: 19px; font-weight: 700; line-height: 1.3; } .raster article > p { color: #b9b9be; font-size: 16px; }
   .halt { position: relative; scroll-margin-top: 40px; }
-  #lauf-fortschritt { --faden: #2f7bf6; } #lauf-plan { --faden: #d9730d; } #lauf-zahlen { --faden: #24943f; } #lauf-versionen { --faden: #8259d6; }
+  #lauf-zahlen { --faden: #24943f; } #lauf-versionen { --faden: #8259d6; }
   #lauf-fortschritt, #lauf-plan, #lauf-zahlen, #lauf-versionen { margin-top: 40px; } .tageslauf > .gruppe { margin-top: 0; padding-bottom: 72px; }
-  /* Der Weg im Plan: durchgezogen, gestrichelt, gepunktet */
-  #lauf-plan::before { display: none; } #lauf-plan .halt::before { content: ""; position: absolute; left: -21px; top: 0; bottom: 0; border-left: 2px solid #d9730d; }
-  #lauf-plan .halt:nth-of-type(3)::before { border-left: 2px dashed #8d6a4c; } #lauf-plan .halt:nth-of-type(4)::before { border-left: 2px dotted #5d5d61; }
-  .spaeter { max-width: 24em; margin-top: 18px; font-size: clamp(24px, 3vw, 36px); font-weight: 700; line-height: 1.42; letter-spacing: -.015em; color: #77777c; }
-  .spaeter button { padding: 0; border: 0; background: none; color: #77777c; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; } .spaeter button:hover { color: #b9b9be; } .spaeter button[aria-pressed="true"] { color: #fff; }
-  .spaeter-text { min-height: 3em; margin-top: 16px; color: #c9c9cd; font-size: 18px; }
+  /* Plan: je Version eine Farbe und ein Block mit kurzen Zeilen */
+  #lauf-plan::before { display: none; } #lauf-plan .halt::before { content: ""; position: absolute; left: -22px; top: 0; bottom: 0; border-left: 4px solid var(--v); }
+  #lauf-plan .planversion { margin-bottom: 76px; padding-bottom: 4px; } .planversion header { padding: 16px 22px 18px; border-radius: 14px; background: color-mix(in srgb, var(--v) 26%, #1e1e1e); }
+  .planversion header h2 { margin: 0; font-size: 34px; line-height: 1.15; } .planversion header p { margin-top: 3px; color: #e2e2e5; } .planversion h3 { margin: 28px 22px 6px; color: var(--v); font-size: 17px; font-weight: 700; } .planversion header + .plankarten { margin-top: 24px; }
+  .planliste { padding: 0 22px; } .planliste > * + * { border-top: 1px solid var(--linie); }
+  .planzeile { display: grid; grid-template-columns: 14.5em 1fr; gap: 18px; padding: 11px 0; font-size: 16.5px; line-height: 1.4; } .planzeile > span { color: #b9b9be; }
+  .plankarten { display: grid; grid-template-columns: repeat(auto-fill, 300px); gap: 32px 26px; padding: 6px 22px 10px; }
+  .plankarten h4 { margin-top: 11px; font-size: 17px; font-weight: 700; line-height: 1.3; } .plankarten p { margin-top: 2px; color: #b9b9be; font-size: 15px; line-height: 1.4; }
+  /* Alle Zeichnungen auf derselben Fläche, verkleinert */
+  .planbild { width: 300px; height: 163px; overflow: hidden; border-radius: 10px; background: #161617; } .planbild .szene { width: 460px; height: 250px; border-radius: 0; zoom: .652; }
+  .planbild .sz-eintraege { flex-direction: row; gap: 10px; padding: 14px; } .planbild .sz-eintraege .s-worte { flex: none; width: 185px; } .planbild .sz-eintraege .s-blatt { width: 208px; padding: 6px 12px; } .planbild .sz-eintraege .s-pfeil { width: 20px; transform: none; }
+  .planbild .sz-sperre { flex-direction: column; gap: 12px; padding: 14px; } .planbild .sz-sperre .s-frage, .planbild .sz-sperre .s-blatt { flex: none; width: 330px; } .planbild .sz-sperre .s-blatt { padding-block: 0; }
+  .planbild .sz-bereiche, .planbild .sz-symbol { padding: 6px; } .planbild .s-ablage { margin-inline: 14px 286px; text-align: center; }
+  .planbild .sz-aufbau { height: 250px; } .planbild .sz-aufbau .s-halb p span { display: none; } .planbild .sz-aufbau .s-halb > div { min-width: 0; padding: 10px 9px; }
 
   /* Zahlen */
   .anteil { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 64px; margin: 34px 0 26px; } .anteil figure { position: relative; margin: 0; }
@@ -172,11 +173,11 @@
     .station h2 { font-size: 23px; line-height: 29px; }
     .station .rahmen { margin-right: -20px; overflow-x: auto; } .station .rahmen img { width: 720px; max-width: none; box-shadow: 0 0 0 1px #3c3c3e; }
     .station .rahmen img.ipad { width: 560px; }
-    .neu li.mitbild { grid-template-columns: 1fr; } .neu .mitbild .szene { grid-column: 1; max-width: none; width: 100%; height: 220px; margin: 12px 0 0; } .mehr { margin-left: 0; }
-    .raster { gap: 34px 0; } .raster article { grid-column: 1 / -1; } .sz-mitlesen { height: 230px; padding: 20px 14px; } .s-ausklapp { margin-right: 14px; } .paar, .anteil, .rekorde { grid-template-columns: 1fr; }
+    .planliste, .plankarten { padding-inline: 4px; } :is(.planversion, .tagblock) h3 { margin-inline: 4px; } .planzeile { grid-template-columns: 1fr; gap: 2px; } .tagblock .tagblock { margin-left: 0; } .tagblock > summary h3 { margin-inline: 0; }
+    .sz-mitlesen { height: 230px; padding: 20px 14px; } .s-ausklapp { margin-right: 14px; } .paar, .anteil, .rekorde { grid-template-columns: 1fr; } .kapitel { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .geld p { padding: 11px 12px; font-size: 13px; } .geld b { font-size: 17px; }
     .sprache.oben { display: flex; margin: 0 0 26px auto; } .station .rahmen img.iphone { width: 100%; }
-    .fakten div { grid-template-columns: 1fr; gap: 0; } .neu li { grid-template-columns: 1fr; }
+    .fakten div { grid-template-columns: 1fr; gap: 0; }
     th, td { padding-right: 6px; font-size: 14px; } .abschnitt { margin-top: 56px; }
     .tagblock > summary { grid-template-columns: 1fr 14px; } .tagblock > summary > span { grid-column: 1; order: 2; } .streifen { order: 3; }
     .liste li { grid-template-columns: 1fr; } .liste img { grid-column: 1; }
@@ -209,7 +210,7 @@
   </section>
 
   <section class="blatt" id="s-fortschritt" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div><h1><span lang="de">Fortschritt</span><span lang="en">Progress</span></h1>
-    <p class="dazu"><span lang="de">Was dazugekommen ist, das Neueste oben. Der blaue Streifen zeigt, wann an dem Tag gearbeitet wurde, von 7 Uhr bis 7 Uhr am nächsten Morgen.</span><span lang="en">What has been added, newest first. The blue strip shows when work happened that day, from 7 am to 7 am the next morning.</span></p>
+    <p class="dazu"><span lang="de">Was dazugekommen ist, das Neueste oben. Der Streifen zeigt, wann an dem Tag gearbeitet wurde, von 7 Uhr bis 7 Uhr am nächsten Morgen.</span><span lang="en">What has been added, newest first. The strip shows when work happened that day, from 7 am to 7 am the next morning.</span> <span id="farbsatz"></span></p>
     <div class="tageslauf" id="lauf-fortschritt"><div class="jetzt" aria-hidden="true"><b></b></div></div></section>
 
   <section class="blatt" id="s-versionen" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div>
@@ -218,7 +219,7 @@
     <div class="tuerme" id="tuerme"></div>
     <div class="tageslauf" id="lauf-versionen"><div class="jetzt" aria-hidden="true"><b></b></div></div></section>
   <section class="blatt" id="s-plan" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div><h1>Plan</h1>
-    <p class="dazu"><span lang="de">Woran gerade gebaut wird und was danach kommt. Feste Termine gibt es nicht, und die Reihenfolge kann sich ändern.</span><span lang="en">What is being built and what comes after. There are no fixed dates, and the order may change.</span></p><div class="tageslauf" id="lauf-plan"><div class="jetzt" aria-hidden="true"><b></b></div></div></section>
+    <p class="dazu"><span lang="de">Woran gerade gebaut wird und was danach kommt. Feste Termine gibt es nicht, und die Reihenfolge kann sich ändern. Was schon fertig ist, steht unter <a href="#fortschritt">Fortschritt</a>.</span><span lang="en">What is being built and what comes after. There are no fixed dates, and the order may change. What is already done is under <a href="#fortschritt">Progress</a>.</span></p><div class="tageslauf" id="lauf-plan"><div class="jetzt" aria-hidden="true"><b></b></div></div></section>
 
   <section class="blatt" id="s-zahlen" hidden><div class="sprache oben" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="de"><svg class="flagge" viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v7H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg>Deutsch</button><button type="button" data-sprache="en"><svg class="flagge" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>English</button></div><h1><span lang="de">Zahlen</span><span lang="en">Numbers</span></h1>
     <p class="satz" id="satz"></p>
@@ -255,32 +256,33 @@ $('#lauf').insertAdjacentHTML('beforeend', STATIONEN.map((s, i) => `<article cla
 $('#rechte').innerHTML = zeilen(RECHTE);
 const STAND = { 2: ['ja', ['geht', 'yes']], 1: ['sehen', ['nur ansehen', 'view only']], 0: ['bau', ['im Bau', 'being built']], '-1': ['', ['noch nicht', 'not yet']] };
 $('#geraete').innerHTML = GERAETE.map(([n, ...g]) => `<tr><th scope="row">${T(n)}</th>${g.map(x => `<td class="${STAND[x][0]}">${T(STAND[x][1])}</td>`).join('')}</tr>`).join('');
-$('#lauf-plan').insertAdjacentHTML('beforeend', [['im-bau', ['Gerade im Bau', 'Being built now'], PLAN.im_bau], ['als-naechstes', ['Als Nächstes', 'Up next'], PLAN.als_naechstes]].map(([id, n, l]) => `<div class="gruppe halt" id="${id}"><h2>${T(n)}</h2><div class="raster">${l.map(k => `<article style="--b:${k.breite}">${szene(k.szene)}<h3>${T(k.titel)}</h3><p>${T(k.text)}</p></article>`).join('')}</div></div>`).join('')
-  + `<div class="gruppe halt" id="spaeter"><h2>${T(['Später', 'Later'])}</h2><div class="spaeter">${PLAN.spaeter.map((p, i) => `<button type="button" aria-pressed="${!i}" data-spaeter="${i}">${T(p.titel)}</button>`).join(', ')}</div><p class="spaeter-text" aria-live="polite">${T(PLAN.spaeter[0].text)}</p></div>`);
-$$('[data-spaeter]').forEach(b => b.onclick = () => { $$('[data-spaeter]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.spaeter-text').innerHTML = T(PLAN.spaeter[b.dataset.spaeter].text); });
+// Eine Karte mit Bild oder Zeichnung, ohne beides eine Zeile. Plan und Fortschritt sind gleich aufgebaut
+const punkte = l => { const alsKarte = k => k.szene || k.bild;
+  return `<div class="${alsKarte(l[0]) ? 'plankarten' : 'planliste'}">${l.map(k => alsKarte(k) ? `<article><div class="planbild">${k.szene ? szene(k.szene) : bild(k.bild, '', k.titel)}</div><h4>${T(k.titel)}</h4><p>${T(k.text)}</p></article>` : `<div class="planzeile"><b>${T(k.titel)}</b><span>${T(k.text)}</span></div>`).join('')}</div>`; };
+$('#lauf-plan').insertAdjacentHTML('beforeend', PLAN.map(v => `<div class="gruppe halt planversion" id="${v.id}" style="--v:${v.farbe}"><header><h2>${T(v.titel)}</h2><p>${T(v.text)}</p></header>${v.teile.map(t => (t.titel ? `<h3>${T(t.titel)}</h3>` : '') + punkte(t.karten)).join('')}</div>`).join(''));
 
 // Fortschritt: ein Tag geht wie der Streifen von 7 bis 7 Uhr
 const tagVon = z => { const d = new Date(z + ':00Z'); d.setUTCHours(d.getUTCHours() - 7); return d.toISOString().slice(0, 10); };
 const datum = d => ['de-DE', 'en-GB'].map(l => new Date(d + 'T12:00Z').toLocaleDateString(l, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }));
-// Was nach Mitternacht kam, steht mit dem Wochentag da
-const uhrzeit = (z, d) => z.slice(0, 10) === d ? z.slice(11) : T(['de-DE', 'en-GB'].map(l => new Date(z + ':00Z').toLocaleDateString(l, { weekday: 'short', timeZone: 'UTC' }) + ' ' + z.slice(11)));
 // Tage a bis b zusammen: gearbeitete Stunden und der Streifen dazu, ein Schritt sind zehn Minuten
 const schritte = (a, b = a) => TAGE.slice(a, b + 1).reduce((s, t) => s + t.lauf.reduce((x, [, l]) => x + l, 0), 0);
 const gearbeitet = (a, b = a) => { const m = schritte(a, b) * 10, h = Math.floor(m / 60), r = m % 60, p = Math.round(m / 14.4 / (b - a + 1));
   return T([`${h || !r ? h + ' Std.' : ''}${h && r ? ' ' : ''}${r ? r + ' Min.' : ''} gearbeitet, ${p} %`, `${h || !r ? h + ' h' : ''}${h && r ? ' ' : ''}${r ? r + ' min' : ''} of work, ${p}%`]); };
 const streifen = (a, b = a) => `<svg class="streifen" viewBox="0 0 ${144 * (b - a + 1)} 10" preserveAspectRatio="none" aria-hidden="true">${TAGE.slice(a, b + 1).map((t, i) => t.lauf.map(([x, l]) => `<rect x="${144 * i + x}" y="0" width="${l}" height="10"/>`).join('')).join('')}</svg>`;
-const ohneNeues = (i, klein) => TAGE[i].laeuft ? (klein ? '' : ['Heute ist noch nichts Neues dazugekommen.', 'Nothing new yet today.'])
+const ohneNeues = i => TAGE[i].laeuft ? ['Heute ist noch nichts Neues dazugekommen.', 'Nothing new yet today.']
   : schritte(i) ? ['An diesem Tag wurde geplant und vorbereitet.', 'This day went into planning and groundwork.'] : ['An diesem Tag wurde nicht gearbeitet.', 'No work on this day.'];
 const tagblock = (i, art, h, offen) => {
-  const d = TAGE[i].d, n = NEUES.filter(e => tagVon(e.zeit) === d), gross = n.filter(e => e.gross), klein = n.filter(e => !e.gross), leer = ohneNeues(i, klein.length);
-  return `<details class="tagblock${art}" id="tag-${d}"${offen ? ' open' : ''}><summary><${h}>${T(datum(d))}</${h}><span>${gearbeitet(i)}</span>
+  // Karten sind die größeren Neuigkeiten mit Bild, alles andere steht darunter in Zeilen, das Größere zuerst
+  const d = TAGE[i].d, n = NEUES.filter(e => tagVon(e.zeit) === d), karten = n.filter(e => e.gross && (e.szene || e.bild));
+  const rest = n.filter(e => !karten.includes(e)).sort((a, b) => b.gross - a.gross).map(({ titel, text }) => ({ titel, text }));
+  return `<details class="tagblock${art}" id="tag-${d}" style="--v:${TAGE[i].farbe}"${offen ? ' open' : ''}><summary><${h}>${T(datum(d))}</${h}><span>${gearbeitet(i)}</span>
     ${streifen(i)}
     <div class="stunden" aria-hidden="true">${[['7 Uhr', '7 am'], ['13', '1 pm'], ['19', '7 pm'], ['1', '1 am'], ['7 Uhr', '7 am']].map(x => `<i>${T(x)}</i>`).join('')}</div></summary>
-    <ul class="neu">${gross.map(e => `<li class="${e.szene ? 'mitbild' : ''}"><time>${uhrzeit(e.zeit, d)}</time><div><b>${T(e.titel)}</b> <p>${T(e.text)}</p>${e.bild ? bild(e.bild, '', e.titel) : ''}</div>${e.szene ? szene(e.szene) : ''}</li>`).join('')
-      || (leer ? `<li><time></time><p>${T(leer)}</p></li>` : '')}</ul>${klein.length ? `<details class="mehr"><summary><b>${T(['Außerdem:', 'Also:'])}</b> ${T([0, 1].map(k => klein.map(e => e.titel[k]).join(', ')))}</summary><ul>${klein.map(e => `<li><b>${T(e.titel)}.</b> ${T(e.text)}</li>`).join('')}</ul></details>` : ''}</details>`; };
+    ${karten.length ? punkte(karten) : ''}${karten.length && rest.length ? `<h3>${T(['Außerdem', 'Also'])}</h3>` : ''}${rest.length ? punkte(rest) : ''}${n.length ? '' : `<p class="nurplanung">${T(ohneNeues(i))}</p>`}</details>`; };
 // Ältere Tage stehen in ihrer Woche oder ihrem Monat und klappen dort auf
 $('#lauf-fortschritt').insertAdjacentHTML('beforeend', LISTE.map((g, n) => g.art === 'tag' ? tagblock(g.von, ' halt', 'h2', n < 2)
-  : `<details class="tagblock halt" id="${g.id}"><summary><h2>${T(g.kopf)}</h2><span>${gearbeitet(g.von, g.bis)}</span>${streifen(g.von, g.bis)}</summary>${Array.from({ length: g.bis - g.von + 1 }, (_, i) => tagblock(g.bis - i, '', 'h3', false)).join('')}</details>`).join(''));
+  : `<details class="tagblock halt" id="${g.id}" style="--v:${TAGE[g.bis].farbe}"><summary><h2>${T(g.kopf)}</h2><span>${gearbeitet(g.von, g.bis)}</span>${streifen(g.von, g.bis)}</summary>${Array.from({ length: g.bis - g.von + 1 }, (_, i) => tagblock(g.bis - i, '', 'h3', false)).join('')}</details>`).join(''));
+$('#farbsatz').innerHTML = T(DATEN.farbsatz);
 
 // Versionen: oben die Türme, darunter die Abschnitte. Ein Klick auf eine Nummer führt zur Version.
 const vid = v => 'version-' + v.replace(/-/g, '_').replace(/\./g, '-');
@@ -370,7 +372,7 @@ function setzeSprache(s, merken) {
 }
 $$('[data-sprache]').forEach(b => b.onclick = () => {
   // Was gerade oben im Fenster steht, bleibt dort, auch wenn der Text darüber länger oder kürzer wird
-  const da = $$('.blatt:not([hidden]) :is(h1, h2, h3, .station p, .fakten div, .neu li, tr)').find(e => e.getBoundingClientRect().bottom > 0 && e.offsetHeight);
+  const da = $$('.blatt:not([hidden]) :is(h1, h2, h3, .station p, .fakten div, .plankarten article, .planzeile, tr)').find(e => e.getBoundingClientRect().bottom > 0 && e.offsetHeight);
   const vorher = da && da.getBoundingClientRect().top;
   setzeSprache(b.dataset.sprache, true);
   if (da && scrollY > 0) scrollBy(0, da.getBoundingClientRect().top - vorher);
@@ -384,11 +386,11 @@ const SEITEN = {
     // zwischen zwei Stationen läuft die Uhr gleichmäßig weiter
     marke: (i, anteil) => { const a = min(STATIONEN[i].zeit), b = STATIONEN[i + 1] ? min(STATIONEN[i + 1].zeit) : a, m = Math.floor((a + (b - a) * anteil) / 5) * 5;
       return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); } },
-  fortschritt: { kopf: ['Tag für Tag zurück', 'Back in time'], punkte: LISTE.map(g => [g.id, '#2f7bf6', T(g.marke), T(g.name)]), marke: i => T(LISTE[i].marke) },
+  fortschritt: { kopf: ['Tag für Tag zurück', 'Back in time'], punkte: LISTE.map(g => [g.id, TAGE[g.bis].farbe, T(g.marke), T(g.name)]), marke: i => T(LISTE[i].marke) },
   versionen: { kopf: ['Neueste zuerst', 'Newest first'], punkte: KAPITEL.map(k => [k.id, k.farbe, k.bereich, T(k.kurz)]),
     marke: (i, anteil) => { const l = KAPITEL[i].versionen, { v } = l[Math.min(l.length - 1, Math.floor(anteil * l.length))]; return /^\d+$/.test(v) ? T(['Nr. ' + v, 'No. ' + v]) : v; } },
-  plan: { kopf: ['Der Weg', 'The road ahead'], punkte: [['im-bau', '#d9730d', '', T(['Gerade im Bau', 'Being built now'])], ['als-naechstes', '#8d6a4c', '', T(['Als Nächstes', 'Up next'])], ['spaeter', '#5d5d61', '', T(['Später', 'Later'])]],
-    marke: i => T([['Jetzt', 'Now'], ['Bald', 'Soon'], ['Später', 'Later']][i]) },
+  plan: { kopf: ['Der Weg', 'The road ahead'], punkte: PLAN.map((g, i) => [g.id, g.farbe, '', T(g.titel)]),
+    marke: i => T(PLAN[i].marke) },
   zahlen: { kopf: ['In Diagrammen', 'In charts'], punkte: [['arbeitszeit', '#6aa5ff', '', T(['Anteil am Tag', 'Share of the day'])], ['rekorde', '#ff9f0a', '', T(['Rekorde', 'Records'])], ['zeilen', '#8a8a8f', '', T(BALKEN.titel)], ['kosten', '#ffd257', '', T(['Kosten', 'Cost'])], ['tokens', '#4b7fd1', '', 'Tokens'], ['umfang', '#5fd07e', '', T(['Umfang', 'Size'])]],
     // die gearbeiteten Stunden zählen von oben bis unten hoch
     marke: (i, anteil, weg) => { const h = Math.round(ZAHLEN.stunden * weg); return T([h + ' Std.', h + ' h']); } },
@@ -416,6 +418,7 @@ function uhr() {
   const ende = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > 0;
   if (ende) i = oben.length - 1;
   const anteil = oben[i + 1] ? Math.max(0, Math.min(1, (y - oben[i]) / (oben[i + 1] - oben[i]))) : 0, weg = ende ? 1 : Math.max(0, Math.min(1, (y - k.top) / (k.height - 20)));
+  if (seite === 'plan' || seite === 'fortschritt') l.style.setProperty('--faden', SEITEN[seite].punkte[i][1]);
   l.querySelector('.jetzt b').innerHTML = SEITEN[seite].marke(i, anteil, weg);
   $$('.tag a').forEach((a, n) => a.classList.toggle('hier', n === i));
 }
