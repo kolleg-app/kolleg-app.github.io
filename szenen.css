@@ -60,3 +60,11 @@
 .s-schritt i { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border: 2px solid #77777c; border-radius: 50%; } .s-schritt.dran { font-weight: 600; } .s-schritt.dran i { border-color: var(--blau); }
 .s-schritt.fertig { color: #a5a5aa; } .s-schritt.fertig i { border-color: #30c152; background: #30c152; }
 .s-schritt.fertig i::after { content: ""; width: 8px; height: 4px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.s-worte { position: relative; flex: 1; max-width: 300px; padding: 14px 16px 44px; border-radius: 12px; background: #1c1c1e; box-shadow: 0 0 0 2px var(--blau); font-size: 15px; }
+.s-worte i { position: absolute; right: 10px; bottom: 9px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--blau); } .szene .s-worte svg { width: 15px; stroke: #fff; }
+.szene .s-regel { width: min(100%, 300px); gap: 16px; } .szene .s-regel p { font-size: 15px; line-height: 31px; } .s-regel u { padding: 3px 8px; border-radius: 7px; background: #434347; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.sz-karte { padding: 26px 8% 0; align-items: flex-end; justify-content: flex-start; } .s-browser { width: 100%; height: 100%; overflow: hidden; border-radius: 11px 11px 0 0; background: #f4f4f5; }
+.s-ablage { display: grid; place-items: center; height: 116px; margin: 46px 296px 46px 26px; border: 2px dashed #a9a9af; border-radius: 9px; color: #6b6b70; }
+.s-karte { position: absolute; right: calc(8% + 26px); top: 66px; width: 214px; padding: 14px 15px; border-radius: 16px; background: #2a2a2c; box-shadow: 0 14px 34px #0009, 0 0 0 1px #ffffff24; } .s-karte small, .s-karte b { display: block; } .s-karte small { color: #a5a5aa; font-size: 12px; }
+.s-datei { display: flex; align-items: center; gap: 10px; margin-top: 11px; padding: 9px 11px; border-radius: 9px; background: #3a3a3d; } .szene .s-datei svg { width: 18px; stroke-width: 1.7; }
+.szene .s-zug { position: absolute; right: calc(8% + 216px); top: 152px; width: 92px; stroke: var(--blau); stroke-width: 3; }
