@@ -236,6 +236,8 @@
       <svg id="tokenbild" aria-hidden="true"></svg>
       <div class="tokenzahl"><p><b id="gelesen"></b> <span lang="de">gelesen</span><span lang="en">read</span></p><p><b id="geschrieben"></b> <span lang="de">geschrieben</span><span lang="en">written</span></p></div>
       <p class="klein"><span lang="de">Ein Token ist ein Stück Text, oft ein kurzes Wort oder ein Teil davon. Gelesen wird so viel, weil Claude bei jedem Schritt den ganzen Chat noch einmal durchgeht.</span><span lang="en">A token is a piece of text, often a short word or part of one. The reading adds up because Claude goes through the whole chat again at every step.</span></p></div>
+    <div class="gruppe halt" id="codezeilen"><h2 id="codetitel"></h2><div class="geld" id="codeteile"></div>
+      <p class="klein" id="codesatz"></p></div>
     <div class="paar halt" id="umfang"><div><h2 id="woerter"></h2><p id="woertersatz"></p><svg id="romane" viewBox="0 0 440 280" aria-hidden="true"></svg></div><div><h2 id="zeilenzahl"></h2><p id="zeilensatz"></p><svg id="stapel" viewBox="0 0 440 280" aria-hidden="true"></svg></div>
       <div><h2 id="pruefungentitel"></h2><p><span lang="de">Jeder Punkt ist eine. Jede neue Version muss alle bestehen.</span><span lang="en">Each dot is one. Every new version has to pass them all.</span></p><svg id="punkte" viewBox="0 0 440 280" aria-hidden="true"></svg></div></div>
     </div>
@@ -296,9 +298,10 @@ $('#lauf-versionen').insertAdjacentHTML('beforeend', KAPITEL.map(k => `<div clas
   `<details id="${vid(x.v)}"><summary><i>${x.v}</i><span>${T(x.haupt.titel)}</span></summary><div class="vtext"><p>${T(x.haupt.text)}</p>${x.alle.filter(e => e !== x.haupt).map(e => `<p><b>${T(e.titel)}.</b> ${T(e.text)}</p>`).join('')}<time>${T(datum(tagVon(x.zeit)))}</time></div></details>`).join('')}</div></div></div>`).join(''));
 
 // Zahlen: Die Sätze kommen fertig aus daten.js
-for (const id of ['satz', 'schnitt', 'woche', 'geldsatz', 'tokentitel', 'gelesen', 'geschrieben', 'woerter', 'woertersatz', 'zeilensatz', 'pruefungentitel', 'stand']) $('#' + id).innerHTML = T(ZAHLEN[id]);
+for (const id of ['satz', 'schnitt', 'woche', 'geldsatz', 'tokentitel', 'gelesen', 'geschrieben', 'woerter', 'woertersatz', 'zeilensatz', 'codetitel', 'codesatz', 'pruefungentitel', 'stand']) $('#' + id).innerHTML = T(ZAHLEN[id]);
 $('#zeilenzahl').innerHTML = T(ZAHLEN.zeilen);
 $('#balkentitel').innerHTML = T(BALKEN.titel);
+$('#codeteile').innerHTML = `<div>${[['Code', 'Code'], ['Skizzen', 'Sketches'], ['Doku', 'Docs']].map((n, i) => `<p style="flex:${ZAHLEN.codeteile.teile[i]}">${T(n)}<b>${T(ZAHLEN.codeteile.texte[i])}</b></p>`).join('')}</div>`;
 $('#geld').innerHTML = ZAHLEN.geld.map(g => `<div>${[['Bau', 'Building'], ['Planung', 'Planning']].map((n, i) => `<p style="flex:${g.teile[i]}">${T(n)}<b>${T(g.texte[i])}</b></p>`).join('')}</div>`).join('');
 
 // Was es je Tag gibt (später je Woche oder Monat), immer von 7 bis 7 Uhr. Die Summen ergeben die Gesamtzahlen der Seite.
@@ -391,7 +394,7 @@ const SEITEN = {
     marke: (i, anteil) => { const l = KAPITEL[i].versionen, { v } = l[Math.min(l.length - 1, Math.floor(anteil * l.length))]; return /^\d+$/.test(v) ? T(['Nr. ' + v, 'No. ' + v]) : v; } },
   plan: { kopf: ['Der Weg', 'The road ahead'], punkte: PLAN.map((g, i) => [g.id, g.farbe, '', T(g.titel)]),
     marke: i => T(PLAN[i].marke) },
-  zahlen: { kopf: ['In Diagrammen', 'In charts'], punkte: [['arbeitszeit', '#6aa5ff', '', T(['Anteil am Tag', 'Share of the day'])], ['rekorde', '#ff9f0a', '', T(['Rekorde', 'Records'])], ['zeilen', '#8a8a8f', '', T(BALKEN.titel)], ['kosten', '#ffd257', '', T(['Kosten', 'Cost'])], ['tokens', '#4b7fd1', '', 'Tokens'], ['umfang', '#5fd07e', '', T(['Umfang', 'Size'])]],
+  zahlen: { kopf: ['In Diagrammen', 'In charts'], punkte: [['arbeitszeit', '#6aa5ff', '', T(['Anteil am Tag', 'Share of the day'])], ['rekorde', '#ff9f0a', '', T(['Rekorde', 'Records'])], ['zeilen', '#8a8a8f', '', T(BALKEN.titel)], ['kosten', '#ffd257', '', T(['Kosten', 'Cost'])], ['tokens', '#4b7fd1', '', 'Tokens'], ['codezeilen', '#1d5fcc', '', 'Code'], ['umfang', '#5fd07e', '', T(['Umfang', 'Size'])]],
     // die gearbeiteten Stunden zählen von oben bis unten hoch
     marke: (i, anteil, weg) => { const h = Math.round(ZAHLEN.stunden * weg); return T([h + ' Std.', h + ' h']); } },
 };
