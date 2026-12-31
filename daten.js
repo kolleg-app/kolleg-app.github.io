@@ -1,10 +1,10 @@
 // Von selbst erzeugt, nicht von Hand ändern. / Generated, do not edit.
 const DATEN = {
 "gesamt":{
-"slots":1616,
-"zeilen":670557,
-"tokens":99667194,
-"cent":753378},
+"slots":1621,
+"zeilen":670591,
+"tokens":99869763,
+"cent":755328},
 "tage":[
 {"d":"2026-12-16","lauf":[[85,14],[101,1],[103,19],[124,1],[127,1],[130,1],[133,11]],"zeilen":28328,"tokens":3554469,"cent":18843,"farbe":"#e07a12"},
 {"d":"2026-12-17","lauf":[[0,2],[4,1],[7,1],[10,3],[19,1],[23,9],[38,1],[40,2],[43,4],[49,10],[60,7],[68,8],[77,1],[79,7],[89,7],[97,1],[100,1],[103,1],[106,1],[109,13],[124,1],[127,1],[130,1],[133,1],[136,8]],"zeilen":14872,"tokens":4417227,"cent":30909,"farbe":"#e07a12"},
@@ -20,7 +20,7 @@ const DATEN = {
 {"d":"2026-12-27","lauf":[[0,30],[31,1],[34,62],[97,8],[106,38]],"zeilen":79624,"tokens":7296484,"cent":60073,"farbe":"#e07a12"},
 {"d":"2026-12-28","lauf":[[0,48],[49,16],[67,1],[69,57],[127,4],[133,11]],"zeilen":75003,"tokens":8504055,"cent":69415,"farbe":"#e07a12"},
 {"d":"2026-12-29","lauf":[[0,71],[72,5],[79,28],[109,18]],"zeilen":48425,"tokens":7390182,"cent":63731,"farbe":"#e07a12"},
-{"d":"2026-12-30","lauf":[[8,25],[34,1],[37,22],[61,1],[64,1],[67,50]],"zeilen":32130,"tokens":6107882,"cent":53998,"farbe":"#e07a12","laeuft":true}],
+{"d":"2026-12-30","lauf":[[8,25],[34,1],[37,22],[61,1],[64,1],[67,55]],"zeilen":32164,"tokens":6310451,"cent":55948,"farbe":"#e07a12","laeuft":true}],
 "balken":{
 "art":"tag",
 "titel":["Tag für Tag","Day by day"],
@@ -160,13 +160,13 @@ const DATEN = {
 {"id":"plan-v2","farbe":"#3b86f7","titel":["Version 2","Version 2"],"marke":["V 2","V 2"],"text":["Neue Funktionen kommen einzeln dazu, jede, sobald sie getestet ist.","New features arrive one by one, each as soon as it has been tested."],"teile":[{"titel":["Zuerst","First"],"karten":[{"szene":"version","titel":["Kolleg und Kolleg Test","Kolleg and Kolleg Test"],"text":["Neues kommt zuerst in Kolleg Test. Läuft es dort gut, zieht es in das Kolleg für den Alltag um.","New things go into Kolleg Test first. Once they work well there, they move to the everyday Kolleg."]},{"szene":"zurueck","titel":["Zurück zur vorigen Version","Back to the previous version"],"text":["Stört ein Fehler, geht es am Mac mit der vorigen Version weiter, mit demselben Kolleg-Ordner.","If a bug gets in the way, carry on with the previous version on the Mac, using the same Kolleg folder."]},{"szene":"helfer","titel":["Ein Helfer für Safari","A helper for Safari"],"text":["Ein kleines Programm schließt den Moodle-Tab, wenn du auf „Fertig“ klickst. Kolleg selbst braucht dafür keinen Zugriff auf Safari.","A small program closes the Moodle tab when you click “Done”. Kolleg itself needs no access to Safari for that."]}]},{"titel":["Dann, eins nach dem anderen","Then, one by one"],"karten":[{"szene":"hinweise","titel":["Hinweise an einer Stelle","Notices in one place"],"text":["Alle Meldungen kommen oben rechts. Nichts verschiebt sich mehr beim Schreiben.","Every message appears at the top right. Nothing moves while you write."]},{"szene":"dateien","titel":["Der Kursordner in Kolleg","The course folder in Kolleg"],"text":["Alle Dateien eines Kurses in einem großen Fenster, mit Vorschau.","All files of a course in one large window, with a preview."]},{"szene":"claude","titel":["Ein Bild aus Worten","A picture from words"],"text":["Beschreiben, was zu sehen sein soll, und Kolleg zeichnet es, am Mac und am iPad.","Describe what you want to see and Kolleg draws it, on the Mac and the iPad."]},{"szene":"widgets","titel":["Widgets","Widgets"],"text":["Auf dem Schreibtisch und auf dem Sperrbildschirm.","On the desktop and on the lock screen."]}]},{"titel":["Außerdem","Also"],"karten":[{"titel":["Lernen","Studying"],"text":["Karteikarten und Probeklausuren aus den eigenen Unterlagen.","Flashcards and mock exams made from your own notes."]},{"titel":["Prüfungen und Noten","Exams and grades"],"text":["Termine, Anmeldung und Ergebnisse an einem Ort.","Dates, registration and results in one place."]},{"titel":["Prüfen vor der Abgabe","A check before handing in"],"text":["Fehlt eine Aufgabe, der Name oder eine Datei?","Is an exercise, your name or a file missing?"]},{"titel":["Neuigkeiten","News"],"text":["Ankündigungen und neue Dateien aus Moodle.","Announcements and new files from Moodle."]},{"titel":["Tutor auf dem iPad","The tutor on the iPad"],"text":["Erst über den Mac, danach über einen eigenen Server, der immer läuft.","First through the Mac, later through a home server that is always on."]},{"titel":["Chat über alle Kurse","Chat across all courses"],"text":["Fragen, was ansteht, direkt in Heute, im Kalender und bei den Abgaben.","Ask what is due, right in Today, the calendar and the assignments."]},{"titel":["Freie Notizen","Free-form notes"],"text":["Schreibseiten, die zu keinem Blatt gehören.","Handwriting pages that don’t belong to a sheet."]},{"titel":["Präsentationen","Presentations"],"text":["Folien in Kolleg erstellen.","Create slides in Kolleg."]},{"titel":["Kolleg auf Englisch","Kolleg in English"],"text":["Diese Seite kann es schon.","This page already is."]}]}]},
 {"id":"plan-v3","farbe":"#9a74ea","titel":["Version 3","Version 3"],"marke":["V 3","V 3"],"text":["Der Feinschliff: Fehler beheben und anpassen, was im Alltag stört.","The finishing touches: fixing bugs and whatever gets in the way day to day."],"teile":[{"karten":[{"szene":"grenzen","titel":["Feste Grenzen","Firm limits"],"text":["macOS sorgt selbst dafür, dass Claude und das Terminal in den Ordnern von Kolleg bleiben.","macOS itself makes sure that Claude and the terminal stay inside Kolleg’s folders."]},{"szene":"designs","titel":["Andere Designs","Other looks"],"text":["Hell, bunt oder ganz anders.","Light, colourful or something else entirely."]}]}]}],
 "zahlen":{
-"satz":["Claude hat an 15 Tagen <b>269 Stunden</b> an Kolleg gearbeitet, das sind <b>76&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>7.534&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>269 hours</b> over 15 days, or <b>76%</b> of the time. At list prices that would have cost <b>$7,534</b>, which is <b>$28</b> an hour."],
-"stunden":269,
+"satz":["Claude hat an 15 Tagen <b>270 Stunden</b> an Kolleg gearbeitet, das sind <b>76&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>7.553&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>270 hours</b> over 15 days, or <b>76%</b> of the time. At list prices that would have cost <b>$7,553</b>, which is <b>$28</b> an hour."],
+"stunden":270,
 "anteil":76,
 "schnitt":["18 Std. 11 Min.","18 h 11 min"],
-"woche":["90&nbsp;%","90%"],
-"geld":[{"teile":[560082,193296],"texte":[["5.601&nbsp;$","$5,601"],["1.933&nbsp;$","$1,933"]]},{"teile":[1472,586],"texte":[["245 Std. 20 Min.","245 h 20 min"],["97 Std. 40 Min.","97 h 40 min"]]}],
-"geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 269 Stunden.","The two often ran at the same time, so together they come to more than 269 hours."],
+"woche":["89&nbsp;%","89%"],
+"geld":[{"teile":[562032,193296],"texte":[["5.620&nbsp;$","$5,620"],["1.933&nbsp;$","$1,933"]]},{"teile":[1477,586],"texte":[["246 Std. 10 Min.","246 h 10 min"],["97 Std. 40 Min.","97 h 40 min"]]}],
+"geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 270 Stunden.","The two often ran at the same time, so together they come to more than 270 hours."],
 "je_token":139,
 "tokentitel":["Für jedes geschriebene Token hat Claude 139 gelesen","For every token written, Claude has read 139"],
 "gelesen":["13,9 Milliarden","13.9 billion"],
@@ -174,11 +174,11 @@ const DATEN = {
 "romane":8.352,
 "woerter":["751.716 Wörter Doku","751,716 words of docs"],
 "woertersatz":["So viel wie in gut acht Romanen. Wer alles liest, braucht etwa 50 Stunden.","As much as just over eight novels. Reading it all would take about 50 hours."],
-"blatt":14902,
-"zeilen":["670.557 Zeilen","670,557 lines"],
+"blatt":14903,
+"zeilen":["670.591 Zeilen","670,591 lines"],
 "zeilensatz":["Ausgedruckt wäre das ein Stapel von etwa 1,49 Metern neben dem Schreibtisch.","Printed out, that is a stack about 1.49 metres high next to a desk."],
 "pruefungen":6956,
 "pruefungentitel":["6.956 Prüfungen","6,956 tests"],
-"stand":["Stand: 31. Dezember, 2:22 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Mittwoch, der 30., lief da noch.","As of 31 December, 2:22 am. A day runs from 7 am to 7 am. Wednesday the 30th was still running."],
+"stand":["Stand: 31. Dezember, 3:24 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Mittwoch, der 30., lief da noch.","As of 31 December, 3:24 am. A day runs from 7 am to 7 am. Wednesday the 30th was still running."],
 "rekorde":{"lauf":{"von":130,"dauer":1120,"kurz":"18:40","satz":["18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.","18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm."]},"tag":{"stelle":11,"kurz":"23:10","satz":["Sonntag, 27. Dezember: 97&nbsp;% des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.","Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty."]},"zeilen":{"pakete":4.72,"satz":["106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.","106,219 on Saturday 26 December. Printed out, that is almost five packs of paper."]}}}
 };
