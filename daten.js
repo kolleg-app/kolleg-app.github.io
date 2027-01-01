@@ -1,10 +1,10 @@
 // Von selbst erzeugt, nicht von Hand ändern. / Generated, do not edit.
 const DATEN = {
 "gesamt":{
-"slots":1783,
+"slots":1789,
 "zeilen":746494,
-"tokens":107936283,
-"cent":838401},
+"tokens":108271575,
+"cent":842216},
 "tage":[
 {"d":"2026-12-16","lauf":[[85,14],[101,1],[103,19],[124,1],[127,1],[130,1],[133,11]],"zeilen":28328,"tokens":3554469,"cent":18843,"farbe":"#e07a12"},
 {"d":"2026-12-17","lauf":[[0,2],[4,1],[7,1],[10,3],[19,1],[23,9],[38,1],[40,2],[43,4],[49,10],[60,7],[68,8],[77,1],[79,7],[89,7],[97,1],[100,1],[103,1],[106,1],[109,13],[124,1],[127,1],[130,1],[133,1],[136,8]],"zeilen":14872,"tokens":4417227,"cent":30909,"farbe":"#e07a12"},
@@ -22,7 +22,7 @@ const DATEN = {
 {"d":"2026-12-29","lauf":[[0,71],[72,5],[79,28],[109,18]],"zeilen":62529,"tokens":7390182,"cent":63731,"farbe":"#e07a12"},
 {"d":"2026-12-30","lauf":[[8,25],[34,1],[37,22],[61,1],[64,1],[67,77]],"zeilen":49613,"tokens":7120647,"cent":64761,"farbe":"#e07a12"},
 {"d":"2026-12-31","lauf":[[0,30],[31,1],[34,1],[38,1],[40,1],[43,26],[70,25],[97,1],[100,20],[121,1],[124,2],[127,1],[130,1],[133,8],[142,1]],"zeilen":44265,"tokens":6613161,"cent":65464,"farbe":"#e07a12"},
-{"d":"2027-01-01","lauf":[[0,20]],"zeilen":85,"tokens":643163,"cent":8796,"farbe":"#e07a12","laeuft":true}],
+{"d":"2027-01-01","lauf":[[0,26]],"zeilen":85,"tokens":978455,"cent":12611,"farbe":"#e07a12","laeuft":true}],
 "balken":{
 "art":"tag",
 "titel":["Tag für Tag","Day by day"],
@@ -170,13 +170,13 @@ const DATEN = {
 {"id":"plan-v3","farbe":"#9a74ea","titel":["Version 3","Version 3"],"marke":["V 3","V 3"],"text":["Der Feinschliff: Fehler beheben und anpassen, was im Alltag stört.","The finishing touches: fixing bugs and whatever gets in the way day to day."],"teile":[{"karten":[{"szene":"grenzen","titel":["Feste Grenzen","Firm limits"],"text":["macOS sorgt selbst dafür, dass Claude und das Terminal in den Ordnern von Kolleg bleiben.","macOS itself makes sure that Claude and the terminal stay inside Kolleg’s folders."]},{"szene":"designs","titel":["Andere Designs","Other looks"],"text":["Hell, bunt oder ganz anders.","Light, colourful or something else entirely."]}]}]},
 {"id":"plan-v4","farbe":"#2fa58a","titel":["Version 4","Version 4"],"marke":["V 4","V 4"],"text":["Ideen für später. Ob sie kommen, ist offen.","Ideas for later. Whether they will happen is still open."],"teile":[{"karten":[{"titel":["Runde für heute","Today’s round"],"text":["Eine kurze Wiederholung, jeden Tag neu zusammengestellt.","A short review, put together afresh every day."]},{"titel":["Lernpfad","Study path"],"text":["Schritt für Schritt durch den Stoff bis zur Prüfung.","Step by step through the material, up to the exam."]}]}]}],
 "zahlen":{
-"satz":["Claude hat an 17 Tagen <b>297 Stunden</b> an Kolleg gearbeitet, das sind <b>77&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>8.384&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>297 hours</b> over 17 days, or <b>77%</b> of the time. At list prices that would have cost <b>$8,384</b>, which is <b>$28</b> an hour."],
-"stunden":297,
+"satz":["Claude hat an 17 Tagen <b>298 Stunden</b> an Kolleg gearbeitet, das sind <b>77&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>8.422&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>298 hours</b> over 17 days, or <b>77%</b> of the time. At list prices that would have cost <b>$8,422</b>, which is <b>$28</b> an hour."],
+"stunden":298,
 "anteil":77,
-"schnitt":["18 Std. 25 Min.","18 h 25 min"],
+"schnitt":["18 Std. 26 Min.","18 h 26 min"],
 "woche":["90&nbsp;%","90%"],
-"geld":[{"teile":[640940,197461],"texte":[["6.409&nbsp;$","$6,409"],["1.975&nbsp;$","$1,975"]]},{"teile":[1638,632],"texte":[["273 Std.","273 h"],["105 Std. 20 Min.","105 h 20 min"]]}],
-"geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 297 Stunden.","The two often ran at the same time, so together they come to more than 297 hours."],
+"geld":[{"teile":[644755,197461],"texte":[["6.448&nbsp;$","$6,448"],["1.975&nbsp;$","$1,975"]]},{"teile":[1644,632],"texte":[["274 Std.","274 h"],["105 Std. 20 Min.","105 h 20 min"]]}],
+"geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 298 Stunden.","The two often ran at the same time, so together they come to more than 298 hours."],
 "je_token":139,
 "tokentitel":["Für jedes geschriebene Token hat Claude 139 gelesen","For every token written, Claude has read 139"],
 "gelesen":["15,1 Milliarden","15.1 billion"],
@@ -192,6 +192,6 @@ const DATEN = {
 "codesatz":["Ein Teil davon wurde später ersetzt. Im Projekt stehen gerade 442.775 Zeilen Code, die App selbst hat 154.836, der Rest sind vor allem Tests und Werkzeuge.","Some of it was replaced later. The project now has 442,775 lines of code; the app itself takes up 154,836, and the rest is mostly tests and tools."],
 "pruefungen":7927,
 "pruefungentitel":["7.927 Prüfungen","7,927 tests"],
-"stand":["Stand: 1. Januar, 10:17 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Freitag, der 1., lief da noch.","As of 1 January, 10:17 am. A day runs from 7 am to 7 am. Friday the 1st was still running."],
+"stand":["Stand: 1. Januar, 11:18 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Freitag, der 1., lief da noch.","As of 1 January, 11:18 am. A day runs from 7 am to 7 am. Friday the 1st was still running."],
 "rekorde":{"lauf":{"von":130,"dauer":1120,"kurz":"18:40","satz":["18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.","18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm."]},"tag":{"stelle":11,"kurz":"23:10","satz":["Sonntag, 27. Dezember: 97&nbsp;% des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.","Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty."]},"zeilen":{"pakete":4.72,"satz":["106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.","106,219 on Saturday 26 December. Printed out, that is almost five packs of paper."]}}}
 };
