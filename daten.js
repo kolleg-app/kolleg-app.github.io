@@ -3,8 +3,8 @@ const DATEN = {
 "gesamt":{
 "slots":1880,
 "zeilen":771756,
-"tokens":110903628,
-"cent":866763},
+"tokens":110904233,
+"cent":866776},
 "tage":[
 {"d":"2026-12-16","lauf":[[85,14],[101,1],[103,19],[124,1],[127,1],[130,1],[133,11]],"zeilen":28328,"tokens":3554469,"cent":18843,"farbe":"#e07a12"},
 {"d":"2026-12-17","lauf":[[0,2],[4,1],[7,1],[10,3],[19,1],[23,9],[38,1],[40,2],[43,4],[49,10],[60,7],[68,8],[77,1],[79,7],[89,7],[97,1],[100,1],[103,1],[106,1],[109,13],[124,1],[127,1],[130,1],[133,1],[136,8]],"zeilen":14872,"tokens":4417227,"cent":30909,"farbe":"#e07a12"},
@@ -22,7 +22,7 @@ const DATEN = {
 {"d":"2026-12-29","lauf":[[0,71],[72,5],[79,28],[109,18]],"zeilen":62529,"tokens":7390182,"cent":63731,"farbe":"#e07a12"},
 {"d":"2026-12-30","lauf":[[8,25],[34,1],[37,22],[61,1],[64,1],[67,77]],"zeilen":49613,"tokens":7120647,"cent":64761,"farbe":"#e07a12"},
 {"d":"2026-12-31","lauf":[[0,30],[31,1],[34,1],[38,1],[40,1],[43,26],[70,25],[97,1],[100,20],[121,1],[124,2],[127,1],[130,1],[133,8],[142,1]],"zeilen":49551,"tokens":6613161,"cent":65464,"farbe":"#e07a12"},
-{"d":"2027-01-01","lauf":[[0,48],[49,11],[61,1],[63,3],[67,1],[70,2],[73,4],[79,1],[81,14],[97,1],[99,5],[106,4],[111,20],[133,1],[136,1]],"zeilen":20061,"tokens":3610508,"cent":37158,"farbe":"#e07a12","laeuft":true}],
+{"d":"2027-01-01","lauf":[[0,48],[49,11],[61,1],[63,3],[67,1],[70,2],[73,4],[79,1],[81,14],[97,1],[99,5],[106,4],[111,20],[133,1],[136,1]],"zeilen":20061,"tokens":3611113,"cent":37171,"farbe":"#e07a12","laeuft":true}],
 "balken":{
 "art":"tag",
 "titel":["Tag für Tag","Day by day"],
@@ -179,7 +179,7 @@ const DATEN = {
 "anteil":77,
 "schnitt":["18 Std. 29 Min.","18 h 29 min"],
 "woche":["90&nbsp;%","90%"],
-"geld":[{"teile":[667940,198823],"texte":[["6.679&nbsp;$","$6,679"],["1.988&nbsp;$","$1,988"]]},{"teile":[1734,649],"texte":[["289 Std.","289 h"],["108 Std. 10 Min.","108 h 10 min"]]}],
+"geld":[{"teile":[667954,198822],"texte":[["6.680&nbsp;$","$6,680"],["1.988&nbsp;$","$1,988"]]},{"teile":[1734,649],"texte":[["289 Std.","289 h"],["108 Std. 10 Min.","108 h 10 min"]]}],
 "geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 313 Stunden.","The two often ran at the same time, so together they come to more than 313 hours."],
 "je_token":139,
 "tokentitel":["Für jedes geschriebene Token hat Claude 139 gelesen","For every token written, Claude has read 139"],
@@ -196,6 +196,6 @@ const DATEN = {
 "codesatz":["Ein Teil davon wurde später ersetzt. Im Projekt stehen gerade 459.705 Zeilen Code, die App selbst hat 161.563, der Rest sind vor allem Tests und Werkzeuge.","Some of it was replaced later. The project now has 459,705 lines of code; the app itself takes up 161,563, and the rest is mostly tests and tools."],
 "pruefungen":8265,
 "pruefungentitel":["8.265 Prüfungen","8,265 tests"],
-"stand":["Stand: 2. Januar, 5:47 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Freitag, der 1., lief da noch.","As of 2 January, 5:47 am. A day runs from 7 am to 7 am. Friday the 1st was still running."],
+"stand":["Stand: 2. Januar, 5:49 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Freitag, der 1., lief da noch.","As of 2 January, 5:49 am. A day runs from 7 am to 7 am. Friday the 1st was still running."],
 "rekorde":{"lauf":{"von":130,"dauer":1120,"kurz":"18:40","satz":["18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.","18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm."]},"tag":{"stelle":11,"kurz":"23:10","satz":["Sonntag, 27. Dezember: 97&nbsp;% des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.","Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty."]},"zeilen":{"pakete":4.72,"satz":["106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.","106,219 on Saturday 26 December. Printed out, that is almost five packs of paper."]}}}
 };
