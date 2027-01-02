@@ -1,10 +1,10 @@
 // Von selbst erzeugt, nicht von Hand ändern. / Generated, do not edit.
 const DATEN = {
 "gesamt":{
-"slots":1884,
-"zeilen":771770,
-"tokens":110915290,
-"cent":867098},
+"slots":1889,
+"zeilen":771845,
+"tokens":110931382,
+"cent":867347},
 "tage":[
 {"d":"2026-12-16","lauf":[[85,14],[101,1],[103,19],[124,1],[127,1],[130,1],[133,11]],"zeilen":28328,"tokens":3554469,"cent":18843,"farbe":"#e07a12"},
 {"d":"2026-12-17","lauf":[[0,2],[4,1],[7,1],[10,3],[19,1],[23,9],[38,1],[40,2],[43,4],[49,10],[60,7],[68,8],[77,1],[79,7],[89,7],[97,1],[100,1],[103,1],[106,1],[109,13],[124,1],[127,1],[130,1],[133,1],[136,8]],"zeilen":14872,"tokens":4417227,"cent":30909,"farbe":"#e07a12"},
@@ -22,13 +22,15 @@ const DATEN = {
 {"d":"2026-12-29","lauf":[[0,71],[72,5],[79,28],[109,18]],"zeilen":62529,"tokens":7390182,"cent":63731,"farbe":"#e07a12"},
 {"d":"2026-12-30","lauf":[[8,25],[34,1],[37,22],[61,1],[64,1],[67,77]],"zeilen":49613,"tokens":7120647,"cent":64761,"farbe":"#e07a12"},
 {"d":"2026-12-31","lauf":[[0,30],[31,1],[34,1],[38,1],[40,1],[43,26],[70,25],[97,1],[100,20],[121,1],[124,2],[127,1],[130,1],[133,8],[142,1]],"zeilen":49551,"tokens":6613161,"cent":65464,"farbe":"#e07a12"},
-{"d":"2027-01-01","lauf":[[0,48],[49,11],[61,1],[63,3],[67,1],[70,2],[73,4],[79,1],[81,14],[97,1],[99,5],[106,4],[111,20],[133,1],[136,2],[139,2],[142,1]],"zeilen":20075,"tokens":3622170,"cent":37493,"farbe":"#e07a12","laeuft":true}],
+{"d":"2027-01-01","lauf":[[0,48],[49,11],[61,1],[63,3],[67,1],[70,2],[73,4],[79,1],[81,14],[97,1],[99,5],[106,4],[111,20],[133,1],[136,2],[139,2],[142,2]],"zeilen":20075,"tokens":3626921,"cent":37537,"farbe":"#e07a12"},
+{"d":"2027-01-02","lauf":[[0,3],[4,1]],"zeilen":75,"tokens":11341,"cent":205,"farbe":"#e07a12","laeuft":true}],
 "balken":{
 "art":"tag",
 "titel":["Tag für Tag","Day by day"],
 "zusatz":["",""],
-"gruppen":[{"name":["16.","16"],"lang":["16.12.","16 Dec"],"von":0,"bis":0},{"name":["17.","17"],"lang":["17.12.","17 Dec"],"von":1,"bis":1},{"name":["18.","18"],"lang":["18.12.","18 Dec"],"von":2,"bis":2},{"name":["19.","19"],"lang":["19.12.","19 Dec"],"von":3,"bis":3},{"name":["20.","20"],"lang":["20.12.","20 Dec"],"von":4,"bis":4},{"name":["21.","21"],"lang":["21.12.","21 Dec"],"von":5,"bis":5},{"name":["22.","22"],"lang":["22.12.","22 Dec"],"von":6,"bis":6},{"name":["23.","23"],"lang":["23.12.","23 Dec"],"von":7,"bis":7},{"name":["24.","24"],"lang":["24.12.","24 Dec"],"von":8,"bis":8},{"name":["25.","25"],"lang":["25.12.","25 Dec"],"von":9,"bis":9},{"name":["26.","26"],"lang":["26.12.","26 Dec"],"von":10,"bis":10},{"name":["27.","27"],"lang":["27.12.","27 Dec"],"von":11,"bis":11},{"name":["28.","28"],"lang":["28.12.","28 Dec"],"von":12,"bis":12},{"name":["29.","29"],"lang":["29.12.","29 Dec"],"von":13,"bis":13},{"name":["30.","30"],"lang":["30.12.","30 Dec"],"von":14,"bis":14},{"name":["31.","31"],"lang":["31.12.","31 Dec"],"von":15,"bis":15},{"name":["1.","1"],"lang":["1.1.","1 Jan"],"von":16,"bis":16}]},
+"gruppen":[{"name":["16.","16"],"lang":["16.12.","16 Dec"],"von":0,"bis":0},{"name":["17.","17"],"lang":["17.12.","17 Dec"],"von":1,"bis":1},{"name":["18.","18"],"lang":["18.12.","18 Dec"],"von":2,"bis":2},{"name":["19.","19"],"lang":["19.12.","19 Dec"],"von":3,"bis":3},{"name":["20.","20"],"lang":["20.12.","20 Dec"],"von":4,"bis":4},{"name":["21.","21"],"lang":["21.12.","21 Dec"],"von":5,"bis":5},{"name":["22.","22"],"lang":["22.12.","22 Dec"],"von":6,"bis":6},{"name":["23.","23"],"lang":["23.12.","23 Dec"],"von":7,"bis":7},{"name":["24.","24"],"lang":["24.12.","24 Dec"],"von":8,"bis":8},{"name":["25.","25"],"lang":["25.12.","25 Dec"],"von":9,"bis":9},{"name":["26.","26"],"lang":["26.12.","26 Dec"],"von":10,"bis":10},{"name":["27.","27"],"lang":["27.12.","27 Dec"],"von":11,"bis":11},{"name":["28.","28"],"lang":["28.12.","28 Dec"],"von":12,"bis":12},{"name":["29.","29"],"lang":["29.12.","29 Dec"],"von":13,"bis":13},{"name":["30.","30"],"lang":["30.12.","30 Dec"],"von":14,"bis":14},{"name":["31.","31"],"lang":["31.12.","31 Dec"],"von":15,"bis":15},{"name":["1.","1"],"lang":["1.1.","1 Jan"],"von":16,"bis":16},{"name":["2.","2"],"lang":["2.1.","2 Jan"],"von":17,"bis":17}]},
 "liste":[
+{"art":"tag","id":"tag-2027-01-02","von":17,"bis":17,"kopf":["Samstag, 2. Januar","Saturday 2 January"],"marke":["2.1.","2 Jan"],"name":["Samstag","Saturday"]},
 {"art":"tag","id":"tag-2027-01-01","von":16,"bis":16,"kopf":["Freitag, 1. Januar","Friday 1 January"],"marke":["1.1.","1 Jan"],"name":["Freitag","Friday"]},
 {"art":"tag","id":"tag-2026-12-31","von":15,"bis":15,"kopf":["Donnerstag, 31. Dezember","Thursday 31 December"],"marke":["31.12.","31 Dec"],"name":["Donnerstag","Thursday"]},
 {"art":"tag","id":"tag-2026-12-30","von":14,"bis":14,"kopf":["Mittwoch, 30. Dezember","Wednesday 30 December"],"marke":["30.12.","30 Dec"],"name":["Mittwoch","Wednesday"]},
@@ -166,7 +168,7 @@ const DATEN = {
 {"id":"v-hausaufgaben","farbe":"#5fd07e","name":["Hausaufgaben in Kolleg","Homework inside Kolleg"],"kurz":["Hausaufgaben","Homework"],"satz":["Schreiben, Vorschau, Terminal und Abgabe in einem Fenster.","Writing, preview, terminal and handing in, all in one window."],"bild":"hausaufgabe.png","bereich":"13–18","versionen":[{"v":"18","zeit":"2026-12-27T06:29"},{"v":"17","zeit":"2026-12-27T02:13"},{"v":"16","zeit":"2026-12-26T19:23"},{"v":"15","zeit":"2026-12-26T11:05"},{"v":"14","zeit":"2026-12-26T07:39"},{"v":"13","zeit":"2026-12-26T05:04"}]},
 {"id":"v-fenster","farbe":"#ffb340","name":["Das neue Fenster","The new window"],"kurz":["Fenster","Window"],"satz":["Kolleg sieht jetzt aus wie eine App von Apple und fragt, bevor es zugreift.","Kolleg now looks at home on the Mac and asks before it accesses anything."],"bild":"heute.png","bereich":"4–12","versionen":[{"v":"12","zeit":"2026-12-26T00:54"},{"v":"11","zeit":"2026-12-26T00:15"},{"v":"10","zeit":"2026-12-25T23:57"},{"v":"9","zeit":"2026-12-25T20:39"},{"v":"8","zeit":"2026-12-25T20:10"},{"v":"7","zeit":"2026-12-25T19:17"},{"v":"6","zeit":"2026-12-25T18:53"},{"v":"5","zeit":"2026-12-25T18:21"},{"v":"4","zeit":"2026-12-25T15:28"}]},
 {"id":"v-anfang","farbe":"#b99cff","name":["Der Anfang","The beginning"],"kurz":["Anfang","Beginning"],"satz":["Vom ersten Abend bis zu den echten Fristen auf dem iPhone.","From the first evening to real deadlines on the iPhone."],"bild":"iphone.png","bereich":"0–3","versionen":[{"v":"3","zeit":"2026-12-23T16:34"},{"v":"2","zeit":"2026-12-21T07:22"},{"v":"1","zeit":"2026-12-20T07:10"},{"v":"0.1.0","zeit":"2026-12-17T15:51"},{"v":"0.0.1","zeit":"2026-12-16T21:33"}]}],
-"versionssatz":["<b>53 Versionen</b> in 17 Tagen. Bis zur ersten festen Version heißt jede „Vorschau“, die neueste ist die <b>Nummer 51</b>.","<b>53 releases</b> in 17 days. Until the first stable one, each is called a preview. The latest is <b>number 51</b>."],
+"versionssatz":["<b>53 Versionen</b> in 18 Tagen. Bis zur ersten festen Version heißt jede „Vorschau“, die neueste ist die <b>Nummer 51</b>.","<b>53 releases</b> in 18 days. Until the first stable one, each is called a preview. The latest is <b>number 51</b>."],
 "farbsatz":["Alles hier gehört zu Version 1; was noch kommt, steht im <a href=\"#plan\">Plan</a>.","Everything here is part of version 1; what comes next is in the <a href=\"#plan\">plan</a>."],
 "plan":[
 {"id":"plan-v1","farbe":"#e07a12","titel":["Version 1","Version 1"],"marke":["V 1","V 1"],"text":["Die erste feste Version für den Alltag.","The first stable version for everyday use."],"teile":[{"titel":["Der letzte Schritt","The last step"],"karten":[{"szene":"ersteheute","titel":["Ein ganzer Tag zur Probe","A full day's trial"],"text":["Kolleg läuft einen ganzen Uni-Tag lang mit echten Kursen. Passt alles, beginnt Version 1.","Kolleg runs for a full university day with real courses. If everything works, version 1 begins."]}]}]},
@@ -174,12 +176,12 @@ const DATEN = {
 {"id":"plan-v3","farbe":"#9a74ea","titel":["Version 3","Version 3"],"marke":["V 3","V 3"],"text":["Der Feinschliff: Fehler beheben und anpassen, was im Alltag stört.","The finishing touches: fixing bugs and whatever gets in the way day to day."],"teile":[{"karten":[{"szene":"grenzen","titel":["Feste Grenzen","Firm limits"],"text":["macOS sorgt selbst dafür, dass Claude und das Terminal in den Ordnern von Kolleg bleiben.","macOS itself makes sure that Claude and the terminal stay inside Kolleg’s folders."]},{"szene":"designs","titel":["Andere Designs","Other looks"],"text":["Hell, bunt oder ganz anders.","Light, colourful or something else entirely."]}]}]},
 {"id":"plan-v4","farbe":"#2fa58a","titel":["Version 4","Version 4"],"marke":["V 4","V 4"],"text":["Ideen für später. Ob sie kommen, ist offen.","Ideas for later. Whether they will happen is still open."],"teile":[{"karten":[{"titel":["Runde für heute","Today’s round"],"text":["Eine kurze Wiederholung, jeden Tag neu zusammengestellt.","A short review, put together afresh every day."]},{"titel":["Lernpfad","Study path"],"text":["Schritt für Schritt durch den Stoff bis zur Prüfung.","Step by step through the material, up to the exam."]}]}]}],
 "zahlen":{
-"satz":["Claude hat an 17 Tagen <b>314 Stunden</b> an Kolleg gearbeitet, das sind <b>77&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>8.671&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>314 hours</b> over 17 days, or <b>77%</b> of the time. At list prices that would have cost <b>$8,671</b>, which is <b>$28</b> an hour."],
+"satz":["Claude hat an 18 Tagen <b>314 Stunden</b> an Kolleg gearbeitet, das sind <b>77&nbsp;%</b> der Zeit. Nach Preisliste hätte das <b>8.673&nbsp;$</b> gekostet, also <b>28&nbsp;$</b> die Stunde.","Claude has worked on Kolleg for <b>314 hours</b> over 18 days, or <b>77%</b> of the time. At list prices that would have cost <b>$8,673</b>, which is <b>$28</b> an hour."],
 "stunden":314,
 "anteil":77,
-"schnitt":["18 Std. 29 Min.","18 h 29 min"],
-"woche":["90&nbsp;%","90%"],
-"geld":[{"teile":[668180,198918],"texte":[["6.682&nbsp;$","$6,682"],["1.989&nbsp;$","$1,989"]]},{"teile":[1738,650],"texte":[["289 Std. 40 Min.","289 h 40 min"],["108 Std. 20 Min.","108 h 20 min"]]}],
+"schnitt":["18 Std. 28 Min.","18 h 28 min"],
+"woche":["89&nbsp;%","89%"],
+"geld":[{"teile":[668339,199008],"texte":[["6.683&nbsp;$","$6,683"],["1.990&nbsp;$","$1,990"]]},{"teile":[1743,651],"texte":[["290 Std. 30 Min.","290 h 30 min"],["108 Std. 30 Min.","108 h 30 min"]]}],
 "geldsatz":["Beides lief oft gleichzeitig, deshalb sind es zusammen mehr als 314 Stunden.","The two often ran at the same time, so together they come to more than 314 hours."],
 "je_token":139,
 "tokentitel":["Für jedes geschriebene Token hat Claude 139 gelesen","For every token written, Claude has read 139"],
@@ -188,14 +190,14 @@ const DATEN = {
 "romane":9.069,
 "woerter":["816.182 Wörter Doku","816,182 words of docs"],
 "woertersatz":["So viel wie in etwa neun Romanen. Wer alles liest, braucht etwa 54 Stunden.","As much as about nine novels. Reading it all would take about 54 hours."],
-"blatt":17151,
-"zeilen":["771.770 Zeilen insgesamt","771,770 lines in all"],
+"blatt":17153,
+"zeilen":["771.845 Zeilen insgesamt","771,845 lines in all"],
 "zeilensatz":["Ausgedruckt wäre das ein Stapel von etwa 1,72 Metern neben dem Schreibtisch.","Printed out, that is a stack about 1.72 metres high next to a desk."],
 "codetitel":["524.256 Zeilen Code geschrieben","524,256 lines of code written"],
-"codeteile":{"teile":[524256,154917,92597],"texte":[["524.256","524,256"],["154.917","154,917"],["92.597","92,597"]]},
+"codeteile":{"teile":[524256,154917,92672],"texte":[["524.256","524,256"],["154.917","154,917"],["92.672","92,672"]]},
 "codesatz":["Ein Teil davon wurde später ersetzt. Im Projekt stehen gerade 459.705 Zeilen Code, die App selbst hat 161.563, der Rest sind vor allem Tests und Werkzeuge.","Some of it was replaced later. The project now has 459,705 lines of code; the app itself takes up 161,563, and the rest is mostly tests and tools."],
 "pruefungen":8265,
 "pruefungentitel":["8.265 Prüfungen","8,265 tests"],
-"stand":["Stand: 2. Januar, 6:49 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Freitag, der 1., lief da noch.","As of 2 January, 6:49 am. A day runs from 7 am to 7 am. Friday the 1st was still running."],
+"stand":["Stand: 2. Januar, 7:51 Uhr. Ein Tag zählt von 7 Uhr bis 7 Uhr. Samstag, der 2., lief da noch.","As of 2 January, 7:51 am. A day runs from 7 am to 7 am. Saturday the 2nd was still running."],
 "rekorde":{"lauf":{"von":130,"dauer":1120,"kurz":"18:40","satz":["18 Std. 40 Min. ohne Pause, am Samstag, 26. Dezember, von 2:10 bis 20:50 Uhr.","18 h 40 min without a break, on Saturday 26 December from 2:10 am to 8:50 pm."]},"tag":{"stelle":11,"kurz":"23:10","satz":["Sonntag, 27. Dezember: 97&nbsp;% des Tages. Jeder Strich sind zehn Minuten, nur fünf sind frei.","Sunday 27 December: 97% of the day. Each mark is ten minutes, and only five are empty."]},"zeilen":{"pakete":4.72,"satz":["106.219 am Samstag, 26. Dezember. Gedruckt sind das fast fünf Pakete Papier.","106,219 on Saturday 26 December. Printed out, that is almost five packs of paper."]}}}
 };
